@@ -76,15 +76,8 @@ export function Hero() {
           Elevated Skincare.
         </h1>
 
-        {/* Client-written, set as written. The tallow sentence shows from md
-            up only: on a phone it wraps to three lines and the hard breaks
-            around it stop reading as deliberate. */}
+        {/* Client-written, set as written, same at every width. */}
         <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:mt-6">
-          <span className="hidden md:inline">
-            Grass-fed tallow, whipped with organic mango butter, jojoba and
-            squalane. Blended with essential oils.
-            <br />
-          </span>
           Natural ingredients, chosen for what they do.
           <br />
           No fillers. No synthetic bulk. No cutting corners. Clean. Made
