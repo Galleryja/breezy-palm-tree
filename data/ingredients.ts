@@ -33,6 +33,17 @@ export type Ingredient = {
   name: string;
   /** Botanical or source name, italicised on the page. */
   source: string;
+  /**
+   * Optional photograph of the RAW MATERIAL, served from /public.
+   * Omit it and the entry simply renders without one, so the page is
+   * never waiting on a complete set.
+   *
+   * Show the part that actually goes in the jar. Mango butter is pressed
+   * from the kernel, not the fruit; a photograph of a ripe mango implies
+   * the fruit's vitamins are in the balm, which they are not. Same trap
+   * with frankincense: the resin is the honest subject, not a censer.
+   */
+  image?: string;
   kind: IngredientKind;
   /** Which blends it appears in. Empty for the shared base materials. */
   usedIn: string[];

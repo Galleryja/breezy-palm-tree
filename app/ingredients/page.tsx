@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { INGREDIENTS, ingredientsByKind, type Ingredient } from "@/data/ingredients";
+import {
+  INGREDIENTS,
+  ingredientsByKind,
+  type Ingredient,
+} from "@/data/ingredients";
 
 export const metadata: Metadata = {
   title: "Ingredients",
@@ -10,39 +14,54 @@ export const metadata: Metadata = {
 
 function Entry({ ingredient }: { ingredient: Ingredient }) {
   return (
-    <div className="rule pt-6">
-      <h3 className="font-serif text-xl text-ink">{ingredient.name}</h3>
-      <p className="mt-1 text-sm italic text-ink-faint">{ingredient.source}</p>
-
-      <p className="mt-3 text-base leading-relaxed text-ink-soft">
-        {ingredient.composition}
-      </p>
-
-      <ul className="mt-4 space-y-2">
-        {ingredient.properties.map((line) => (
-          <li key={line} className="flex gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-            />
-            <span className="text-base leading-relaxed text-ink-soft">
-              {line}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {ingredient.caveat ? (
-        <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-          {ingredient.caveat}
-        </p>
+    <div className="rule flex flex-col gap-5 pt-6 sm:flex-row sm:gap-7">
+      {ingredient.image ? (
+        // Decorative: the heading immediately beside it already names the
+        // material, so alt text here would only repeat it to a screen reader.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={ingredient.image}
+          alt=""
+          className="h-44 w-full shrink-0 rounded-sm bg-paper-deep object-cover sm:h-40 sm:w-40"
+        />
       ) : null}
 
-      {ingredient.usedIn.length > 0 ? (
-        <p className="mt-3 text-sm text-ink-faint">
-          In: {ingredient.usedIn.join(", ")}
+      <div className="min-w-0 flex-1">
+        <h3 className="font-serif text-xl text-ink">{ingredient.name}</h3>
+        <p className="mt-1 text-sm italic text-ink-faint">
+          {ingredient.source}
         </p>
-      ) : null}
+
+        <p className="mt-3 text-base leading-relaxed text-ink-soft">
+          {ingredient.composition}
+        </p>
+
+        <ul className="mt-4 space-y-2">
+          {ingredient.properties.map((line) => (
+            <li key={line} className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+              />
+              <span className="text-base leading-relaxed text-ink-soft">
+                {line}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {ingredient.caveat ? (
+          <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+            {ingredient.caveat}
+          </p>
+        ) : null}
+
+        {ingredient.usedIn.length > 0 ? (
+          <p className="mt-3 text-sm text-ink-faint">
+            In: {ingredient.usedIn.join(", ")}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -63,8 +82,8 @@ export default function IngredientsPage() {
 
         <p className="mt-6 text-base leading-relaxed text-ink-soft">
           Every material we use, what it is made of, and what is documented
-          about it. Some of these have centuries of traditional use behind
-          them; many have been studied in laboratories.
+          about it. Some of these have centuries of traditional use behind them;
+          many have been studied in laboratories.
         </p>
 
         <h2 className="rule mt-12 pt-10 font-serif text-2xl text-ink">
@@ -115,8 +134,8 @@ export default function IngredientsPage() {
           been used, what published work and traditional practice report about
           it. None of it is a claim about what a Six balm or roller will do for
           your skin. Our products are cosmetics: they moisturize, they soften,
-          and they smell good. They are not intended to diagnose, treat, cure
-          or prevent anything.
+          and they smell good. They are not intended to diagnose, treat, cure or
+          prevent anything.
         </p>
       </article>
     </div>
