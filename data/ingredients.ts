@@ -155,6 +155,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "vanilla",
+    image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
     source: "Vanilla planifolia",
     kind: "oil",
