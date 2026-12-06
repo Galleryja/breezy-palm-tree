@@ -30,11 +30,14 @@
 
   /* The shell: the header bar and the footer, which frame every page.
      Warm rather than Nordic blue, keyed to the hero photograph — the lit
-     stone and petals in it sit at hue 29-40, so these do too. Keep both
-     light enough that ink-faint stays above 4.5:1 on them; shell is the
-     tightest pairing after paper-deep. */
-  --color-shell: #f4f0ea;
-  --color-shell-line: #e7e1d8;
+     stone and petals in it sit at hue 29-40, so these do too. The warmth
+     is held back to roughly half strength so the bars sit close to the
+     cool paper of the body rather than against it. Keep both light enough
+     that ink-faint stays above 4.5:1 on them; shell is the tightest
+     pairing after paper-deep. The line holds the same 1.13:1 separation
+     from shell that the old pair had, so the rules stay as visible. */
+  --color-shell: #f5f3f0;
+  --color-shell-line: #e9e5e0;
   --color-accent: #35597a;
   --color-accent-soft: #e6edf4;
 
