@@ -111,7 +111,7 @@ export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 export const WARM_JAR_NOTE =
   "If your jar arrives warm or hot from transit, cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected.";
 
-export const BASE_TOGETHER_HEADING = "How they work together";
+export const BASE_TOGETHER_HEADING = "What the base + blend do:";
 
 /** Shown on the product page, under the four base materials. */
 export const BASE_TOGETHER_POINTS = [
@@ -184,7 +184,7 @@ export const PRODUCTS: Product[] = [
     priceCents: 2800,
     size: ".88 oz (25 g)",
     description:
-      "A beautiful floral blend of jasmine, natural vanilla and ylang ylang, whipped into a light, airy tallow balm. The scent feels uplifting, and the balm melts into skin to moisturize deeply and leave it soft, balanced and nourished.",
+      "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
     notes: [
       {
         name: "Organic jasmine absolute",
