@@ -2,7 +2,7 @@
  * The journal.
  *
  * These posts live on our own domain, which means regulators read them as
- * labelling for the products we sell. A post is not a looser place to write
+ * labeling for the products we sell. A post is not a looser place to write
  * than a product page — it is the same place with more room. So the same
  * rules hold, and one more besides:
  *
@@ -12,7 +12,7 @@
  *     by a company selling a frankincense balm is evidence of what that balm
  *     is intended to do.
  *   - Never claim an action on skin structure: collagen, elastin, barrier
- *     repair, cell turnover, healing, prevention of ageing.
+ *     repair, cell turnover, healing, prevention of aging.
  *   - Appearance and feel are the safe register. "Looks", "feels", "leaves
  *     skin soft" are cosmetic. "Repairs", "stimulates", "treats" are not.
  *   - Write it ourselves. Ingredient copy circulates between a hundred shops
@@ -85,7 +85,7 @@ export const POSTS: Post[] = [
       },
       {
         kind: "p",
-        text: "That sentence is the reason this post exists. Search for frankincense and skin and you will find the same list of impressive-sounding findings reproduced across hundreds of shops, almost all of it tracing back to work done on resin extracts, standardised boswellia preparations, or isolated boswellic acids. Then it gets attached to a bottle of essential oil, which contains none of them.",
+        text: "That sentence is the reason this post exists. Search for frankincense and skin and you will find the same list of impressive-sounding findings reproduced across hundreds of shops, almost all of it tracing back to work done on resin extracts, standardized boswellia preparations, or isolated boswellic acids. Then it gets attached to a bottle of essential oil, which contains none of them.",
       },
       {
         kind: "p",
@@ -103,7 +103,7 @@ export const POSTS: Post[] = [
       { kind: "h2", text: "A practical consequence" },
       {
         kind: "p",
-        text: "Monoterpenes oxidise. Alpha-pinene and limonene both pick up oxygen over time, and the oxidised forms are meaningfully more likely to irritate skin than fresh ones. This is not a theoretical concern; it is the single most common reason a citrus or conifer oil that was fine last year is not fine now.",
+        text: "Monoterpenes oxidize. Alpha-pinene and limonene both pick up oxygen over time, and the oxidized forms are meaningfully more likely to irritate skin than fresh ones. This is not a theoretical concern; it is the single most common reason a citrus or conifer oil that was fine last year is not fine now.",
       },
       {
         kind: "p",

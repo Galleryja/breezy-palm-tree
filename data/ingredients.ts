@@ -21,7 +21,7 @@
  * calms (skin).
  *
  * This page lives apart from the product pages on purpose. Regulators read
- * labelling as a whole, so the same sentence carries more risk printed beside
+ * labeling as a whole, so the same sentence carries more risk printed beside
  * an Add to Bag button than it does in a reference list.
  */
 
@@ -78,7 +78,7 @@ export const INGREDIENTS: Ingredient[] = [
       "It has been used as a topical preparation for centuries across many cultures, long predating modern lotions.",
     ],
     caveat:
-      "Vitamin content varies considerably with the animal's diet and with how the fat was rendered. Grass-fed tallow carries more than grain-fed, but no batch should be treated as a standardised source of any vitamin.",
+      "Vitamin content varies considerably with the animal's diet and with how the fat was rendered. Grass-fed tallow carries more than grain-fed, but no batch should be treated as a standardized source of any vitamin.",
   },
   {
     slug: "mango-butter",
@@ -99,7 +99,7 @@ export const INGREDIENTS: Ingredient[] = [
       "Mango belongs to the Anacardiaceae family, alongside cashew and pistachio. The butter comes from the kernel rather than the skin and reactions are rare, but patch test first if you have a known cashew or pistachio allergy.",
     ],
     caveat:
-      "Vitamin C, fibre and beta carotene belong to the mango, not to a fat pressed from its stone, so treat any list of those as being about the fruit. You will also see mango butter credited with sun protection, on the strength of a study that treated wool rather than skin. Nothing here is a sunscreen.",
+      "Vitamin C, fiber and beta carotene belong to the mango, not to a fat pressed from its stone, so treat any list of those as being about the fruit. You will also see mango butter credited with sun protection, on the strength of a study that treated wool rather than skin. Nothing here is a sunscreen.",
   },
   {
     slug: "jojoba",
@@ -151,7 +151,7 @@ export const INGREDIENTS: Ingredient[] = [
       "Its heavier aromatic molecules evaporate slowly, which is why a jasmine note persists on skin for hours rather than minutes.",
     ],
     caveat:
-      "Jasmine is a fragrance material first. Its documented work is aromatic rather than topical, and it is listed here for what it does to a blend rather than for anything it does to skin. It is also a recognised fragrance sensitiser, which is why its allergen components are published on every product containing it and why we say to patch test.",
+      "Jasmine is a fragrance material first. Its documented work is aromatic rather than topical, and it is listed here for what it does to a blend rather than for anything it does to skin. It is also a recognized fragrance sensitizer, which is why its allergen components are published on every product containing it and why we say to patch test.",
   },
   {
     slug: "vanilla",
@@ -189,7 +189,7 @@ export const INGREDIENTS: Ingredient[] = [
       "Small human studies of inhaled ylang ylang have measured lowered blood pressure and heart rate in participants.",
     ],
     caveat:
-      "Those measurements come from inhalation studies of the isolated oil, not from wearing a balm that contains it. Ylang ylang is also a recognised fragrance sensitiser, which is why its allergen components are published on every product that contains it.",
+      "Those measurements come from inhalation studies of the isolated oil, not from wearing a balm that contains it. Ylang ylang is also a recognized fragrance sensitizer, which is why its allergen components are published on every product that contains it.",
   },
   {
     slug: "frankincense",
@@ -204,7 +204,7 @@ export const INGREDIENTS: Ingredient[] = [
       "It has been used on skin for at least four thousand years, ground into the perfumed unguents and salves that Egyptian and Arabian cosmetic practice was built on.",
       "It smells rich, warm and woody, with citrus at the top and something faintly spicy under it.",
       "It has long been used in traditional skincare for smooth, radiant-looking skin, and in preparations for firm, supple-looking skin and where skin felt uncomfortable. In aromatherapy it is associated with grounding and with easing a busy mind.",
-      "Being rich in monoterpenes, it oxidises over time, and oxidised monoterpenes are more sensitising than fresh ones. This is the reason for the storage advice on the jar rather than a formality.",
+      "Being rich in monoterpenes, it oxidizes over time, and oxidized monoterpenes are more sensitizing than fresh ones. This is the reason for the storage advice on the jar rather than a formality.",
       "Like any essential oil it can disagree with some people. Patch test first, and stop using anything that leaves skin uncomfortable.",
     ],
     caveat:
@@ -240,7 +240,7 @@ export const INGREDIENTS: Ingredient[] = [
     composition:
       "Steam-distilled from bitter orange blossom. Contains linalool, linalyl acetate, limonene and nerolidol.",
     properties: [
-      "It has long been favoured in preparation for mature skin.",
+      "It has long been favored in preparation for mature skin.",
       "It contains naturally occurring antioxidant compounds.",
       "It carries no furocoumarins, so unlike oils pressed from citrus peel it does not make skin sensitive to sunlight.",
     ],

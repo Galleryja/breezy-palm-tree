@@ -28,7 +28,7 @@ fifths of the way round and leaves 50 mm of bare glass at the back. Wider
 looks better and wraps further; `FRONT_WIDTH` at the top of the script is the
 dial. The `--previews` PNGs draw trim guides that the SVGs do not carry.
 
-Three columns under a centred wordmark, after the reference label: what the
+Three columns under a centered wordmark, after the reference label: what the
 product is in the middle, what is in it on the left, what to do with it on the
 right. The side columns hold different amounts of text per blend, so each one
 sets itself at the largest size that still clears the bottom edge.
@@ -45,7 +45,7 @@ the thread as "special", which says nothing about the flat top of the closure.
 is derived from it.
 
 **Net contents is blank on purpose.** The jar holds 120 ml, which is 4.06 US
-fluid ounces, but a balm is labelled by weight and whipping beats air into it.
+fluid ounces, but a balm is labeled by weight and whipping beats air into it.
 Nobody knows what a filled jar weighs until one is filled and weighed. Do that,
 then pass `--net`. US law requires the net quantity on the principal display
 panel, so this is not optional, and guessing it is a weights-and-measures
@@ -116,7 +116,7 @@ rebuilt to match.
 
 Two things to correct on the next print:
 
-- **The net quantity needs both units.** US cosmetic labelling requires the
+- **The net quantity needs both units.** US cosmetic labeling requires the
   declaration in US customary *and* metric. `Net Wt. 25g` carries only
   metric. It should read `NET WT 0.88 OZ (25 g)`.
 - **Drop the ℮.** That is the European estimated-quantity mark. It has no

@@ -55,7 +55,7 @@ export type Product = {
   photos?: string[];
   /**
    * Drives the generated artwork, and still does for any product without
-   * photographs. Two hex colours, light then deep.
+   * photographs. Two hex colors, light then deep.
    *
    * These run warm while the site's palette runs cool, and that is
    * deliberate: tallow is cream and jojoba is gold, so the products should
@@ -92,8 +92,8 @@ export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
  * do not quietly soften it.
  *
  * A "gentle for dry, normal and sensitive skin" line was dropped before it
- * shipped. It sat against our own copy, which calls jasmine a recognised
- * fragrance sensitiser and tells every reader to patch test.
+ * shipped. It sat against our own copy, which calls jasmine a recognized
+ * fragrance sensitizer and tells every reader to patch test.
  *
  * Balms only, all three. A roller is jojoba on its own, so there is no base
  * to describe.

@@ -6,7 +6,7 @@ import "./globals.css";
  * Fallback for the brand wordmark face.
  *
  * Cloister Black is declared as an @font-face in globals.css and loaded from
- * public/fonts. This open-licence blackletter sits behind it in the stack and
+ * public/fonts. This open-license blackletter sits behind it in the stack and
  * renders only while that file is missing, so the mark degrades to something
  * of the right character rather than to a plain serif.
  */

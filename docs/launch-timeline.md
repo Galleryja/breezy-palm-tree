@@ -34,7 +34,7 @@ jar. Everything on the production track queues behind that one purchase order.
 
 | | |
 | --- | --- |
-| ~~Lock the jar sizes~~ | Settled: a 50 ml jar, 25 g net, measured on a scale. The whipped density is 0.5 g/ml, so any future jar's net weight is its millilitres halved. |
+| ~~Lock the jar sizes~~ | Settled: a 50 ml jar, 25 g net, measured on a scale. The whipped density is 0.5 g/ml, so any future jar's net weight is its milliliters halved. |
 | Order jars and lids | Longest lead time in the project. Ask the supplier for the lid's flat-top diameter while ordering — the lid label die depends on it. |
 | ~~Fill one jar and weigh it~~ | Done. 25 g in a 50 ml jar. |
 | Settle the label's address | Name and place of business is required. A street address is required unless the LLC is listed in a current city or telephone directory. |
@@ -56,7 +56,7 @@ jar. Everything on the production track queues behind that one purchase order.
 - **FDA obligations under MoCRA.** Facility registration and product listing
   have a small-business exemption tied to average annual gross sales, and a
   whipped balm is not in the excluded categories — so the exemption probably
-  applies here. Safety substantiation, compliant labelling and adverse-event
+  applies here. Safety substantiation, compliant labeling and adverse-event
   records apply either way. **Verify this against current FDA guidance or a
   cosmetics compliance consultant.** It is the one item on this list where
   being wrong is expensive, and it is not something to take from me.

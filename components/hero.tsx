@@ -2,7 +2,7 @@ import Link from "next/link";
 
 /**
  * The homepage hero, at every width: a full-bleed media panel with one
- * button centred in it, then the headline and the strapline beneath.
+ * button centered in it, then the headline and the strapline beneath.
  *
  * The panel is taller in proportion on a phone than on a desktop, because
  * 38vh of a tall narrow screen is a portrait block while 38vh of a wide one

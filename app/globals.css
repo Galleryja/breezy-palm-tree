@@ -18,7 +18,7 @@
 @theme {
   /* Nordic blue. Cool, desaturated, high-contrast — Scandinavian minimal
      depends on restraint in the hues and rigour in the contrast, not on
-     colour doing the work. Every pairing below clears WCAG AA (4.5:1). */
+     color doing the work. Every pairing below clears WCAG AA (4.5:1). */
   --color-paper: #f6f8fa;
   --color-paper-deep: #eaeef3;
   --color-ink: #15181c;
@@ -38,7 +38,7 @@
      stays above 4.5:1 on them; shell is the tightest pairing after
      paper-deep. The line holds a 1.13:1 separation from shell, so the
      rules stay as visible as the cool ones elsewhere. */
-  /* The header bar. A faint cool grey — the same hue family as paper, a
+  /* The header bar. A faint cool gray — the same hue family as paper, a
      couple of steps down in lightness, so the bar reads as a distinct
      surface over the page rather than as more page. Only the wordmark
      (ink) and the nav (ink-soft) sit on it, and both clear AA here;

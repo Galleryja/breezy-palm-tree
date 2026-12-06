@@ -39,7 +39,7 @@ OUT = ROOT / "design" / "labels"
 # ---------------------------------------------------------------------------
 
 # Measured: a 50 ml jar filled with whipped balm weighs 25 g net, so the
-# whipped density is 0.5 g/ml. Multiply any jar's millilitres by 0.5 for a
+# whipped density is 0.5 g/ml. Multiply any jar's milliliters by 0.5 for a
 # first estimate of its net weight, then weigh one to confirm.
 WHIPPED_DENSITY = 0.5        # g per ml
 
