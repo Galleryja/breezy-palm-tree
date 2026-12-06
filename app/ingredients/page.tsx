@@ -36,21 +36,54 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
           {ingredient.composition}
         </p>
 
-        <ul className="mt-4 space-y-2">
-          {ingredient.properties.map((line) => (
-            <li key={line} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-              />
-              <span className="text-base leading-relaxed text-ink-soft">
-                {line}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {/* The detail, folded away so the page can be scanned.
+            A native <details> needs no JavaScript, keeps this a server
+            component, and is keyboard- and screen-reader-operable as it
+            comes — it announces its own expanded state, so the label does
+            not change when it opens.
 
-        {ingredient.caveat ? (
+            The caveat sits INSIDE, with the bullets it qualifies. Left
+            outside it would appear to qualify the composition line above,
+            which is not what it is about. */}
+        {ingredient.properties.length > 0 ? (
+          <details className="group mt-4">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-3 w-3 shrink-0 transition-transform group-open:rotate-90"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+              What&apos;s documented ({ingredient.properties.length})
+            </summary>
+
+            <ul className="mt-4 space-y-2">
+              {ingredient.properties.map((line) => (
+                <li key={line} className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+                  />
+                  <span className="text-base leading-relaxed text-ink-soft">
+                    {line}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {ingredient.caveat ? (
+              <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+                {ingredient.caveat}
+              </p>
+            ) : null}
+          </details>
+        ) : ingredient.caveat ? (
           <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
             {ingredient.caveat}
           </p>
