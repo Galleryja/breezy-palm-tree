@@ -29,7 +29,7 @@ export default function ProductsPage() {
       </header>
 
       <div className="mt-14">
-        <h2 className="font-serif text-3xl text-ink">
+        <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
           Whipped Tallow Balm · {balms[0].size}
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -40,7 +40,9 @@ export default function ProductsPage() {
       </div>
 
       <div className="rule mt-20 pt-12">
-        <h2 className="font-serif text-3xl text-ink">Perfume Roller · 10 ml</h2>
+        <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
+          Perfume Roller · 10 ml
+        </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {rollers.map((product) => (
             <ProductCard key={product.slug} product={product} />
