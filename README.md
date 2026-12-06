@@ -145,7 +145,7 @@ One product per step of a routine, and nothing spare:
 | 2 | Hydrating essence, 120ml | $34 |
 | 3 | Vitamin C serum 12% | $58 |
 | 4 | Niacinamide serum 10% | $42 |
-| 5 | Barrier repair moisturiser, 50ml | $46 |
+| 5 | Barrier repair moisturizer, 50ml | $46 |
 | 6 | Mineral sunscreen SPF 50, 50ml | $38 |
 
 The argument: most shelves hold a dozen products and half were bought to fix a

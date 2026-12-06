@@ -116,7 +116,7 @@ export const POSTS: Post[] = [
       },
       {
         kind: "p",
-        text: "What we will not do is tell you a balm treats a medical condition. Our products are cosmetics. They moisturise, they soften, they smell good, and they are not intended to diagnose, treat, cure or prevent anything. Anyone telling you otherwise about a jar of scented fat is either mistaken or selling you something on a claim they cannot support.",
+        text: "What we will not do is tell you a balm treats a medical condition. Our products are cosmetics. They moisturize, they soften, they smell good, and they are not intended to diagnose, treat, cure or prevent anything. Anyone telling you otherwise about a jar of scented fat is either mistaken or selling you something on a claim they cannot support.",
       },
       {
         kind: "p",

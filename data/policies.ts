@@ -215,7 +215,7 @@ export const POLICIES: Policy[] = [
       { kind: "h2", text: "What these products are" },
       {
         kind: "p",
-        text: "Cosmetics. They moisturise, they soften, and they smell good. They are not drugs and are not intended to diagnose, treat, cure or prevent any condition. Nothing on this site — including the ingredient reference pages, which describe raw materials rather than our products — should be read as a medical claim or as medical advice.",
+        text: "Cosmetics. They moisturize, they soften, and they smell good. They are not drugs and are not intended to diagnose, treat, cure or prevent any condition. Nothing on this site — including the ingredient reference pages, which describe raw materials rather than our products — should be read as a medical claim or as medical advice.",
       },
       { kind: "h2", text: "Using them" },
       {

@@ -27,7 +27,7 @@ export default function AboutPage() {
             People are tired of cheap, mass-produced bases and chemically
             derived fragrance. They&apos;re choosing natural ingredients that
             benefit skin not mask it. Tallow has been used for centuries and is
-            making a come back. Here is what it actually does.
+            making a comeback. Here is what it actually does.
           </p>
         </header>
 
