@@ -103,6 +103,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jojoba",
+    image: "/ingredients/jojoba.jpg",
     name: "Organic jojoba oil",
     source: "Simmondsia chinensis",
     kind: "base",
