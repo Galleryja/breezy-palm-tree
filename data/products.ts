@@ -362,7 +362,7 @@ export const PRODUCTS: Product[] = [
  */
 export const WHY_TALLOW: { title: string; body: string }[] = [
   {
-    title: "Skin-familiar moisture",
+    title: "Leaves skin visibly smoother, softer and more supple",
     body: "Tallow's fatty acids resemble those in skin's natural oils, so it melts in easily and softens skin without a heavy, greasy feel.",
   },
   {

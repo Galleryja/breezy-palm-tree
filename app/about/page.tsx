@@ -33,14 +33,20 @@ export default function AboutPage() {
         </header>
 
         {/* Four square tiles rather than a bulleted list. One column on a
-            phone, two on a tablet, four across on a desktop — which is the
-            width at which a tile is actually square, so the aspect ratio is
-            only applied there. */}
+            phone, two on a tablet, four across from 1024px.
+
+            The square itself starts at 1088px, not at 1024px, because that
+            is where .wrap hits its 68rem cap and a tile settles at exactly
+            250px wide. In the 64px band below it a tile is narrower, the
+            longest title takes an extra line, and forcing a square there
+            would push one tile past it and break the row. Without the
+            ratio the grid stretches all four to the tallest instead, so
+            the row stays aligned whatever the text does. */}
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_TALLOW.map((item, n) => (
             <li
               key={item.title}
-              className="flex flex-col rounded-xl border border-line bg-paper-deep p-6 lg:aspect-square lg:p-5"
+              className="flex flex-col rounded-xl border border-line bg-paper-deep p-6 lg:p-5 min-[1088px]:aspect-square"
             >
               <span
                 aria-hidden="true"
