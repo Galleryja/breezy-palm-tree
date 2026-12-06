@@ -73,7 +73,7 @@ change what is charged.
 ## Editing the range
 
 Everything shopper-facing lives in `data/products.ts` — name, price, size,
-copy, key ingredients, full INCI, how-to-use, and the two swatch colours that
+copy, key ingredients, full INCI, how-to-use, and the two swatch colors that
 generate the artwork. Add or remove an entry and the homepage, listing page,
 static routes and cart all follow. Bump `MAX_LINES` in
 `app/api/checkout/route.ts` if the range grows past six.
@@ -83,7 +83,7 @@ Prices are integers in cents. `2800` is $28.00. Never use floats for money.
 ## Product photography
 
 There is none yet. `components/product-art.tsx` draws a deterministic bottle
-from each product's swatch colours as a considered placeholder. When real
+from each product's swatch colors as a considered placeholder. When real
 photos arrive, replace that one component.
 
 ## Jar labels
@@ -145,7 +145,7 @@ One product per step of a routine, and nothing spare:
 | 2 | Hydrating essence, 120ml | $34 |
 | 3 | Vitamin C serum 12% | $58 |
 | 4 | Niacinamide serum 10% | $42 |
-| 5 | Barrier repair moisturiser, 50ml | $46 |
+| 5 | Barrier repair moisturizer, 50ml | $46 |
 | 6 | Mineral sunscreen SPF 50, 50ml | $38 |
 
 The argument: most shelves hold a dozen products and half were bought to fix a

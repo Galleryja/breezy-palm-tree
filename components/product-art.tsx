@@ -5,7 +5,7 @@ import type { Product } from "@/data/products";
  * top of the product page.
  *
  * A product with photographs shows its first one. A product without renders
- * a deterministic vessel drawn from its own swatch colours: a squat jar for
+ * a deterministic vessel drawn from its own swatch colors: a squat jar for
  * the balms, a slim bottle for the rollers. That fallback is why the range
  * can be photographed one product at a time; an unphotographed product reads
  * as a considered placeholder rather than a broken image.

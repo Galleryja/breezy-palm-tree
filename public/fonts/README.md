@@ -8,7 +8,7 @@ modification allowed. Keep the license file that ships in the download next to
 the font so the terms travel with the repo.
 
 The `@font-face` rule in `app/globals.css` points here. Until the file exists
-the browser falls through to UnifrakturMaguntia, an open-licence blackletter,
+the browser falls through to UnifrakturMaguntia, an open-license blackletter,
 so the site never breaks — it just isn't wearing the real mark yet.
 
 The original design (Morris Fuller Benton, 1904) is long out of copyright.
