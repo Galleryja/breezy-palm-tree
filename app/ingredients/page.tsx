@@ -60,7 +60,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
               >
                 <path d="m9 6 6 6-6 6" />
               </svg>
-              What&apos;s documented ({ingredient.properties.length})
+              More ({ingredient.properties.length})
             </summary>
 
             <ul className="mt-4 space-y-2">
