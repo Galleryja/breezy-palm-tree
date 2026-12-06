@@ -4,7 +4,7 @@ import { POLICIES } from "@/data/policies";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-paper-deep">
+    <footer className="mt-24 border-t border-shell-line bg-shell">
       <div className="wrap grid gap-10 py-14 sm:grid-cols-3">
         <div>
           <Wordmark className="h-12 w-auto text-ink" title="Six" />
@@ -46,7 +46,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="wrap rule flex flex-wrap gap-x-5 gap-y-2 pt-6 text-xs text-ink-faint">
+      <div className="wrap flex flex-wrap gap-x-5 gap-y-2 border-t border-shell-line pt-6 text-xs text-ink-faint">
         {POLICIES.map((policy) => (
           <Link
             key={policy.slug}
