@@ -137,6 +137,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jasmine",
+    image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
     source: "Jasminum grandiflorum",
     kind: "oil",
