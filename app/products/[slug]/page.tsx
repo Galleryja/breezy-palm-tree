@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
@@ -24,6 +25,44 @@ export function generateStaticParams() {
 
 // In Next 15 `params` is a Promise and must be awaited.
 type PageProps = { params: Promise<{ slug: string }> };
+
+/**
+ * One foldaway block of the product detail, stacked into an accordion.
+ *
+ * A native <details> rather than state: it needs no JavaScript, keeps this
+ * page a server component, and is keyboard- and screen-reader-operable as it
+ * comes — it announces its own expanded state, so the heading does not change
+ * when it opens and only the chevron turns.
+ *
+ * The <h2> stays inside the <summary> so the page keeps its heading outline:
+ * a screen reader listing headings still finds The Blend, How to Use and the
+ * rest, whether or not they are open.
+ *
+ * All of them start closed. The price, the button and the description sit
+ * above this, so nothing needed to buy is behind a click.
+ */
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group border-t border-line">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+        <h2 className="font-serif text-xl text-ink">{title}</h2>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-open:rotate-90"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </summary>
+      <div className="pb-7">{children}</div>
+    </details>
+  );
+}
 
 function searchDescription(product: Product): string {
   return product.format === "balm"
@@ -138,47 +177,14 @@ export default async function ProductPage({ params }: PageProps) {
             {product.description}
           </p>
 
-          <section className="mt-10">
-            <h2 className="font-serif text-xl text-ink">
-              {product.format === "balm" ? "The Base" : "The Carrier"}
-            </h2>
-            <dl className="mt-4 space-y-4">
-              {baseNotesFor(product.format).map((n) => (
-                <div key={n.name} className="rule pt-4">
-                  <dt className="text-sm font-medium text-ink">{n.name}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-ink-soft">
-                    {n.note}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {product.format === "balm" ? (
-              <div className="mt-7">
-                <h3 className="font-serif text-lg text-ink">
-                  {BASE_TOGETHER_HEADING}
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {BASE_TOGETHER_POINTS.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-                      />
-                      <span className="text-sm leading-relaxed text-ink-soft">
-                        {point}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </section>
-
-          {product.notes.length > 0 ? (
-            <section className="mt-10">
-              <h2 className="font-serif text-xl text-ink">The Blend</h2>
-              <dl className="mt-4 space-y-4">
-                {product.notes.map((n) => (
+          {/* The detail, as an accordion. Everything needed to buy — price,
+              button, description — stays above it. */}
+          <div className="mt-10 border-b border-line">
+            <Panel
+              title={product.format === "balm" ? "The Base" : "The Carrier"}
+            >
+              <dl className="space-y-4">
+                {baseNotesFor(product.format).map((n) => (
                   <div key={n.name} className="rule pt-4">
                     <dt className="text-sm font-medium text-ink">{n.name}</dt>
                     <dd className="mt-1 text-sm leading-relaxed text-ink-soft">
@@ -187,32 +193,65 @@ export default async function ProductPage({ params }: PageProps) {
                   </div>
                 ))}
               </dl>
-            </section>
-          ) : null}
+              {product.format === "balm" ? (
+                <div className="mt-7">
+                  <h3 className="font-serif text-lg text-ink">
+                    {BASE_TOGETHER_HEADING}
+                  </h3>
+                  <ul className="mt-3 space-y-2">
+                    {BASE_TOGETHER_POINTS.map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+                        />
+                        <span className="text-sm leading-relaxed text-ink-soft">
+                          {point}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </Panel>
 
-          <section className="mt-10">
-            <h2 className="font-serif text-xl text-ink">How to Use</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              {product.howToUse}
-            </p>
-            {product.format === "balm" ? (
-              <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-                {WARM_JAR_NOTE}
-              </p>
+            {product.notes.length > 0 ? (
+              <Panel title="The Blend">
+                <dl className="space-y-4">
+                  {product.notes.map((n) => (
+                    <div key={n.name} className="rule pt-4">
+                      <dt className="text-sm font-medium text-ink">{n.name}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-ink-soft">
+                        {n.note}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Panel>
             ) : null}
-          </section>
 
-          <section className="mt-10">
-            <h2 className="font-serif text-xl text-ink">Ingredients</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              {product.ingredients}
-            </p>
-            {product.allergens ? (
-              <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-                {product.allergens}
+            <Panel title="How to Use">
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {product.howToUse}
               </p>
-            ) : null}
-          </section>
+              {product.format === "balm" ? (
+                <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+                  {WARM_JAR_NOTE}
+                </p>
+              ) : null}
+            </Panel>
+
+            <Panel title="Ingredients">
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {product.ingredients}
+              </p>
+              {product.allergens ? (
+                <p className="mt-3 text-xs leading-relaxed text-ink-faint">
+                  {product.allergens}
+                </p>
+              ) : null}
+            </Panel>
+          </div>
         </div>
       </div>
 
