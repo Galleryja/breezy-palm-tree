@@ -64,6 +64,7 @@ export type Ingredient = {
 export const INGREDIENTS: Ingredient[] = [
   {
     slug: "tallow",
+    image: "/ingredients/tallow.jpg",
     name: "Grass-fed beef tallow",
     source: "Bos taurus",
     kind: "base",
