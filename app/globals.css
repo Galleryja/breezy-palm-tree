@@ -38,12 +38,14 @@
      stays above 4.5:1 on them; shell is the tightest pairing after
      paper-deep. The line holds a 1.13:1 separation from shell, so the
      rules stay as visible as the cool ones elsewhere. */
-  /* The header bar. A faint cool gray — the same hue family as paper, a
-     couple of steps down in lightness, so the bar reads as a distinct
-     surface over the page rather than as more page. Only the wordmark
-     (ink) and the nav (ink-soft) sit on it, and both clear AA here;
-     ink-faint is not used in the header. */
-  --color-header: #ebedef;
+  /* The header bar. White — a step lighter than paper rather than darker,
+     so the bar lifts off the page instead of sitting into it. The
+     separation from paper is slight (1.06:1), so the bottom border does
+     most of the work of marking the edge, and it reads more strongly on
+     white (1.32:1) than it did on the gray. Only the wordmark (ink) and
+     the nav (ink-soft) sit on it: 17.8:1 and 8.1:1, both well clear of
+     AA. ink-faint is not used in the header. */
+  --color-header: #ffffff;
 
   --color-shell: #f5f3f0;
   --color-shell-line: #e9e5e0;
