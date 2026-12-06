@@ -82,6 +82,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "mango-butter",
+    image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
     source: "Mangifera indica",
     kind: "base",
