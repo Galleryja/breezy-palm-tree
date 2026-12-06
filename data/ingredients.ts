@@ -193,6 +193,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "frankincense",
+    image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     source: "Boswellia carterii",
     kind: "oil",
