@@ -76,19 +76,58 @@ const TALLOW_BASE =
 const ROLLER_BASE = "Organic jojoba oil (Simmondsia Chinensis)";
 
 /**
- * Closes the base section on a balm page, after the four materials have been
- * listed individually. Balms only — it says "the balm", and the rollers are
- * jojoba on its own, so there is nothing to balance.
- */
-/**
  * The open jar, shot from above. The base is identical in all three balms,
  * so one photograph of the texture serves every one of them — it is the
  * whip that is being shown, not the blend.
  */
 export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 
+/**
+ * What the base does, in three lengths. Client copy, set as written.
+ *
+ * Two phrases run through all three and go past the rules at the top of
+ * data/ingredients.ts. They are here because the client chose them, not by
+ * oversight:
+ *
+ *   - "supports skin's natural barrier" is a structure claim. Barrier
+ *     language was rewritten out of the ingredient pages for this reason,
+ *     and a bullet states it more baldly than a sentence does.
+ *   - "gentle for ... sensitive skin" sits against our own copy, which calls
+ *     jasmine a recognised fragrance sensitiser and tells every reader to
+ *     patch test before first use.
+ *
+ * Do not quietly soften either one. They are the client's to keep or change.
+ *
+ * Balms only, all three. A roller is jojoba on its own, so there is no base
+ * to describe.
+ */
+export const BASE_TOGETHER_HEADING = "How they work together";
+
+/** Shown on the product page, under the four base materials. */
+export const BASE_TOGETHER_POINTS = [
+  "Helps lock in lasting moisture",
+  "Supports skin's natural barrier",
+  "Leaves skin visibly smoother, softer and more supple",
+  "Helps calm the feeling of dry, tight skin",
+  "Leaves skin feeling nourished and comfortable",
+  "Short label, no synthetic fragrance",
+  "Gentle for dry, normal and sensitive skin",
+];
+
+/**
+ * The same thing as prose. Not rendered anywhere — it is here so the Etsy
+ * listing and the website cannot drift apart, since the two have to say the
+ * same thing about the same jar.
+ */
 export const BASE_TOGETHER =
-  "The balancing base is why the balm moisturizes for hours without ever feeling like a layer.";
+  "Grass-fed tallow, mango butter, jojoba and squalane work like your skin's own oils. Together they help lock in lasting moisture and support skin's natural barrier, leaving skin visibly smoother, softer and more supple. They help calm the feeling of dry, tight skin and leave it feeling nourished and comfortable all day. All of it comes from a short label with no synthetic fragrance, gentle enough for dry, normal and sensitive skin.";
+
+/**
+ * One line, for places that take a single sentence: the balm pages' search
+ * description, and captions.
+ */
+export const BASE_SHORT =
+  "Tallow, mango butter, jojoba and squalane help lock in moisture, support skin's barrier and leave skin visibly smoother and softer. Short label, no synthetic fragrance.";
 
 /**
  * The base every balm shares, and the jojoba the rollers are built on.
