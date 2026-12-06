@@ -76,12 +76,6 @@ export default function AboutPage() {
               last of the weight out, and the whipping turns something firm into
               something you can lift with a fingertip.
             </p>
-            <p>
-              That is four ingredients before anything is added. The blend on top
-              is the only thing that changes between jars, and each of the three
-              comes again as a perfume roller in organic jojoba — so you can wear a
-              scent lightly, or layer it over the balm and have it last.
-            </p>
           </div>
 
           <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">Why the Range Stays Small</h2>
