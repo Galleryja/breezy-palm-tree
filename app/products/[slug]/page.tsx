@@ -177,6 +177,31 @@ export default async function ProductPage({ params }: PageProps) {
             {product.description}
           </p>
 
+          {/* What the base does, kept out in the open under the description
+              rather than folded into The Base below. It is the case for the
+              balm, so it should not need a click. Balms only: a roller is
+              jojoba alone and has no base to work together. */}
+          {product.format === "balm" ? (
+            <section className="mt-8">
+              <h2 className="font-serif text-lg text-ink">
+                {BASE_TOGETHER_HEADING}
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {BASE_TOGETHER_POINTS.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+                    />
+                    <span className="text-sm leading-relaxed text-ink-soft">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           {/* The detail, as an accordion. Everything needed to buy — price,
               button, description — stays above it. */}
           <div className="mt-10 border-b border-line">
@@ -193,26 +218,6 @@ export default async function ProductPage({ params }: PageProps) {
                   </div>
                 ))}
               </dl>
-              {product.format === "balm" ? (
-                <div className="mt-7">
-                  <h3 className="font-serif text-lg text-ink">
-                    {BASE_TOGETHER_HEADING}
-                  </h3>
-                  <ul className="mt-3 space-y-2">
-                    {BASE_TOGETHER_POINTS.map((point) => (
-                      <li key={point} className="flex gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-                        />
-                        <span className="text-sm leading-relaxed text-ink-soft">
-                          {point}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
             </Panel>
 
             {product.notes.length > 0 ? (
