@@ -7,6 +7,7 @@ import {
   BASE_TOGETHER_HEADING,
   BASE_TOGETHER_POINTS,
   BASE_SHORT,
+  WARM_JAR_NOTE,
   PRODUCTS,
   getProduct,
   type Product,
@@ -194,6 +195,11 @@ export default async function ProductPage({ params }: PageProps) {
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               {product.howToUse}
             </p>
+            {product.format === "balm" ? (
+              <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+                {WARM_JAR_NOTE}
+              </p>
+            ) : null}
           </section>
 
           <section className="mt-10">
