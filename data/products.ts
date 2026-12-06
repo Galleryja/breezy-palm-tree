@@ -76,19 +76,67 @@ const TALLOW_BASE =
 const ROLLER_BASE = "Organic jojoba oil (Simmondsia Chinensis)";
 
 /**
- * Closes the base section on a balm page, after the four materials have been
- * listed individually. Balms only — it says "the balm", and the rollers are
- * jojoba on its own, so there is nothing to balance.
- */
-/**
  * The open jar, shot from above. The base is identical in all three balms,
  * so one photograph of the texture serves every one of them — it is the
  * whip that is being shown, not the blend.
  */
 export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 
+/**
+ * What the base does, in three lengths. Client copy, set as written.
+ *
+ * One phrase runs through all of them and goes past the rules at the top of
+ * data/ingredients.ts: "supports skin's natural barrier" is a structure
+ * claim, and barrier language was rewritten out of the ingredient pages for
+ * that reason. It is here because the client chose it, not by oversight, so
+ * do not quietly soften it.
+ *
+ * A "gentle for dry, normal and sensitive skin" line was dropped before it
+ * shipped. It sat against our own copy, which calls jasmine a recognised
+ * fragrance sensitiser and tells every reader to patch test.
+ *
+ * Balms only, all three. A roller is jojoba on its own, so there is no base
+ * to describe.
+ */
+/**
+ * Shown under How to Use on the balm pages, and repeated word for word on
+ * the shipping page.
+ *
+ * It sits on the product page rather than only in the policies because the
+ * person who needs it is holding a soft jar, and nobody reads a shipping
+ * policy after the parcel has arrived.
+ *
+ * Balms only. A roller is oil and has nothing to melt.
+ */
+export const WARM_JAR_NOTE =
+  "If your jar arrives warm or hot from transit, cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected.";
+
+export const BASE_TOGETHER_HEADING = "How they work together";
+
+/** Shown on the product page, under the four base materials. */
+export const BASE_TOGETHER_POINTS = [
+  "Helps lock in lasting moisture",
+  "Supports skin's natural barrier",
+  "Leaves skin visibly smoother, softer and more supple",
+  "Helps calm the feeling of dry, tight skin",
+  "Leaves skin feeling nourished and comfortable",
+  "Short label, no synthetic fragrance",
+];
+
+/**
+ * The same thing as prose. Not rendered anywhere — it is here so the Etsy
+ * listing and the website cannot drift apart, since the two have to say the
+ * same thing about the same jar.
+ */
 export const BASE_TOGETHER =
-  "The balancing base is why the balm moisturizes for hours without ever feeling like a layer.";
+  "Grass-fed tallow, mango butter, jojoba and squalane work like your skin's own oils. Together they help lock in lasting moisture and support skin's natural barrier, leaving skin visibly smoother, softer and more supple. They help calm the feeling of dry, tight skin and leave it feeling nourished and comfortable all day. All of it comes from a short label with no synthetic fragrance.";
+
+/**
+ * One line, for places that take a single sentence: the balm pages' search
+ * description, and captions.
+ */
+export const BASE_SHORT =
+  "Tallow, mango butter, jojoba and squalane help lock in moisture, support skin's barrier and leave skin visibly smoother and softer. Short label, no synthetic fragrance.";
 
 /**
  * The base every balm shares, and the jojoba the rollers are built on.

@@ -64,6 +64,7 @@ export type Ingredient = {
 export const INGREDIENTS: Ingredient[] = [
   {
     slug: "tallow",
+    image: "/ingredients/tallow.jpg",
     name: "Grass-fed beef tallow",
     source: "Bos taurus",
     kind: "base",
@@ -81,6 +82,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "mango-butter",
+    image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
     source: "Mangifera indica",
     kind: "base",
@@ -101,6 +103,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jojoba",
+    image: "/ingredients/jojoba.jpg",
     name: "Organic jojoba oil",
     source: "Simmondsia chinensis",
     kind: "base",
@@ -116,6 +119,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "squalane",
+    image: "/ingredients/squalane.jpg",
     name: "Squalane",
     source: "Olea europaea, hydrogenated",
     kind: "base",
@@ -133,6 +137,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jasmine",
+    image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
     source: "Jasminum grandiflorum",
     kind: "oil",
@@ -150,6 +155,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "vanilla",
+    image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
     source: "Vanilla planifolia",
     kind: "oil",
@@ -171,6 +177,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "ylang-ylang",
+    image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
     source: "Cananga odorata",
     kind: "oil",
@@ -186,6 +193,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "frankincense",
+    image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     source: "Boswellia carterii",
     kind: "oil",
@@ -204,6 +212,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "myrrh",
+    image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
     source: "Commiphora myrrha",
     kind: "oil",
@@ -223,6 +232,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "neroli",
+    image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
@@ -237,6 +247,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "petitgrain",
+    image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
     source: "Citrus aurantium amara, leaf",
     kind: "oil",

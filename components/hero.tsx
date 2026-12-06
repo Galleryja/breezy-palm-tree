@@ -22,7 +22,7 @@ import Link from "next/link";
  */
 
 const HERO_VIDEO: string | null = null; // e.g. "/hero.mp4"
-const HERO_IMAGE: string | null = null; // e.g. "/hero.jpg"
+const HERO_IMAGE: string | null = "/hero.jpg";
 
 export function Hero() {
   return (

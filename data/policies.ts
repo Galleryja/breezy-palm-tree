@@ -90,7 +90,7 @@ export const POLICIES: Policy[] = [
       { kind: "h2", text: "Warm weather" },
       {
         kind: "p",
-        text: "A whipped tallow balm is a solid fat. In a hot delivery truck it can soften or melt, and if it does it will set again in a different shape. The balm is unharmed and works exactly as it did — it just will not look whipped any more. Putting the closed jar in the fridge for an hour firms it up. If a jar arrives liquid and you would rather not have it, tell us and we will sort it out.",
+        text: "A whipped tallow balm is a solid fat with nothing in it to stop it melting, so softening in transit is expected. In a hot delivery truck it can soften or melt, and if it does it will set again in a different shape. The balm is unharmed and works exactly as it did — it just will not look whipped any more. To bring it back, cool the closed jar in the fridge for 30 minutes, then let it sit at room temperature overnight. If a jar arrives liquid and you would rather not have it, tell us and we will sort it out.",
       },
       { kind: "h2", text: "If something goes wrong" },
       {
@@ -195,7 +195,8 @@ export const POLICIES: Policy[] = [
   {
     slug: "terms",
     title: "Terms",
-    summary: "The plain version: who we are, what you are buying, and what it is not.",
+    summary:
+      "The plain version: who we are, what you are buying, and what it is not.",
     body: [
       { kind: "h2", text: "Who you are buying from" },
       {

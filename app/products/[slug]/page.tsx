@@ -4,9 +4,13 @@ import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
 import { ProductGallery } from "@/components/product-gallery";
 import {
-  BASE_TOGETHER,
+  BASE_TOGETHER_HEADING,
+  BASE_TOGETHER_POINTS,
+  BASE_SHORT,
+  WARM_JAR_NOTE,
   PRODUCTS,
   getProduct,
+  type Product,
   baseNotesFor,
   formatLabel,
   formatPrice,
@@ -21,6 +25,12 @@ export function generateStaticParams() {
 // In Next 15 `params` is a Promise and must be awaited.
 type PageProps = { params: Promise<{ slug: string }> };
 
+function searchDescription(product: Product): string {
+  return product.format === "balm"
+    ? `${product.tagline}. ${BASE_SHORT}`
+    : product.tagline;
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -32,10 +42,10 @@ export async function generateMetadata({
 
   return {
     title,
-    description: product.tagline,
+    description: searchDescription(product),
     openGraph: {
       title: `${title} — Six`,
-      description: product.tagline,
+      description: searchDescription(product),
       type: "website",
     },
   };
@@ -143,9 +153,24 @@ export default async function ProductPage({ params }: PageProps) {
               ))}
             </dl>
             {product.format === "balm" ? (
-              <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-                {BASE_TOGETHER}
-              </p>
+              <div className="mt-7">
+                <h3 className="font-serif text-lg text-ink">
+                  {BASE_TOGETHER_HEADING}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {BASE_TOGETHER_POINTS.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+                      />
+                      <span className="text-sm leading-relaxed text-ink-soft">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : null}
           </section>
 
@@ -170,6 +195,11 @@ export default async function ProductPage({ params }: PageProps) {
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               {product.howToUse}
             </p>
+            {product.format === "balm" ? (
+              <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+                {WARM_JAR_NOTE}
+              </p>
+            ) : null}
           </section>
 
           <section className="mt-10">
