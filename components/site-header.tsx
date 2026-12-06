@@ -15,7 +15,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-header/85 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20 sm:gap-6">
         <Link href="/" aria-label="Six, home" className="text-ink">
           <Wordmark className="h-10 w-auto sm:h-16" title="Six" />
