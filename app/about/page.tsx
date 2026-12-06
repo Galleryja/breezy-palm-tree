@@ -24,11 +24,10 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Tallow fell out of fashion for a few decades and is coming back,
-            mostly because people tried it. They were tired of cheap,
-            mass-produced bases and chemically derived fragrance. They&apos;re
-            choosing natural ingredients that benefit skin not mask it. Here is
-            what it actually does.
+            People are tired of cheap, mass-produced bases and chemically
+            derived fragrance. They&apos;re choosing natural ingredients that
+            benefit skin not mask it. Tallow has been used for centuries and is
+            making a come back. Here is what it actually does.
           </p>
         </header>
 

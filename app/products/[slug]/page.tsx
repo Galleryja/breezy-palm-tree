@@ -173,7 +173,7 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
 
-          <p className="mt-8 text-base leading-relaxed text-ink-soft">
+          <p className="mt-8 font-serif text-lg leading-relaxed text-ink-soft">
             {product.description}
           </p>
 
