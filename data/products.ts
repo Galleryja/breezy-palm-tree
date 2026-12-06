@@ -111,7 +111,7 @@ export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 export const WARM_JAR_NOTE =
   "If your jar arrives warm or hot from transit, cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected.";
 
-export const BASE_TOGETHER_HEADING = "What the base + blend do:";
+export const BASE_TOGETHER_HEADING = "What base + blends do:";
 
 /** Shown on the product page, under the four base materials. */
 export const BASE_TOGETHER_POINTS = [
