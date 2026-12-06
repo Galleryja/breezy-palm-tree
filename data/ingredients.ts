@@ -177,6 +177,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "ylang-ylang",
+    image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
     source: "Cananga odorata",
     kind: "oil",
