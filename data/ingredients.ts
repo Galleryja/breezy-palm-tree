@@ -232,6 +232,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "neroli",
+    image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
