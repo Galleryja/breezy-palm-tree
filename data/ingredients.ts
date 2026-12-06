@@ -119,6 +119,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "squalane",
+    image: "/ingredients/squalane.jpg",
     name: "Squalane",
     source: "Olea europaea, hydrogenated",
     kind: "base",
