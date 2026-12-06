@@ -247,6 +247,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "petitgrain",
+    image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
     source: "Citrus aurantium amara, leaf",
     kind: "oil",
