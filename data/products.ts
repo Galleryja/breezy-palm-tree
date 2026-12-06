@@ -84,9 +84,6 @@ const ROLLER_BASE = "Organic jojoba oil (Simmondsia Chinensis)";
  * The open jar, shot from above. The base is identical in all three balms,
  * so one photograph of the texture serves every one of them — it is the
  * whip that is being shown, not the blend.
- *
- * Not wired up yet: the file is not in /public. Drop it there and add
- * TEXTURE_PHOTO to each balm's `photos`, after the jar shot.
  */
 export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 
@@ -131,6 +128,7 @@ const ROLLER_BASE_NOTES = [
 export const PRODUCTS: Product[] = [
   {
     slug: "floral-balm",
+    photos: ["/products/floral-balm-1.jpg", TEXTURE_PHOTO],
     order: 1,
     format: "balm",
     name: "Floral",
@@ -163,7 +161,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "suede-balm",
-    photos: ["/products/suede-balm-1.jpg"],
+    photos: ["/products/suede-balm-1.jpg", TEXTURE_PHOTO],
     order: 2,
     format: "balm",
     name: "Suede",
