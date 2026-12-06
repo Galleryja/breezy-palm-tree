@@ -43,7 +43,19 @@ export type Product = {
   allergens: string;
   howToUse: string;
   /**
-   * Drives the generated artwork. Two hex colours, light then deep.
+   * Photographs, served from /public, in the order they are shown. The first
+   * is the one that stands in for the product everywhere else — card, cart,
+   * share preview — so it is the jar, shot square on.
+   *
+   * Leave it off and the product falls back to the generated artwork, so the
+   * range can be photographed one product at a time without the shop ever
+   * looking half-finished. Shoot them 4:5 portrait to match that fallback,
+   * or the grid will shift when a photo lands.
+   */
+  photos?: string[];
+  /**
+   * Drives the generated artwork, and still does for any product without
+   * photographs. Two hex colours, light then deep.
    *
    * These run warm while the site's palette runs cool, and that is
    * deliberate: tallow is cream and jojoba is gold, so the products should
@@ -68,6 +80,16 @@ const ROLLER_BASE = "Organic jojoba oil (Simmondsia Chinensis)";
  * listed individually. Balms only — it says "the balm", and the rollers are
  * jojoba on its own, so there is nothing to balance.
  */
+/**
+ * The open jar, shot from above. The base is identical in all three balms,
+ * so one photograph of the texture serves every one of them — it is the
+ * whip that is being shown, not the blend.
+ *
+ * Not wired up yet: the file is not in /public. Drop it there and add
+ * TEXTURE_PHOTO to each balm's `photos`, after the jar shot.
+ */
+export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
+
 export const BASE_TOGETHER =
   "The balancing base is why the balm moisturizes for hours without ever feeling like a layer.";
 
@@ -141,6 +163,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "suede-balm",
+    photos: ["/products/suede-balm-1.jpg"],
     order: 2,
     format: "balm",
     name: "Suede",
@@ -160,8 +183,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     ingredients: `${TALLOW_BASE}, organic frankincense oil (Boswellia Carterii), organic myrrh oil (Commiphora Myrrha).`,
-    allergens:
-      "Contains limonene, occurring naturally in the essential oils.",
+    allergens: "Contains limonene, occurring naturally in the essential oils.",
     howToUse:
       "A little goes a long way. Warm a small amount between your fingers, then press into damp skin. Best straight after a shower. The scent settles and deepens over the first half hour rather than announcing itself. Patch test on a small area before first use.",
     swatch: ["#f2eee7", "#8a7358"],
@@ -334,4 +356,3 @@ export function formatPrice(cents: number): string {
     currency: CURRENCY.toUpperCase(),
   }).format(cents / 100);
 }
-

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
-import { ProductArt } from "@/components/product-art";
+import { ProductGallery } from "@/components/product-gallery";
 import {
   BASE_TOGETHER,
   PRODUCTS,
@@ -88,8 +88,8 @@ export default async function ProductPage({ params }: PageProps) {
       </nav>
 
       <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-        <div className="overflow-hidden rounded-xl border border-line bg-paper-deep md:sticky md:top-28 md:self-start">
-          <ProductArt product={product} className="h-auto w-full" priority />
+        <div className="md:sticky md:top-28 md:self-start">
+          <ProductGallery product={product} />
         </div>
 
         <div>
@@ -107,7 +107,9 @@ export default async function ProductPage({ params }: PageProps) {
 
           <AddToCart slug={product.slug} className="mt-6 w-full sm:w-auto" />
 
-          <p className="mt-5 text-sm text-ink-faint">Best for: {product.bestFor}</p>
+          <p className="mt-5 text-sm text-ink-faint">
+            Best for: {product.bestFor}
+          </p>
 
           {sibling ? (
             <p className="mt-1.5 text-sm text-ink-faint">

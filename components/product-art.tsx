@@ -1,13 +1,16 @@
 import type { Product } from "@/data/products";
 
 /**
- * Stand-in product artwork.
+ * Whatever stands in for a product in a small space — card, cart line, the
+ * top of the product page.
  *
- * There is no photography yet, so each product renders a deterministic vessel
- * drawn from its own swatch colours — a squat jar for the balms, a slim
- * bottle for the rollers. It reads as a considered placeholder rather than a
- * broken image, and swapping in real photos later means replacing this one
- * component.
+ * A product with photographs shows its first one. A product without renders
+ * a deterministic vessel drawn from its own swatch colours: a squat jar for
+ * the balms, a slim bottle for the rollers. That fallback is why the range
+ * can be photographed one product at a time; an unphotographed product reads
+ * as a considered placeholder rather than a broken image.
+ *
+ * Both are 4:5, so a photograph landing never shifts a grid.
  */
 export function ProductArt({
   product,
@@ -18,6 +21,21 @@ export function ProductArt({
   className?: string;
   priority?: boolean;
 }) {
+  const photo = product.photos?.[0];
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photo}
+        alt={`${product.name}, ${product.size}`}
+        className={`aspect-[4/5] object-cover ${className}`}
+        {...(priority
+          ? { fetchPriority: "high" as const }
+          : { loading: "lazy" as const })}
+      />
+    );
+  }
+
   const [light, deep] = product.swatch;
   const id = `art-${product.slug}`;
   const isRoller = product.format === "roller";
@@ -58,17 +76,62 @@ export function ProductArt({
       {isRoller ? (
         <g>
           {/* cap */}
-          <rect x="136" y="84" width="48" height="52" rx="5" fill={deep} opacity="0.95" />
+          <rect
+            x="136"
+            y="84"
+            width="48"
+            height="52"
+            rx="5"
+            fill={deep}
+            opacity="0.95"
+          />
           {/* collar */}
-          <rect x="142" y="134" width="36" height="12" fill={deep} opacity="0.75" />
+          <rect
+            x="142"
+            y="134"
+            width="36"
+            height="12"
+            fill={deep}
+            opacity="0.75"
+          />
           {/* body */}
-          <rect x="130" y="146" width="60" height="176" rx="8" fill={`url(#${id}-glass)`} />
+          <rect
+            x="130"
+            y="146"
+            width="60"
+            height="176"
+            rx="8"
+            fill={`url(#${id}-glass)`}
+          />
           {/* oil fill line */}
-          <rect x="130" y="176" width="60" height="146" rx="8" fill={deep} opacity="0.22" />
+          <rect
+            x="130"
+            y="176"
+            width="60"
+            height="146"
+            rx="8"
+            fill={deep}
+            opacity="0.22"
+          />
           {/* highlight */}
-          <rect x="139" y="160" width="7" height="140" rx="3.5" fill="#ffffff" opacity="0.26" />
+          <rect
+            x="139"
+            y="160"
+            width="7"
+            height="140"
+            rx="3.5"
+            fill="#ffffff"
+            opacity="0.26"
+          />
           {/* label */}
-          <rect x="130" y="212" width="60" height="62" fill={light} opacity="0.95" />
+          <rect
+            x="130"
+            y="212"
+            width="60"
+            height="62"
+            fill={light}
+            opacity="0.95"
+          />
           <text
             x="160"
             y="240"
@@ -95,15 +158,53 @@ export function ProductArt({
       ) : (
         <g>
           {/* lid */}
-          <rect x="74" y="136" width="172" height="46" rx="7" fill={deep} opacity="0.95" />
+          <rect
+            x="74"
+            y="136"
+            width="172"
+            height="46"
+            rx="7"
+            fill={deep}
+            opacity="0.95"
+          />
           {/* lid highlight */}
-          <rect x="86" y="146" width="148" height="7" rx="3.5" fill="#ffffff" opacity="0.18" />
+          <rect
+            x="86"
+            y="146"
+            width="148"
+            height="7"
+            rx="3.5"
+            fill="#ffffff"
+            opacity="0.18"
+          />
           {/* jar body */}
-          <rect x="82" y="182" width="156" height="142" rx="12" fill={`url(#${id}-glass)`} />
+          <rect
+            x="82"
+            y="182"
+            width="156"
+            height="142"
+            rx="12"
+            fill={`url(#${id}-glass)`}
+          />
           {/* side highlight */}
-          <rect x="94" y="196" width="9" height="112" rx="4.5" fill="#ffffff" opacity="0.24" />
+          <rect
+            x="94"
+            y="196"
+            width="9"
+            height="112"
+            rx="4.5"
+            fill="#ffffff"
+            opacity="0.24"
+          />
           {/* label */}
-          <rect x="82" y="222" width="156" height="72" fill={light} opacity="0.95" />
+          <rect
+            x="82"
+            y="222"
+            width="156"
+            height="72"
+            fill={light}
+            opacity="0.95"
+          />
           <text
             x="160"
             y="254"
