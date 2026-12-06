@@ -211,6 +211,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "myrrh",
+    image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
     source: "Commiphora myrrha",
     kind: "oil",
