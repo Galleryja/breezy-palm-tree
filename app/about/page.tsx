@@ -69,11 +69,9 @@ export default function AboutPage() {
           </h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
             <p>
-              Every balm starts the same way: grass-fed tallow whipped with organic
-              mango butter, organic jojoba and squalane. The mango butter gives it
-              body, the jojoba keeps it from feeling heavy, the squalane takes the
-              last of the weight out, and the whipping turns something firm into
-              something you can lift with a fingertip.
+              Grass-fed tallow, mango butter, jojoba and squalane, whipped
+              into a balm for soft, nourished, visibly smoother skin.
+              Nothing else.
             </p>
           </div>
 
