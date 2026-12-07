@@ -64,7 +64,7 @@ export function Hero() {
         <div className="absolute inset-0 flex items-center justify-center">
           <Link
             href="/products"
-            className="rounded-full border border-white/70 bg-white/10 px-9 py-4 text-sm font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
+            className="rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
           >
             Shop the Range
           </Link>
