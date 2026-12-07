@@ -73,15 +73,14 @@ export function Hero() {
 
       <div className="wrap py-10 md:py-16">
         <h1 className="display text-3xl leading-[1.15] text-ink md:text-5xl">
-          Elevated Skincare.
+          Elevated Skincare for the everyday.
         </h1>
 
         {/* Client-written, set as written, same at every width. */}
         <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:mt-6">
           Natural ingredients, chosen for what they do.
           <br />
-          No fillers. No synthetic bulk. No cutting corners. Clean. Made
-          properly.
+          No fillers. No synthetic bulk.
         </p>
 
         <Link
