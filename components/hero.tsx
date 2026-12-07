@@ -5,9 +5,9 @@ import Link from "next/link";
  * button centered in it, then the headline and the strapline beneath.
  *
  * The panel is taller in proportion on a phone than on a desktop, because
- * 38vh of a tall narrow screen is a portrait block while 38vh of a wide one
- * is a letterbox. 60vh at desktop keeps it reading as an image rather than
- * a band.
+ * 30vh of a tall narrow screen is a deeper block than 30vh of a wide one.
+ * 44vh at desktop keeps it reading as an image rather than a band, while
+ * leaving the headline beneath it visible without scrolling.
  *
  * Drop a file at one of these paths in /public and it is used automatically.
  * Video wins over image; with neither, the panel renders as a warm dark
@@ -28,7 +28,7 @@ export function Hero() {
   return (
     <section>
       {/* Full-bleed: breaks out of the page gutter to meet both edges. */}
-      <div className="relative h-[38vh] min-h-[250px] w-full overflow-hidden bg-ink md:h-[60vh] md:min-h-[420px]">
+      <div className="relative h-[30vh] min-h-[200px] w-full overflow-hidden bg-ink md:h-[44vh] md:min-h-[320px]">
         {HERO_VIDEO ? (
           <video
             className="absolute inset-0 h-full w-full object-cover"
@@ -64,7 +64,7 @@ export function Hero() {
         <div className="absolute inset-0 flex items-center justify-center">
           <Link
             href="/products"
-            className="rounded-full border border-white/70 bg-white/10 px-9 py-4 text-sm font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
+            className="rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
           >
             Shop the Range
           </Link>
