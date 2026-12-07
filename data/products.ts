@@ -237,6 +237,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "balanced-balm",
+    photos: ["/products/balanced-balm-1.png", TEXTURE_PHOTO],
     order: 3,
     format: "balm",
     name: "Balanced",
