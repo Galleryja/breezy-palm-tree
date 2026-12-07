@@ -75,6 +75,25 @@ export default function AboutPage() {
             </p>
           </div>
 
+          <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">
+            A Short List Is the Point
+          </h2>
+          <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
+            <p>
+              We would rather get four ingredients in a proportion we can
+              stand behind than stack a dozen actives at rates nobody
+              publishes. Everything we use is set out on the{" "}
+              <Link
+                href="/ingredients"
+                className="text-ink underline underline-offset-4"
+              >
+                ingredients page
+              </Link>{" "}
+              — what it is, what it does, and what is actually documented
+              about it.
+            </p>
+          </div>
+
           <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">Why the Range Stays Small</h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
             <p>
@@ -104,15 +123,9 @@ export default function AboutPage() {
               like the obvious thing to do.
             </p>
             <p>
-              If you want the detail, every material we use is set out on the{" "}
-              <Link
-                href="/ingredients"
-                className="text-ink underline underline-offset-4"
-              >
-                ingredients page
-              </Link>{" "}
-              — what it is, what it is made of, and what is actually documented
-              about it, including where the category tends to overstate things.
+              The ingredients page also records where the category tends to
+              overstate things, including where we would have liked to claim
+              more and could not.
             </p>
           </div>
 
