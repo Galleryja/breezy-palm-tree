@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function Block({ block }: { block: PolicyBlock }) {
   if (block.kind === "h2") {
     return (
-      <h2 className="rule mt-10 pt-8 font-serif text-xl text-ink">
+      <h2 className="rule mt-10 pt-8 display text-xl text-ink">
         {block.text}
       </h2>
     );
@@ -52,10 +52,10 @@ export default async function PolicyPage({ params }: Params) {
   return (
     <div className="wrap py-16">
       <article className="measure">
-        <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
           Policies
         </p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">
+        <h1 className="mt-4 display text-4xl leading-tight text-ink">
           {policy.title}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-soft">

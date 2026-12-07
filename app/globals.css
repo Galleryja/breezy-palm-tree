@@ -16,34 +16,38 @@
 }
 
 @theme {
-  /* Nordic blue. Cool, desaturated, high-contrast — Scandinavian minimal
-     depends on restraint in the hues and rigour in the contrast, not on
-     color doing the work. Every pairing below clears WCAG AA (4.5:1). */
-  --color-paper: #f6f8fa;
-  --color-paper-deep: #eaeef3;
-  --color-ink: #15181c;
-  --color-ink-soft: #48515c;
+  /* Warm off-white ground against a white header bar, with the blue
+     accent kept. The warmth is in the paper and the ink, not in the
+     accent — that stays Nordic blue, which is what stops the page
+     drifting toward beige. Every pairing below clears WCAG AA (4.5:1);
+     the tightest is ink-faint on paper-deep at 4.96:1. */
+  --color-paper: #faf7f3;
+  --color-paper-deep: #f1eae1;
+  --color-ink: #1b1815;
+  --color-ink-soft: #524a41;
   /* Do not lighten: this is the darkest value that still passes AA on
      paper-deep, which is the tightest pairing in the system. */
-  --color-ink-faint: #636c77;
-  --color-line: #dbe1e8;
+  --color-ink-faint: #6b6358;
+  --color-line: #e8e0d5;
 
   /* The bar colour, used by both the header and the footer, so the page
-     opens and closes on the same surface. White — a step lighter than paper rather than darker,
-     so the bar lifts off the page instead of sitting into it. The
-     separation from paper is slight (1.06:1), so the bottom border does
-     most of the work of marking the edge, and it reads more strongly on
-     white (1.32:1) than it did on the gray. Everything that sits on it
-     clears AA comfortably: wordmark and headings (ink) 17.8:1, nav and
-     body (ink-soft) 8.1:1, and the footer's small print (ink-faint)
-     5.3:1 — better than it managed on the warm shell this replaced. */
+     opens and closes on the same surface. White, which now reads as a
+     cool step away from the warm paper rather than a lighter shade of
+     it — the contrast is 1.10:1, so the bottom border still does most of
+     the work of marking the edge. Everything on it clears AA: wordmark
+     and headings 17.9:1, nav 8.8:1, the footer's small print 5.9:1. */
   --color-header: #ffffff;
 
   --color-accent: #35597a;
   --color-accent-soft: #e6edf4;
 
-  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Two faces, both real webfonts loaded in app/layout.tsx rather than
+     system stacks — so the type is the same on every machine instead of
+     changing with the visitor's operating system, which is what the old
+     ui-serif headline did. The blackletter wordmark is separate and
+     unchanged. */
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 @layer base {
@@ -89,5 +93,33 @@
 
   .rule {
     border-top: 1px solid var(--color-line);
+  }
+
+  /* The three type roles. Having them as utilities rather than as a pile
+     of classes at each call site means a weight or tracking change
+     happens once, and every heading on the site moves together.
+
+     display      headlines. Manrope at 800, tracked in slightly, which
+                  is what gives it presence at large sizes.
+     display-soft the same face at 500, for the places that want the
+                  heading voice without the shout: the two Shop section
+                  headings and the product description.
+     label        small-caps labels, prices and buttons. 700 holds up at
+                  11-13px where 800 would clog. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .display-soft {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .label {
+    font-family: var(--font-display);
+    font-weight: 700;
   }
 }

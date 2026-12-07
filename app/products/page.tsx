@@ -15,10 +15,10 @@ export default function ProductsPage() {
   return (
     <section className="wrap py-16">
       <header className="measure">
-        <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
           The range
         </p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">
+        <h1 className="mt-4 display text-4xl leading-tight text-ink">
           Three Blends, Two Ways
         </h1>
         <p className="mt-5 text-base leading-relaxed text-ink-soft">
@@ -29,7 +29,7 @@ export default function ProductsPage() {
       </header>
 
       <div className="mt-14">
-        <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
+        <h2 className="display-soft text-3xl text-ink-soft">
           Whipped Tallow Balm
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -40,7 +40,7 @@ export default function ProductsPage() {
       </div>
 
       <div className="rule mt-20 pt-12">
-        <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
+        <h2 className="display-soft text-3xl text-ink-soft">
           Perfume Roller
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">

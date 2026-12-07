@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function CartPage() {
   return (
     <section className="wrap py-12">
-      <h1 className="font-serif text-3xl text-ink">Your Bag</h1>
+      <h1 className="display text-3xl text-ink">Your Bag</h1>
       <CartView />
     </section>
   );

@@ -64,15 +64,15 @@ export function Hero() {
         <div className="absolute inset-0 flex items-center justify-center">
           <Link
             href="/products"
-            className="rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm font-medium uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
+            className="label rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
           >
-            Shop the Range
+            Shop the range
           </Link>
         </div>
       </div>
 
       <div className="wrap py-10 md:py-16">
-        <h1 className="font-serif text-3xl leading-[1.15] text-ink md:text-5xl">
+        <h1 className="display text-3xl leading-[1.15] text-ink md:text-5xl">
           Elevated Skincare.
         </h1>
 
