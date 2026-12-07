@@ -15,9 +15,8 @@ export default function HomePage() {
         <div className="mb-10">
           <h2 className="font-serif text-2xl text-ink">The Balms</h2>
           <p className="measure mt-2 text-sm leading-relaxed text-ink-soft">
-            Whipped tallow moisturizer — ingredients that work naturally with
-            your skin to help lock in moisture, leave it soft and visibly
-            supple.
+            Same base every time — grass-fed tallow, organic mango butter,
+            organic jojoba, squalane. Three blends on top of it.
           </p>
         </div>
 
