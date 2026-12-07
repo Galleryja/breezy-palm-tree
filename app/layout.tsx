@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { UnifrakturMaguntia } from "next/font/google";
+import { UnifrakturMaguntia, Manrope, Inter, EB_Garamond } from "next/font/google";
 import "./globals.css";
 
 /**
@@ -16,6 +16,19 @@ const blackletter = UnifrakturMaguntia({
   variable: "--font-blackletter",
   display: "swap",
 });
+
+/**
+ * Candidate faces, loaded for /preview only.
+ *
+ * Nothing on the live site references these three: the site's type still
+ * comes from --font-serif and --font-sans in globals.css, which are system
+ * stacks. They are here so the comparison page can show real webfonts
+ * rather than an approximation. If a direction is chosen, the winner moves
+ * into globals.css and the other two come out.
+ */
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const garamond = EB_Garamond({ subsets: ["latin"], variable: "--font-garamond", display: "swap" });
 import { CartProvider } from "@/components/cart-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -44,7 +57,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={blackletter.variable}>
+    <html
+      lang="en"
+      className={`${blackletter.variable} ${manrope.variable} ${inter.variable} ${garamond.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
         <CartProvider>
           <a
