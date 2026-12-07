@@ -77,7 +77,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="wrap py-10 md:py-16">
+      <div className="wrap pb-8 pt-10 md:pb-10 md:pt-16">
         <h1 className="display text-3xl leading-[1.15] text-ink md:text-5xl">
           Elevated Skincare for the everyday.
         </h1>

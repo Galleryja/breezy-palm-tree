@@ -11,7 +11,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="wrap rule py-16">
+      <section className="wrap rule pb-16 pt-10 md:pt-12">
         <div className="mb-10">
           <h2 className="display text-2xl text-ink">The Balms</h2>
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
@@ -27,7 +27,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap rule py-16">
+      <section className="wrap rule pb-16 pt-10 md:pt-12">
         <div className="mb-10">
           <h2 className="display text-2xl text-ink">The Rollers</h2>
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
@@ -43,7 +43,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap rule py-16">
+      <section className="wrap rule pb-16 pt-10 md:pt-12">
         <div className="grid gap-10 sm:grid-cols-3">
           {[
             {
