@@ -163,6 +163,7 @@ export const INGREDIENTS: Ingredient[] = [
     composition:
       "Vanilla is an orchid, native to Mexico and Central America. Extracted from cured beans with supercritical carbon dioxide, a solvent-free method that leaves no residue. Its principal aromatic compound is vanillin, with eugenol and piperonal underneath it.",
     properties: [
+      "Traditionally used for its antioxidant and stress-soothing character, and for supporting skin against free radicals.",
       "It was first cultivated by the Totonac people of what is now Veracruz, and later taken up by the Aztecs.",
       "The flower opens for about a day and is pollinated in the wild by a single kind of bee that lives only in Mexico. Everywhere else, every flower is pollinated by hand — a technique worked out in 1841 by Edmond Albius, a twelve-year-old boy enslaved on Réunion, and still the method used today. It is the reason vanilla can be grown at all outside Mexico.",
       "It is the second most expensive spice in the world, after saffron, and the hand-pollination is most of why.",
@@ -170,7 +171,6 @@ export const INGREDIENTS: Ingredient[] = [
       "The CO2 extract is thick and close to solid at room temperature, and has to be warmed before it will blend.",
       "Vanillin exhibits antioxidant activity in laboratory testing.",
       "That activity is most usefully understood as a formulation property: antioxidants slow the oxidation of the oils around them, which is how an oil-based product stays fresh.",
-      "Traditionally used for its antioxidant and stress-soothing character, and for supporting skin against free radicals.",
     ],
     caveat:
       "Vanilla's long history is as a fragrance. Worth knowing when comparing suppliers: most vanilla sold for perfumery is an oleoresin, pulled out of the bean with ethanol. This is the CO2 extract, which uses no solvent at all. They are different materials at different prices, and most of what is written about vanilla describes the oleoresin.",
@@ -257,7 +257,7 @@ export const INGREDIENTS: Ingredient[] = [
     properties: [
       "It has traditionally been used for clear, balanced-looking skin.",
       "Like neroli, it is free of furocoumarins and is not phototoxic.",
-      "It is a fraction of the cost of neroli and shares much of its character, which is why the two are so often distilled and blended together.",
+      "It shares much of neroli's character, which is why the two are so often distilled and blended together.",
     ],
   },
 ];
