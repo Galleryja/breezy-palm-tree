@@ -80,7 +80,7 @@ export function Hero() {
         <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:mt-6">
           Natural ingredients, chosen for what they do.
           <br />
-          No fillers. No synthetic bulk. Clean and simple.
+          No fillers. No synthetic bulk.
         </p>
 
         <Link
