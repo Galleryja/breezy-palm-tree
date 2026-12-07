@@ -30,7 +30,7 @@ export default function ProductsPage() {
 
       <div className="mt-14">
         <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
-          Whipped Tallow Balm · {balms[0].size}
+          Whipped Tallow Balm
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {balms.map((product) => (
@@ -41,7 +41,7 @@ export default function ProductsPage() {
 
       <div className="rule mt-20 pt-12">
         <h2 className="font-serif text-3xl font-light tracking-tight text-ink-soft">
-          Perfume Roller · 10 ml
+          Perfume Roller
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {rollers.map((product) => (
