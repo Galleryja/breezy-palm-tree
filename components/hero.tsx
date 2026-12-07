@@ -17,6 +17,12 @@ import Link from "next/link";
  *     public/hero.mp4     silent, looping, ~6-10 seconds, under about 4 MB
  *     public/hero.jpg     at least 2000px wide, landscape
  *
+ * The media is anchored at 15% down rather than centered, which favours
+ * the top of the frame. That only bites at desktop width: on a phone the
+ * panel is narrower than the image's aspect ratio, so cover crops the
+ * sides and shows the full height, and the vertical anchor has nothing
+ * to do.
+ *
  * A hero video must be muted to autoplay on iOS, and `playsInline` stops it
  * hijacking the screen into fullscreen. Both are set below.
  */
@@ -31,7 +37,7 @@ export function Hero() {
       <div className="relative h-[30vh] min-h-[200px] w-full overflow-hidden bg-ink md:h-[44vh] md:min-h-[320px]">
         {HERO_VIDEO ? (
           <video
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
             src={HERO_VIDEO}
             autoPlay
             muted
@@ -42,7 +48,7 @@ export function Hero() {
         ) : HERO_IMAGE ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
             src={HERO_IMAGE}
             alt=""
           />
