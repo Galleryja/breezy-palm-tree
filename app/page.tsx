@@ -44,7 +44,14 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        <div className="grid gap-10 sm:grid-cols-3">
+        {/* Square cards, but only from lg up. aspect-square sets the
+            height from the column width; in a three-column grid narrower
+            than that the longest of the three bodies outruns its square
+            and, because grid items have min-height auto, that one card
+            grows while the other two hold at the square — a ragged row.
+            So: stacked on a phone, three equal-height columns from md,
+            and squares only from lg, where the copy fits inside one. */}
+        <div className="grid gap-6 md:grid-cols-3">
           {[
             {
               title: "Grass-Fed, Always",
@@ -59,9 +66,12 @@ export default function HomePage() {
               body: "Every blend comes as a balm and as a roller. Wear either alone, or layer the roller over the balm — tallow holds a scent far longer than bare skin does.",
             },
           ].map((item) => (
-            <div key={item.title}>
+            <div
+              key={item.title}
+              className="flex flex-col gap-3 rounded-2xl border border-line bg-paper-deep p-7 lg:aspect-square"
+            >
               <h3 className="display text-lg text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              <p className="text-sm leading-relaxed text-ink-soft">
                 {item.body}
               </p>
             </div>
