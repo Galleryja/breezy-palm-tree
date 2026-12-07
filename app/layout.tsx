@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { UnifrakturMaguntia, Manrope, Inter, EB_Garamond } from "next/font/google";
+import { UnifrakturMaguntia, Manrope, Inter } from "next/font/google";
 import "./globals.css";
 
 /**
@@ -18,17 +18,21 @@ const blackletter = UnifrakturMaguntia({
 });
 
 /**
- * Candidate faces, loaded for /preview only.
+ * The site's two faces.
  *
- * Nothing on the live site references these three: the site's type still
- * comes from --font-serif and --font-sans in globals.css, which are system
- * stacks. They are here so the comparison page can show real webfonts
- * rather than an approximation. If a direction is chosen, the winner moves
- * into globals.css and the other two come out.
+ * Manrope carries the headlines, labels, prices and buttons; Inter carries
+ * body copy. Both are self-hosted by next/font, which means no request to
+ * Google at render time and no layout shift from a late swap.
+ *
+ * These replaced the ui-serif / ui-sans-serif system stacks the site used
+ * before. Those resolved to a different typeface on every operating
+ * system — New York on a Mac, Georgia on Windows, Liberation Serif on
+ * Linux — so the brand looked like three different brands depending on
+ * who was looking. globals.css maps them onto --font-display and
+ * --font-sans.
  */
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const garamond = EB_Garamond({ subsets: ["latin"], variable: "--font-garamond", display: "swap" });
 import { CartProvider } from "@/components/cart-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -59,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${blackletter.variable} ${manrope.variable} ${inter.variable} ${garamond.variable}`}
+      className={`${blackletter.variable} ${manrope.variable} ${inter.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <CartProvider>

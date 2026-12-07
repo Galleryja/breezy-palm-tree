@@ -16,10 +16,10 @@ export default function AboutPage() {
           that hold prose, rather than on the article. */}
       <article>
         <header className="measure">
-          <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
             Approach
           </p>
-          <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">
+          <h1 className="mt-4 display text-4xl leading-tight text-ink">
             Why Tallow
           </h1>
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
             >
               <span
                 aria-hidden="true"
-                className="font-serif text-sm tabular-nums text-accent"
+                className="label text-sm tabular-nums text-accent"
               >
                 {String(n + 1).padStart(2, "0")}
               </span>
@@ -64,7 +64,7 @@ export default function AboutPage() {
         </ul>
 
         <div className="measure">
-          <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
             The Same Base, Every Jar
           </h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
@@ -75,7 +75,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
             A Short List Is the Point
           </h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
@@ -94,7 +94,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">Why the Range Stays Small</h2>
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">Why the Range Stays Small</h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
             <p>
               Three blends is the range, not a step on the way to twenty. Small
@@ -105,7 +105,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <h2 className="rule mt-14 pt-12 font-serif text-2xl text-ink">On Essential Oils</h2>
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">On Essential Oils</h2>
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
             <p>
               Every oil in the blends is certified organic, chosen for how it
@@ -131,7 +131,7 @@ export default function AboutPage() {
 
           <Link
             href="/products"
-            className="mt-12 inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+            className="mt-12 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
           >
             See the Range
           </Link>

@@ -27,7 +27,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
       ) : null}
 
       <div className="min-w-0 flex-1">
-        <h3 className="font-serif text-xl text-ink">{ingredient.name}</h3>
+        <h3 className="display text-xl text-ink">{ingredient.name}</h3>
         <p className="mt-1 text-sm italic text-ink-faint">
           {ingredient.source}
         </p>
@@ -106,10 +106,10 @@ export default function IngredientsPage() {
   return (
     <div className="wrap py-16">
       <article className="measure">
-        <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
           Reference
         </p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">
+        <h1 className="mt-4 display text-4xl leading-tight text-ink">
           What&apos;s In It?
         </h1>
 
@@ -119,7 +119,7 @@ export default function IngredientsPage() {
           many have been studied in laboratories.
         </p>
 
-        <h2 className="rule mt-12 pt-10 font-serif text-2xl text-ink">
+        <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
           The Base
         </h2>
         <p className="mt-3 text-base leading-relaxed text-ink-soft">
@@ -131,7 +131,7 @@ export default function IngredientsPage() {
           ))}
         </div>
 
-        <h2 className="rule mt-12 pt-10 font-serif text-2xl text-ink">
+        <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
           The Essential Oils
         </h2>
         <p className="mt-3 text-base leading-relaxed text-ink-soft">
@@ -151,7 +151,7 @@ export default function IngredientsPage() {
 
         <Link
           href="/products"
-          className="mt-10 inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+          className="mt-10 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
         >
           See the Range
         </Link>

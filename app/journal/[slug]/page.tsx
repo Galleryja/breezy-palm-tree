@@ -25,14 +25,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function Body({ block }: { block: Block }) {
   if (block.kind === "h2") {
     return (
-      <h2 className="rule mt-12 pt-10 font-serif text-2xl text-ink">
+      <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
         {block.text}
       </h2>
     );
   }
   if (block.kind === "aside") {
     return (
-      <p className="my-8 border-l-2 border-accent pl-5 font-serif text-xl leading-snug text-ink">
+      <p className="my-8 border-l-2 border-accent pl-5 display text-xl leading-snug text-ink">
         {block.text}
       </p>
     );
@@ -51,18 +51,18 @@ export default async function PostPage({ params }: Params) {
       <article className="measure">
         <Link
           href="/journal"
-          className="text-xs uppercase tracking-[0.18em] text-ink-faint transition-colors hover:text-ink"
+          className="label text-xs uppercase tracking-[0.18em] text-ink-faint transition-colors hover:text-ink"
         >
           ← Journal
         </Link>
 
-        <h1 className="mt-6 font-serif text-4xl leading-tight text-ink">
+        <h1 className="mt-6 display text-4xl leading-tight text-ink">
           {post.title}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-soft">
           {post.standfirst}
         </p>
-        <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink-faint">
+        <p className="mt-4 label text-xs uppercase tracking-[0.18em] text-ink-faint">
           {formatPostDate(post.date)} · {post.readingMinutes} min
         </p>
 

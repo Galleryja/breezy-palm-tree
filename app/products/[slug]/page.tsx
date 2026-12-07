@@ -45,7 +45,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details className="group border-t border-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-        <h2 className="font-serif text-xl text-ink">{title}</h2>
+        <h2 className="display text-xl text-ink">{title}</h2>
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -142,15 +142,15 @@ export default async function ProductPage({ params }: PageProps) {
         </div>
 
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
             {formatLabel(product.format)} · {product.size}
           </p>
-          <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
+          <h1 className="mt-3 display text-3xl leading-tight text-ink sm:text-4xl">
             {product.name}
           </h1>
           <p className="mt-3 text-base text-ink-soft">{product.tagline}</p>
 
-          <p className="mt-6 font-serif text-2xl tabular-nums text-ink">
+          <p className="mt-6 label text-2xl tabular-nums text-ink">
             {formatPrice(product.priceCents)}
           </p>
 
@@ -173,7 +173,7 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
 
-          <p className="mt-8 font-serif text-lg leading-relaxed text-ink-soft">
+          <p className="mt-8 display-soft text-lg leading-relaxed text-ink-soft">
             {product.description}
           </p>
 
@@ -183,7 +183,7 @@ export default async function ProductPage({ params }: PageProps) {
               jojoba alone and has no base to work together. */}
           {product.format === "balm" ? (
             <section className="mt-8">
-              <h2 className="font-serif text-lg text-ink">
+              <h2 className="display text-lg text-ink">
                 {BASE_TOGETHER_HEADING}
               </h2>
               <ul className="mt-3 space-y-2">

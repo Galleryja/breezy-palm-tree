@@ -52,7 +52,7 @@ export function CartView() {
         <p className="text-base text-ink-soft">Your bag is empty.</p>
         <Link
           href="/products"
-          className="mt-6 inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+          className="mt-6 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
         >
           Shop the Range
         </Link>
@@ -75,7 +75,7 @@ export function CartView() {
             <div className="flex-1">
               <Link
                 href={`/products/${line.slug}`}
-                className="font-serif text-lg text-ink hover:underline"
+                className="display text-lg text-ink hover:underline"
               >
                 {line.product.name}
               </Link>
@@ -113,7 +113,7 @@ export function CartView() {
               </div>
             </div>
 
-            <p className="shrink-0 text-sm tabular-nums text-ink">
+            <p className="shrink-0 label text-sm tabular-nums text-ink">
               {formatPrice(line.lineTotalCents)}
             </p>
           </li>
@@ -121,11 +121,11 @@ export function CartView() {
       </ul>
 
       <aside className="h-fit rounded-lg border border-line bg-paper-deep p-6">
-        <h2 className="font-serif text-lg text-ink">Summary</h2>
+        <h2 className="display text-lg text-ink">Summary</h2>
 
         <div className="mt-4 flex justify-between text-sm text-ink-soft">
           <span>Subtotal</span>
-          <span className="tabular-nums text-ink">
+          <span className="label tabular-nums text-ink">
             {formatPrice(subtotalCents)}
           </span>
         </div>
@@ -137,7 +137,7 @@ export function CartView() {
           type="button"
           onClick={checkout}
           disabled={pending}
-          className="mt-6 w-full rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 w-full rounded-full bg-ink px-6 py-3.5 label text-sm text-paper transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Redirecting…" : "Checkout"}
         </button>

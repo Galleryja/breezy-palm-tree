@@ -13,7 +13,7 @@ export default function HomePage() {
 
       <section className="wrap rule py-16">
         <div className="mb-10">
-          <h2 className="font-serif text-2xl text-ink">The Balms</h2>
+          <h2 className="display text-2xl text-ink">The Balms</h2>
           <p className="measure mt-2 text-sm leading-relaxed text-ink-soft">
             Whipped tallow moisturizer works naturally with your skin to help
             lock in moisture, leave it soft, and visibly supple.
@@ -29,7 +29,7 @@ export default function HomePage() {
 
       <section className="wrap rule py-16">
         <div className="mb-10">
-          <h2 className="font-serif text-2xl text-ink">The Rollers</h2>
+          <h2 className="display text-2xl text-ink">The Rollers</h2>
           <p className="measure mt-2 text-sm leading-relaxed text-ink-soft">
             The same three blends in organic jojoba, to carry. They wear longest
             layered over their matching balm.
@@ -60,7 +60,7 @@ export default function HomePage() {
             },
           ].map((item) => (
             <div key={item.title}>
-              <h3 className="font-serif text-lg text-ink">{item.title}</h3>
+              <h3 className="display text-lg text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 {item.body}
               </p>

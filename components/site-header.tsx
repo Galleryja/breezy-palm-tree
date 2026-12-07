@@ -47,7 +47,7 @@ export function SiteHeader() {
             Bag
             {/* Render the count only after hydration, or server and client
                 markup disagree and React logs a mismatch. */}
-            <span className="tabular-nums">
+            <span className="label tabular-nums">
               {ready && count > 0 ? ` (${count})` : ""}
             </span>
           </Link>

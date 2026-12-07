@@ -13,16 +13,16 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="mt-4">
-        <p className="text-xs uppercase tracking-[0.18em] text-ink-faint">
+        <p className="label text-xs uppercase tracking-[0.18em] text-ink-faint">
           {formatLabel(product.format)}
         </p>
-        <h3 className="mt-1 font-serif text-lg leading-snug text-ink">
+        <h3 className="mt-1 display text-lg leading-snug text-ink">
           {product.name}
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-ink-soft">
           {product.tagline}
         </p>
-        <p className="mt-2 text-sm tabular-nums text-ink">
+        <p className="mt-2 label text-sm tabular-nums text-ink">
           {formatPrice(product.priceCents)}
           <span className="text-ink-faint"> · {product.size}</span>
         </p>

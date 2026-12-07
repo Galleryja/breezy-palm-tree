@@ -34,10 +34,10 @@ export default async function SuccessPage({ searchParams }: PageProps) {
       {paid ? (
         <>
           <ClearCartOnMount />
-          <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
             Order confirmed
           </p>
-          <h1 className="mt-4 font-serif text-3xl leading-tight text-ink">
+          <h1 className="mt-4 display text-3xl leading-tight text-ink">
             Thank you — your order is in.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-ink-soft">
@@ -49,7 +49,7 @@ export default async function SuccessPage({ searchParams }: PageProps) {
         </>
       ) : (
         <>
-          <h1 className="font-serif text-3xl leading-tight text-ink">
+          <h1 className="display text-3xl leading-tight text-ink">
             We Could Not Confirm This Order
           </h1>
           <p className="mt-5 text-base leading-relaxed text-ink-soft">
@@ -62,7 +62,7 @@ export default async function SuccessPage({ searchParams }: PageProps) {
 
       <Link
         href="/products"
-        className="mt-8 inline-flex items-center rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+        className="mt-8 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
       >
         Back to the Range
       </Link>

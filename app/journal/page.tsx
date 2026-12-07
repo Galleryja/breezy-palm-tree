@@ -16,10 +16,10 @@ export default function JournalPage() {
   return (
     <div className="wrap py-16">
       <article className="measure">
-        <p className="text-xs uppercase tracking-[0.22em] text-ink-faint">
+        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
           Journal
         </p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">
+        <h1 className="mt-4 display text-4xl leading-tight text-ink">
           Notes on the Materials
         </h1>
         <p className="mt-6 text-base leading-relaxed text-ink-soft">
@@ -35,10 +35,10 @@ export default function JournalPage() {
               href={`/journal/${post.slug}`}
               className="rule block pt-8 group"
             >
-              <p className="text-xs uppercase tracking-[0.18em] text-ink-faint">
+              <p className="label text-xs uppercase tracking-[0.18em] text-ink-faint">
                 {formatPostDate(post.date)} · {post.readingMinutes} min
               </p>
-              <h2 className="mt-2 font-serif text-2xl text-ink group-hover:text-accent">
+              <h2 className="mt-2 display text-2xl text-ink group-hover:text-accent">
                 {post.title}
               </h2>
               <p className="mt-2 text-base leading-relaxed text-ink-soft">
