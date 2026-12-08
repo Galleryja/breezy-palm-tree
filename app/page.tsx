@@ -12,21 +12,11 @@ export default function HomePage() {
       <Hero />
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Eyebrow, then the product name as the heading, then the
-            body — the same three-part header the Shop page uses. The
-            section used to be headed "The Balms" with the product name
-            buried in the first three words of the body, where nobody
-            scanning the page would read it. */}
         <div className="mb-10">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-            The Balms
-          </p>
-          <h2 className="mt-3 display text-3xl leading-tight text-ink md:text-4xl">
-            Whipped Tallow Moisturizer
-          </h2>
-          <p className="measure mt-4 text-base leading-relaxed text-ink-soft">
-            Melts on contact and absorbs instead of sitting on top. It seals
-            in moisture and leaves skin soft and visibly smoother.
+          <h2 className="display text-2xl text-ink">The Balms</h2>
+          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
+            Whipped tallow moisturizer works naturally with your skin to help
+            lock in moisture, leave it soft, and visibly supple.
           </p>
         </div>
 
@@ -39,16 +29,10 @@ export default function HomePage() {
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-            The Rollers
-          </p>
-          <h2 className="mt-3 display text-3xl leading-tight text-ink md:text-4xl">
-            Perfume Roller Oil
-          </h2>
-          <p className="measure mt-4 text-base leading-relaxed text-ink-soft">
-            The same three blends in organic jojoba. No alcohol and no
-            synthetic fragrance, so it sits close to the skin and opens
-            slowly. It lasts longest layered over its matching balm.
+          <h2 className="display text-2xl text-ink">The Rollers</h2>
+          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
+            The same three blends in organic jojoba, to carry. They wear longest
+            layered over their matching balm.
           </p>
         </div>
 
