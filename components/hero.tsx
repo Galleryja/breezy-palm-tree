@@ -78,22 +78,38 @@ export function Hero() {
       </div>
 
       <div className="wrap pb-6 pt-10 md:pb-8 md:pt-16">
-        <h1 className="display text-3xl leading-[1.15] text-ink md:text-5xl">
-          Elevated Skincare for the everyday.
+        {/* The headline carries this block, so it is set large with the
+            leading pulled in under 1. The break is forced from md up,
+            where the line would otherwise wrap after "for the" and leave
+            "everyday." stranded; below md it is hidden and the line
+            wraps on its own, because a forced break at phone width gives
+            three ragged lines. */}
+        <h1 className="display text-[2.5rem] leading-[1.0] text-ink sm:text-6xl md:text-7xl">
+          Elevated Skincare
+          <br className="hidden md:inline" />{" "}
+          for the everyday.
         </h1>
 
-        {/* Client-written, set as written, same at every width. */}
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:mt-6">
-          Natural ingredients, chosen for what they do.
-          <br />
-          No fillers. No synthetic bulk.
+        {/* Client-written. Set as one paragraph rather than two hard
+            lines so it reflows with the measure. */}
+        <p className="measure mt-7 text-base leading-relaxed text-ink-soft md:mt-8">
+          Natural ingredients, chosen for what they do. No fillers, no
+          synthetic bulk.
         </p>
 
+        {/* The arrow nudges on hover. Transform only, so it costs no
+            layout and the link's hit area does not move. */}
         <Link
           href="/about"
-          className="mt-6 inline-block text-sm text-ink-soft underline underline-offset-4 transition-colors hover:text-ink"
+          className="group mt-7 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
         >
-          Why tallow?
+          <span className="underline underline-offset-4">Why tallow?</span>
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover:translate-x-1"
+          >
+            &rarr;
+          </span>
         </Link>
       </div>
     </section>
