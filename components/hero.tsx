@@ -78,47 +78,59 @@ export function Hero() {
       </div>
 
       <div className="wrap pb-6 pt-10 md:pb-8 md:pt-16">
-        {/* The headline carries this block, so it is set large with the
-            leading pulled in under 1. The break is forced from md up,
-            where the line would otherwise wrap after "for the" and leave
-            "everyday." stranded; below md it is hidden and the line
-            wraps on its own, because a forced break at phone width gives
-            three ragged lines. */}
-        {/* Two weights, so the line carries its own hierarchy: the claim
-            at 800 in full ink, the qualifier at 500 in a softer one. The
-            size and leading live on the h1; the faces live on the spans,
-            because .display and .display-soft each set their own weight
-            and tracking. From md the forced break lands exactly where
-            the weight changes, so the two halves read as two lines. */}
-        <h1 className="text-[2.5rem] leading-[1.0] sm:text-6xl md:text-7xl">
-          <span className="display text-ink">Elevated Skincare</span>
-          <br className="hidden md:inline" />{" "}
-          <span className="display-soft text-ink-faint">
-            for the everyday.
-          </span>
-        </h1>
+        {/* Asymmetric from lg up: the headline takes the left seven
+            columns, the strapline and link the right five, and the two
+            sit on a shared baseline rather than a shared top, so the
+            small text aligns with the bottom of the big text.
 
-        {/* Client-written. Set as one paragraph rather than two hard
-            lines so it reflows with the measure. */}
-        <p className="measure mt-7 text-base leading-relaxed text-ink-soft md:mt-8">
-          Natural ingredients, chosen for what they do. No fillers, no
-          synthetic bulk.
-        </p>
+            lg rather than md: at 768px seven of twelve columns is only
+            about 405px, which breaks the headline into four ragged
+            lines. Below lg it stacks and runs full width. */}
+        <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
+          {/* Two weights, so the line carries its own hierarchy: the
+              claim at 800 in full ink, the qualifier at 500 in a softer
+              one. Size and leading live on the h1; the faces live on
+              the spans, because .display and .display-soft each set
+              their own weight and tracking.
 
-        {/* The arrow nudges on hover. Transform only, so it costs no
-            layout and the link's hit area does not move. */}
-        <Link
-          href="/about"
-          className="group mt-7 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
-        >
-          <span className="underline underline-offset-4">Why tallow?</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-1"
-          >
-            &rarr;
-          </span>
-        </Link>
+              56px from md rather than the 72px it was at full width:
+              seven of twelve columns is about 590px at desktop, and
+              "Elevated Skincare" at 72px does not fit on one line in
+              that. The break is forced from md so it lands exactly
+              where the weight changes; below md it is hidden and the
+              line wraps on its own. */}
+          <h1 className="text-[2.5rem] leading-[1.02] sm:text-5xl lg:col-span-7 lg:text-[3.5rem]">
+            <span className="display text-ink">Elevated Skincare</span>
+            <br className="hidden md:inline" />{" "}
+            <span className="display-soft text-ink-faint">
+              for the everyday.
+            </span>
+          </h1>
+
+          <div className="lg:col-span-5 lg:pb-2">
+            {/* Client-written. One paragraph rather than two hard lines,
+                so it reflows inside whatever width the column gives. */}
+            <p className="text-base leading-relaxed text-ink-soft">
+              Natural ingredients, chosen for what they do. No fillers, no
+              synthetic bulk.
+            </p>
+
+            {/* The arrow nudges on hover. Transform only, so it costs no
+                layout and the link's hit area does not move. */}
+            <Link
+              href="/about"
+              className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
+            >
+              <span className="underline underline-offset-4">Why tallow?</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
