@@ -84,10 +84,18 @@ export function Hero() {
             "everyday." stranded; below md it is hidden and the line
             wraps on its own, because a forced break at phone width gives
             three ragged lines. */}
-        <h1 className="display text-[2.5rem] leading-[1.0] text-ink sm:text-6xl md:text-7xl">
-          Elevated Skincare
+        {/* Two weights, so the line carries its own hierarchy: the claim
+            at 800 in full ink, the qualifier at 500 in a softer one. The
+            size and leading live on the h1; the faces live on the spans,
+            because .display and .display-soft each set their own weight
+            and tracking. From md the forced break lands exactly where
+            the weight changes, so the two halves read as two lines. */}
+        <h1 className="text-[2.5rem] leading-[1.0] sm:text-6xl md:text-7xl">
+          <span className="display text-ink">Elevated Skincare</span>
           <br className="hidden md:inline" />{" "}
-          for the everyday.
+          <span className="display-soft text-ink-faint">
+            for the everyday.
+          </span>
         </h1>
 
         {/* Client-written. Set as one paragraph rather than two hard
