@@ -12,16 +12,9 @@ export default function HomePage() {
       <Hero />
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Asymmetric header: the heading takes the left four columns,
-            the description the right eight, and the two sit on a shared
-            baseline. The heading is short, so it gets the narrower side
-            and the copy gets the room. Stacks below md, where it reads
-            as the old heading-over-paragraph. */}
-        <div className="mb-10 grid gap-3 md:grid-cols-12 md:items-end md:gap-12">
-          <h2 className="display text-3xl leading-tight text-ink md:col-span-4 md:text-4xl">
-            The Balms
-          </h2>
-          <p className="text-base leading-relaxed text-ink-soft md:col-span-8 md:pb-1">
+        <div className="mb-10">
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Balms</h2>
+          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
             Whipped tallow moisturizer works naturally with your skin to help
             lock in moisture, leave it soft, and visibly supple.
           </p>
@@ -35,11 +28,9 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        <div className="mb-10 grid gap-3 md:grid-cols-12 md:items-end md:gap-12">
-          <h2 className="display text-3xl leading-tight text-ink md:col-span-4 md:text-4xl">
-            The Rollers
-          </h2>
-          <p className="text-base leading-relaxed text-ink-soft md:col-span-8 md:pb-1">
+        <div className="mb-10">
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Rollers</h2>
+          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
             The same three blends in organic jojoba, to carry. They wear longest
             layered over their matching balm.
           </p>
