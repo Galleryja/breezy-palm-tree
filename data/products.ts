@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
       "Contains benzyl benzoate, benzyl salicylate, linalool, farnesol, geraniol and isoeugenol, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Reapply through the day as you like.",
-    swatch: ["#f8f2e4", "#c2a361"],
+    swatch: ["#cccedb", "#c2a361"],
     bestFor: "Lush, warm and unhurried",
   },
   {
@@ -320,7 +320,7 @@ export const PRODUCTS: Product[] = [
     allergens: "Contains limonene, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Warm it in with a fingertip; the resins open up with skin heat. Unisex, and it wears well in cold weather.",
-    swatch: ["#f3ece1", "#96784f"],
+    swatch: ["#cccedb", "#96784f"],
     bestFor: "Quiet, grounded and worn close",
   },
   {
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
       "Contains linalool, limonene, geraniol and citral, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Lighter than the other two, so it suits daytime and reapplying without it building up. Safe to wear in sun.",
-    swatch: ["#f7f4e6", "#a89a5e"],
+    swatch: ["#cccedb", "#a89a5e"],
     bestFor: "Clear-headed and uncomplicated",
   },
 ];
