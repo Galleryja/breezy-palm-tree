@@ -71,8 +71,8 @@ export default function HomePage() {
               body: "Mango butter, jojoba and every essential oil are certified organic. The full ingredient list is on every product page — read it before you buy, not after the carton arrives.",
             },
             {
-              title: "Two Ways to Wear It",
-              body: "Every blend comes as a balm and as a roller. The balm for skin, the roller to carry. The same blend either way, so the two read as one thing rather than two.",
+              title: "Works With Your Skin",
+              body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, nourished, visibly smoother skin.",
             },
           ].map((item) => (
             <div
