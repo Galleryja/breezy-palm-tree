@@ -395,7 +395,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
     body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
   },
   {
-    title: "Light on skin",
+    title: "Provides support",
     body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
