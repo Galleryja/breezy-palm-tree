@@ -19,25 +19,43 @@ export default function AboutPage() {
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
             Approach
           </p>
+          {/* What is in the jar leads the page, so this is the h1 and Why
+              Tallow follows as the first of the two tile sections. The
+              alternative was keeping Why Tallow as the h1 and putting an
+              h2 above it, which reads wrong to a screen reader. */}
           <h1 className="mt-4 display text-4xl leading-tight text-ink">
-            Why Tallow
+            The Same Base, Every Jar
           </h1>
 
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
+            Grass-fed tallow, mango butter, jojoba and squalane, whipped into
+            a balm for soft, nourished, visibly smoother skin. Nothing else.
+          </p>
+        </header>
+
+        {/* Set at the h1's size, not the 2xl the prose headings below use.
+            Why Tallow and Why Botanicals are the page's two tile sections
+            and read as a pair; the headings after them are subsections of
+            the argument, so they stay smaller. */}
+        <div className="measure">
+          <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
+            Why Tallow
+          </h2>
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
             People are tired of cheap, mass-produced bases and chemically
             derived fragrance. They&apos;re choosing natural ingredients that
             benefit skin not mask it. Tallow has been used for centuries and is
             making a comeback. Here is what it actually does.
           </p>
-        </header>
+        </div>
 
         <Tiles items={WHY_TALLOW} />
 
         <div className="measure">
-          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
+          <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
             Why Botanicals
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-ink-soft">
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
             Tallow is what it&apos;s built on. The rest of the jar is
             botanicals. Each one there for a reason, not to pad a label out
             or added to sound clinical but too small to make an impact.
@@ -48,17 +66,6 @@ export default function AboutPage() {
         <Tiles items={WHY_BOTANICALS} />
 
         <div className="measure">
-          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
-            The Same Base, Every Jar
-          </h2>
-          <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
-            <p>
-              Grass-fed tallow, mango butter, jojoba and squalane, whipped
-              into a balm for soft, nourished, visibly smoother skin.
-              Nothing else.
-            </p>
-          </div>
-
           <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
             A Short List Is the Point
           </h2>
