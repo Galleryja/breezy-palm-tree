@@ -110,7 +110,7 @@ export function Hero() {
           <div className="lg:col-span-5 lg:pb-2">
             {/* Client-written. One paragraph rather than two hard lines,
                 so it reflows inside whatever width the column gives. */}
-            <p className="text-base leading-relaxed text-ink-soft">
+            <p className="text-lg leading-relaxed text-ink-soft">
               Natural ingredients, chosen for what they do. No fillers, no
               synthetic bulk.
             </p>
