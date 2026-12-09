@@ -396,7 +396,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
   },
   {
     title: "Healthier-looking skin",
-    body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
+    body: "Something skin already makes, but we lose with age. Supportive. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
     title: "Wholesome by nature",
