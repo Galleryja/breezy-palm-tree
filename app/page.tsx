@@ -41,8 +41,8 @@ export default function HomePage() {
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
             <span className="display-soft text-ink">Natural perfume</span> —
             three blends in organic jojoba, to carry. The essence of the plant
-            itself, subtle rather than loud. They wear longest layered over
-            their matching balm.
+            itself: uplifting, and subtle rather than loud. They wear longest
+            layered over their matching balm.
           </p>
         </div>
 
