@@ -4,29 +4,19 @@
 export default function Preview() {
   const options = [
     {
-      key: "LIVE",
-      title: "Light on the Skin",
-      body: "Tallow sounds heavy. Whipped, it is not. The cream goes on light, sinks in fast, and leaves skin soft rather than slick. The scent is faint, natural, and it fades.",
+      key: "YOURS \u2014 verbatim",
+      title: "Works With Your Skin",
+      body: "A moisturizer that works with your skin, combining active natural ingredients for soft, nourished, visibly smoother skin.",
     },
     {
-      key: "A",
-      title: "Rich, Never Heavy",
-      body: "It melts the moment it touches skin, sinks in within seconds, and leaves softness behind — no film, no shine, no waiting around with greasy hands.",
+      key: "E \u2014 tightened",
+      title: "Works With Your Skin",
+      body: "A moisturizer that works with your skin, not on top of it. Natural ingredients, chosen to leave skin soft, nourished and visibly smoother.",
     },
     {
-      key: "B",
-      title: "Barely There",
-      body: "Whipped until it is barely there. Melts at body heat, sinks in fast, leaves skin soft instead of slick. The scent is faint, and it fades.",
-    },
-    {
-      key: "C",
-      title: "Light on the Skin",
-      body: "Heavy is what people expect from tallow. This is not that. Whipped soft, it melts on contact and sinks in before you have finished rubbing it in.",
-    },
-    {
-      key: "D",
-      title: "Melts, Not Sits",
-      body: "Most balms sit on top of skin. This one melts into it — whipped light, gone in seconds, soft rather than slick, with a scent that fades as it goes.",
+      key: "F \u2014 verbs first",
+      title: "Works With Your Skin",
+      body: "Natural ingredients, chosen to do something. They work with your skin rather than coat it \u2014 soft, nourished, visibly smoother.",
     },
   ];
 
