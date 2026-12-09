@@ -67,7 +67,7 @@ export default function HomePage() {
               body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, visibly smoother skin. Provides nourishment and barrier support.",
             },
             {
-              title: "100% Free of Fillers and Toxins",
+              title: "100% Free of Fillers and Synthetics",
               body: "Tallow from grass-fed cattle and organic botanicals. Nothing that does not belong. Clean, simple, natural power.",
             },
             {
