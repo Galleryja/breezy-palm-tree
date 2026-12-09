@@ -71,8 +71,8 @@ export default function HomePage() {
               body: "Mango butter, jojoba and every essential oil are certified organic. The full ingredient list is on every product page — read it before you buy, not after the carton arrives.",
             },
             {
-              title: "Light on the Skin",
-              body: "Tallow sounds heavy. Whipped, it is not. The cream goes on light, sinks in fast, and leaves skin soft rather than slick. The scent is faint, natural, and it fades.",
+              title: "Works With Your Skin",
+              body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, nourished, visibly smoother skin.",
             },
           ].map((item) => (
             <div
