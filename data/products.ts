@@ -387,19 +387,19 @@ export const WHY_TALLOW: { title: string; body: string }[] = [
  */
 export const WHY_BOTANICALS: { title: string; body: string }[] = [
   {
-    title: "Cushion that lasts",
+    title: "Moisture that lasts",
     body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
   },
   {
-    title: "The closest plant match to skin",
+    title: "Lightweight",
     body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
   },
   {
-    title: "Light on skin",
-    body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
+    title: "Healthier-looking skin",
+    body: "From olives \u2014 something skin already makes, but we lose with age. Light and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
-    title: "Scent from the plant itself",
+    title: "Wholesome by nature",
     body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being.",
   },
 ];
