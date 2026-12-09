@@ -399,7 +399,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
     body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
-    title: "Scent from the plant itself",
+    title: "Balancing & wholesome",
     body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being.",
   },
 ];
