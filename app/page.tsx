@@ -71,8 +71,8 @@ export default function HomePage() {
               body: "Mango butter, jojoba and every essential oil are certified organic. The full ingredient list is on every product page — read it before you buy, not after the carton arrives.",
             },
             {
-              title: "Two Ways to Wear It",
-              body: "Every blend comes as a balm and as a roller. The balm for skin, the roller to carry. The same blend either way, so the two read as one thing rather than two.",
+              title: "Light on the Skin",
+              body: "Tallow sounds heavy. Whipped, it is not. The cream goes on light, sinks in fast, and leaves skin soft rather than slick. The scent is faint, natural, and it fades.",
             },
           ].map((item) => (
             <div
