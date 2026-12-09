@@ -28,7 +28,9 @@ export default function ProductsPage() {
         </p>
       </header>
 
-      <div className="mt-14">
+      {/* scroll-mt clears the sticky header, which is 64px on a phone
+          and 80px from sm up; without it the heading lands underneath. */}
+      <div id="balms" className="mt-14 scroll-mt-24">
         <h2 className="display-soft text-3xl text-ink-soft">
           Whipped Tallow Balm
         </h2>
@@ -39,7 +41,7 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      <div className="rule mt-20 pt-12">
+      <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
         <h2 className="display-soft text-3xl text-ink-soft">
           Perfume Roller
         </h2>
