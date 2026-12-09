@@ -387,7 +387,7 @@ export const WHY_TALLOW: { title: string; body: string }[] = [
  */
 export const WHY_BOTANICALS: { title: string; body: string }[] = [
   {
-    title: "Cushion that lasts",
+    title: "Moisture that lasts",
     body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
   },
   {
