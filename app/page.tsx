@@ -72,7 +72,7 @@ export default function HomePage() {
             },
             {
               title: "Two Ways to Wear It",
-              body: "Every blend comes as a balm and as a roller. Wear either alone, or layer the roller over the balm — tallow holds a scent far longer than bare skin does.",
+              body: "Every blend comes as a balm and as a roller. The balm for skin, the roller to carry. The same blend either way, so the two read as one thing rather than two.",
             },
           ].map((item) => (
             <div
