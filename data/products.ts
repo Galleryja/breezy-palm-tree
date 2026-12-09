@@ -380,6 +380,30 @@ export const WHY_TALLOW: { title: string; body: string }[] = [
   },
 ];
 
+/**
+ * The other three quarters of the jar. WHY_TALLOW argues for the fat; this
+ * says what is whipped into it and why each one is there. Every claim here
+ * is a restatement of BALM_BASE_NOTES above, so the two cannot drift.
+ */
+export const WHY_BOTANICALS: { title: string; body: string }[] = [
+  {
+    title: "Cushion that lasts",
+    body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade and almost scentless, so the blend on top does the talking.",
+  },
+  {
+    title: "The closest plant match to skin",
+    body: "Organic jojoba is a liquid wax, not an oil, and nothing in the plant world comes nearer to skin's own. It sinks in easily and finishes silky.",
+  },
+  {
+    title: "Light, not thin",
+    body: "Squalane, plant-derived from olives, is the stable form of something skin already makes. It takes the weight out of the butters without thinning them.",
+  },
+  {
+    title: "Scent from the plant itself",
+    body: "Every oil in the three blends is certified organic. No synthetic fragrance, and the allergens that occur naturally in each are published before you buy.",
+  },
+];
+
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
