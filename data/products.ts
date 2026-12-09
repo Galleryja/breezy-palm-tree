@@ -400,7 +400,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
   },
   {
     title: "Wholesome by nature",
-    body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being.",
+    body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being. Chosen for how it behaves on skin as much as how it smells.",
   },
 ];
 
