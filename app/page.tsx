@@ -37,9 +37,11 @@ export default function HomePage() {
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
           <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Rollers</h2>
+          {/* Product name in full ink, matching The Balms above. */}
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-            The same three blends in organic jojoba, to carry. They wear longest
-            layered over their matching balm.
+            <span className="display-soft text-ink">Natural perfume</span> —
+            three blends in organic jojoba, to carry. The essence of the plant
+            itself: uplifting, supporting, and subtle rather than loud.
           </p>
         </div>
 
@@ -70,7 +72,7 @@ export default function HomePage() {
             },
             {
               title: "Two Ways to Wear It",
-              body: "Every blend comes as a balm and as a roller. Wear either alone, or layer the roller over the balm — tallow holds a scent far longer than bare skin does.",
+              body: "Every blend comes as a balm and as a roller. The balm for skin, the roller to carry. The same blend either way, so the two read as one thing rather than two.",
             },
           ].map((item) => (
             <div

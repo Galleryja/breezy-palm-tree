@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
     allergens:
       "Contains benzyl benzoate, benzyl salicylate, linalool, farnesol, geraniol and isoeugenol, occurring naturally in the essential oils.",
     howToUse:
-      "Roll onto pulse points — wrists, throat, behind the ears. Over a balm it lasts noticeably longer than on bare skin. Reapply through the day as you like.",
+      "Roll onto pulse points — wrists, throat, behind the ears. Reapply through the day as you like.",
     swatch: ["#f8f2e4", "#c2a361"],
     bestFor: "Lush, warm and unhurried",
   },
