@@ -22,8 +22,8 @@ export default function HomePage() {
             <span className="display-soft text-ink">
               Whipped tallow moisturizer
             </span>{" "}
-            works naturally with your skin to help lock in moisture, leave it
-            soft, and visibly supple.
+            — works naturally with your skin to help lock in moisture, leave
+            it soft, and visibly supple.
           </p>
         </div>
 
