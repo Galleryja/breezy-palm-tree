@@ -41,7 +41,7 @@ export default function AboutPage() {
             Tallow is what it&apos;s built on. The rest of the jar is
             botanicals. Each one there for a reason, not to pad a label out
             or added to sound clinical but too small to make an impact.
-            Simple, natural powerhouse.
+            Nothing in the jar is idle.
           </p>
         </div>
 
