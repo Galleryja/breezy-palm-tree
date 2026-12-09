@@ -33,11 +33,15 @@ export default function AboutPage() {
 
         <Tiles items={WHY_TALLOW} />
 
+        {/* Set at the h1's size, not the 2xl the prose headings below use.
+            Why Tallow and Why Botanicals are the page's two tile sections
+            and read as a pair; the headings after them are subsections of
+            the argument, so they stay smaller. */}
         <div className="measure">
-          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
+          <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
             Why Botanicals
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-ink-soft">
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
             Tallow is what it&apos;s built on. The rest of the jar is
             botanicals. Each one there for a reason, not to pad a label out
             or added to sound clinical but too small to make an impact.
