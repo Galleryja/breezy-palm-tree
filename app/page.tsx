@@ -63,16 +63,16 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
-              title: "Grass-Fed, Always",
-              body: "Tallow from grass-fed cattle, rendered clean. It is the whole reason the balm works the way it does, so it is not something we would quietly downgrade.",
-            },
-            {
-              title: "Organic Botanicals",
-              body: "Mango butter, jojoba and every essential oil are certified organic. The full ingredient list is on every product page — read it before you buy, not after the carton arrives.",
-            },
-            {
               title: "Works With Your Skin",
-              body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, nourished, visibly smoother skin.",
+              body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, visibly smoother skin. Provides nourishment and barrier support.",
+            },
+            {
+              title: "100% Free of Fillers and Toxins",
+              body: "Tallow from grass-fed cattle and organic botanicals. Nothing that does not belong. Clean, simple, natural power.",
+            },
+            {
+              title: "Small Batch",
+              body: "Made fresh in small batches in Cave Creek, Arizona. Peak potency, every time. Our products are made to sink into the skin, not sit on top of it. It will not clog your pores. Safe for sensitive skin, with natural scents.",
             },
           ].map((item) => (
             <div
