@@ -14,9 +14,16 @@ export default function HomePage() {
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
           <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Balms</h2>
+          {/* The product name is set in full ink at the display face's
+              500, so the thing being sold steps forward out of the grey
+              and the explanation stays quiet behind it. Same move as the
+              two weights in the hero headline. The words are unchanged. */}
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-            Whipped tallow moisturizer works naturally with your skin to help
-            lock in moisture, leave it soft, and visibly supple.
+            <span className="display-soft text-ink">
+              Whipped tallow moisturizer
+            </span>{" "}
+            works naturally with your skin to help lock in moisture, leave it
+            soft, and visibly supple.
           </p>
         </div>
 
