@@ -391,7 +391,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
     body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
   },
   {
-    title: "Light & soaks in",
+    title: "Lightweight",
     body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
   },
   {
