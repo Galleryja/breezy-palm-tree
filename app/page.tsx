@@ -63,16 +63,16 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
-              title: "Works With Your Skin",
-              body: "A moisturizer that works with your skin, combining hardworking natural ingredients for soft, visibly smoother skin. Provides nourishment and barrier support.",
+              title: "Barrier Support",
+              body: "Natural ingredients that do real work. Skin left soft, nourished and visibly smoother, with the barrier better off than it started.",
             },
             {
-              title: "100% Free of Fillers and Synthetics",
-              body: "Tallow from grass-fed cattle and organic botanicals. Nothing that does not belong. Clean, simple, natural power.",
+              title: "100% Natural, No Fillers",
+              body: "Grass-fed tallow. Organic botanicals. That is the whole list.",
             },
             {
-              title: "Small Batch",
-              body: "Made fresh in small batches in Cave Creek, Arizona. Peak potency, every time. Our products are made to sink into the skin, not sit on top of it. It will not clog your pores. Safe for sensitive skin, with natural scents.",
+              title: "Made Fresh",
+              body: "Small batches, Cave Creek, Arizona. Sinks in, never sits. Will not clog pores. Safe for sensitive skin.",
             },
           ].map((item) => (
             <div
