@@ -293,7 +293,7 @@ export const PRODUCTS: Product[] = [
       "Contains benzyl benzoate, benzyl salicylate, linalool, farnesol, geraniol and isoeugenol, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Reapply through the day as you like.",
-    swatch: ["#f8f2e4", "#c2a361"],
+    swatch: ["#cccedb", "#c2a361"],
     bestFor: "Lush, warm and unhurried",
   },
   {
@@ -320,7 +320,7 @@ export const PRODUCTS: Product[] = [
     allergens: "Contains limonene, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Warm it in with a fingertip; the resins open up with skin heat. Unisex, and it wears well in cold weather.",
-    swatch: ["#f3ece1", "#96784f"],
+    swatch: ["#cccedb", "#96784f"],
     bestFor: "Quiet, grounded and worn close",
   },
   {
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
       "Contains linalool, limonene, geraniol and citral, occurring naturally in the essential oils.",
     howToUse:
       "Roll onto pulse points — wrists, throat, behind the ears. Lighter than the other two, so it suits daytime and reapplying without it building up. Safe to wear in sun.",
-    swatch: ["#f7f4e6", "#a89a5e"],
+    swatch: ["#cccedb", "#a89a5e"],
     bestFor: "Clear-headed and uncomplicated",
   },
 ];
@@ -377,6 +377,30 @@ export const WHY_TALLOW: { title: string; body: string }[] = [
   {
     title: "Gentle and nourishing",
     body: "Grass-fed tallow naturally contains conjugated linoleic acid (CLA) and palmitoleic acid, giving it a rich, nourishing feel that suits dry and sensitive skin.",
+  },
+];
+
+/**
+ * The other three quarters of the jar. WHY_TALLOW argues for the fat; this
+ * says what is whipped into it and why each one is there. Every claim here
+ * is a restatement of BALM_BASE_NOTES above, so the two cannot drift.
+ */
+export const WHY_BOTANICALS: { title: string; body: string }[] = [
+  {
+    title: "Cushion that lasts",
+    body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
+  },
+  {
+    title: "The closest plant match to skin",
+    body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
+  },
+  {
+    title: "Light on skin",
+    body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
+  },
+  {
+    title: "Scent from the plant itself",
+    body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being.",
   },
 ];
 

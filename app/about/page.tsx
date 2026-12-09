@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WHY_TALLOW } from "@/data/products";
+import { WHY_BOTANICALS, WHY_TALLOW } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Approach",
@@ -31,37 +31,21 @@ export default function AboutPage() {
           </p>
         </header>
 
-        {/* Four square tiles rather than a bulleted list. One column on a
-            phone, two on a tablet, four across from 1024px.
+        <Tiles items={WHY_TALLOW} />
 
-            The square itself starts at 1088px, not at 1024px, because that
-            is where .wrap hits its 68rem cap and a tile settles at exactly
-            250px wide. In the 64px band below it a tile is narrower, the
-            longest title takes an extra line, and forcing a square there
-            would push one tile past it and break the row. Without the
-            ratio the grid stretches all four to the tallest instead, so
-            the row stays aligned whatever the text does. */}
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_TALLOW.map((item, n) => (
-            <li
-              key={item.title}
-              className="flex flex-col rounded-xl border border-line bg-paper-deep p-6 lg:p-5 min-[1088px]:aspect-square"
-            >
-              <span
-                aria-hidden="true"
-                className="label text-sm tabular-nums text-accent"
-              >
-                {String(n + 1).padStart(2, "0")}
-              </span>
-              <p className="mt-5 font-medium leading-snug text-ink lg:mt-4">
-                {item.title}
-              </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft lg:leading-[1.5]">
-                {item.body}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="measure">
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
+            Why Botanicals
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-ink-soft">
+            Tallow is what it&apos;s built on. The rest of the jar is
+            botanicals. Each one there for a reason, not to pad a label out
+            or added to sound clinical but too small to make an impact.
+            Four ingredients, all of them working.
+          </p>
+        </div>
+
+        <Tiles items={WHY_BOTANICALS} />
 
         <div className="measure">
           <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
@@ -138,5 +122,42 @@ export default function AboutPage() {
         </div>
       </article>
     </div>
+  );
+}
+
+/**
+ * Four square tiles rather than a bulleted list. One column on a phone, two
+ * on a tablet, four across from 1024px.
+ *
+ * The square itself starts at 1088px, not at 1024px, because that is where
+ * .wrap hits its 68rem cap and a tile settles at exactly 250px wide. In the
+ * 64px band below it a tile is narrower, the longest title takes an extra
+ * line, and forcing a square there would push one tile past it and break
+ * the row. Without the ratio the grid stretches all four to the tallest
+ * instead, so the row stays aligned whatever the text does.
+ */
+function Tiles({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item, n) => (
+        <li
+          key={item.title}
+          className="flex flex-col rounded-xl border border-line bg-paper-deep p-6 lg:p-5 min-[1088px]:aspect-square"
+        >
+          <span
+            aria-hidden="true"
+            className="label text-sm tabular-nums text-accent"
+          >
+            {String(n + 1).padStart(2, "0")}
+          </span>
+          <p className="mt-5 font-medium leading-snug text-ink lg:mt-4">
+            {item.title}
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-soft lg:leading-[1.5]">
+            {item.body}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

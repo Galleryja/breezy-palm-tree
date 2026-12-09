@@ -50,9 +50,13 @@ export function ProductArt({
       {...(priority ? {} : { loading: "lazy" as const })}
     >
       <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={light} />
-          <stop offset="100%" stopColor={light} stopOpacity="0.4" />
+        {/* The ground is flat, with the faintest fall-off to the bottom.
+            It used to fade to 40% opacity, which let the card's warm
+            paper through and left the generated art ending warmer than
+            the photographs, which hold an even cool grey top to bottom. */}
+        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.07" />
         </linearGradient>
         <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor={deep} stopOpacity="0.9" />
@@ -61,7 +65,8 @@ export function ProductArt({
         </linearGradient>
       </defs>
 
-      <rect width="320" height="400" fill={`url(#${id}-bg)`} />
+      <rect width="320" height="400" fill={light} />
+      <rect width="320" height="400" fill={`url(#${id}-shade)`} />
 
       {/* soft ground shadow */}
       <ellipse
