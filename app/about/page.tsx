@@ -38,9 +38,10 @@ export default function AboutPage() {
             Why Botanicals
           </h2>
           <p className="mt-5 text-base leading-relaxed text-ink-soft">
-            Tallow is the fat the balm is built on. The rest of the jar is
-            three plants and nothing else — each one there for a reason we
-            can name, not to pad a label out.
+            Tallow is what it&apos;s built on. The rest of the jar is
+            botanicals. Each one there for a reason, not to pad a label out
+            or added to sound clinical but too small to make an impact.
+            Simple, natural powerhouse.
           </p>
         </div>
 

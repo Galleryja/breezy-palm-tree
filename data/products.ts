@@ -388,19 +388,19 @@ export const WHY_TALLOW: { title: string; body: string }[] = [
 export const WHY_BOTANICALS: { title: string; body: string }[] = [
   {
     title: "Cushion that lasts",
-    body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade and almost scentless, so the blend on top does the talking.",
+    body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
   },
   {
     title: "The closest plant match to skin",
-    body: "Organic jojoba is a liquid wax, not an oil, and nothing in the plant world comes nearer to skin's own. It sinks in easily and finishes silky.",
+    body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
   },
   {
-    title: "Light on most skin",
+    title: "Light on skin",
     body: "From olives, and the stable form of something skin already makes. Lightweight and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
     title: "Scent from the plant itself",
-    body: "Every oil in the three blends is certified organic. No synthetic fragrance, and the allergens that occur naturally in each are published before you buy.",
+    body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being.",
   },
 ];
 
