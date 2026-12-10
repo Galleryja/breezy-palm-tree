@@ -103,7 +103,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
     summary:
-      "Softens and smooths. Velvety, with almost no scent of its own.",
+      "Softens and smooths. Velvety, and slow to fade.",
     source: "Mangifera indica",
     kind: "base",
     usedIn: [],
@@ -144,7 +144,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/squalane.jpg",
     name: "Squalane",
     summary:
-      "Weightless and non-comedogenic. The most stable thing in the jar.",
+      "From olives — something skin makes, but we lose with age. Light and non-comedogenic.",
     source: "Olea europaea, hydrogenated",
     kind: "base",
     usedIn: [],
