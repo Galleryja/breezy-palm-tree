@@ -53,13 +53,14 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Square cards, but only from lg up. aspect-square sets the
-            height from the column width; in a three-column grid narrower
-            than that the longest of the three bodies outruns its square
-            and, because grid items have min-height auto, that one card
-            grows while the other two hold at the square — a ragged row.
-            So: stacked on a phone, three equal-height columns from md,
-            and squares only from lg, where the copy fits inside one. */}
+        {/* No fixed ratio. These were squares from lg up, which at
+            desktop width set a card about 400px deep around three or
+            four lines of copy and left most of each one empty.
+
+            Nothing replaces it: grid items stretch to the tallest in the
+            row by default, so the three stay level on their own and the
+            row is only as deep as the longest body needs. Stacked on a
+            phone, three columns from md. */}
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
@@ -77,7 +78,7 @@ export default function HomePage() {
           ].map((item) => (
             <div
               key={item.title}
-              className="flex flex-col gap-3 rounded-2xl border border-line bg-paper-deep p-7 lg:aspect-square"
+              className="flex flex-col gap-3 rounded-2xl border border-line bg-paper-deep p-7"
             >
               <h3 className="display text-lg text-ink">{item.title}</h3>
               <p className="text-sm leading-relaxed text-ink-soft">
