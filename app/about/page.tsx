@@ -49,10 +49,14 @@ const DOES_NOT: string[] = [
 ];
 
 /**
- * The three prose sections that used to close the page, re-headed as the
- * questions they were already answering. Same words, a third of the
- * height, and a reader can take the one they care about instead of all of
- * it.
+ * What used to close the page, re-headed as the question it was already
+ * answering.
+ *
+ * It was five. Why the Range Stays Small and the three paragraphs of On
+ * Essential Oils were deleted at the client's request, and the four
+ * questions carrying that copy went with them. One question left is not
+ * an accordion: if this redesign is ever shipped, this section wants
+ * either more questions or none, rather than a single row to click.
  *
  * Native details/summary rather than React state: no client component, no
  * hydration, and it still works with keyboard, screen reader and find-in-
@@ -63,30 +67,6 @@ const QUESTIONS: { q: string; a: string[] }[] = [
     q: "Why only four ingredients?",
     a: [
       "We would rather get four ingredients in a proportion we can stand behind than stack a dozen actives at rates nobody publishes. Everything we use is set out on the ingredients page — what it is, what it does, and what is actually documented about it.",
-    ],
-  },
-  {
-    q: "Will you add more blends?",
-    a: [
-      "Three blends is the range, not a step on the way to twenty. Small batches mean nothing sits in a warehouse losing its scent, and every jar gets made properly. If we ever add to it, it will be because something is genuinely missing — not because we wanted something new to sell.",
-    ],
-  },
-  {
-    q: "What do the essential oils actually do?",
-    a: [
-      "Every oil in the blends is certified organic, chosen for how it smells and how it wears. Some carry long histories — frankincense and myrrh have been traded for four thousand years — and we will happily tell you about them. What we can’t do is tell you a balm treats a medical condition. What we do is choose each oil deliberately, for how it behaves on skin as much as how it smells.",
-    ],
-  },
-  {
-    q: "Will it irritate sensitive skin?",
-    a: [
-      "We publish the fragrance allergens that occur naturally in each blend on the product page, before you buy. The citrus blend uses blossom and leaf rather than peel oils, so it will not make skin sun-sensitive. No regulator requires either of those here. It seemed like the obvious thing to do.",
-    ],
-  },
-  {
-    q: "What can’t you tell me?",
-    a: [
-      "The ingredients page records where the category tends to overstate things, including where we would have liked to claim more and could not.",
     ],
   },
 ];
