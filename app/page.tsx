@@ -90,32 +90,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Client-written. A band of nothing but the line, so it lands as
-          a statement rather than as a fourth card: no box, no border of
-          its own beyond the rule, no button.
+      {/* Client-written heading, and it does the work the standalone
+          statement band above used to: that band carried the same line
+          and was removed with this change rather than repeat it.
 
-          A div rather than a section, and the line is a p rather than a
-          heading: it heads nothing, and putting it in the outline would
-          drop "Your skin needs better, not more" into the page's heading
-          list between Made Fresh and Four Ingredients, where a screen
-          reader would announce it as a section label for a section that
-          does not exist. */}
-      <div className="wrap rule pb-14 pt-8 md:pt-10">
-        <div className="measure">
-          <p className="display text-3xl leading-[1.08] text-ink sm:text-4xl md:text-5xl">
-            Your skin needs better, not more.
-          </p>
-          <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Each ingredient earns its place. Try it once. You&apos;ll
-            understand.
-          </p>
-        </div>
-      </div>
+          It reads better here than it did alone. "Each ingredient earns
+          its place" is followed immediately by the four of them, so the
+          claim and its evidence are the same breath.
 
-      {/* Names the base, which the cards above deliberately do not: they
-          say "grass-fed tallow, organic botanicals" and stop. One column
-          of type and one photograph, so the run of bordered boxes above
-          it ends on something that is neither.
+          The section also names the base, which the cards above
+          deliberately do not: they say "grass-fed tallow, organic
+          botanicals" and stop. One column of type and one photograph,
+          so the run of bordered boxes above it ends on something that
+          is neither.
 
           items-center rather than items-start: the text column is shorter
           than the photo at every width that puts them side by side, and
@@ -124,10 +111,11 @@ export default function HomePage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
           <div>
             <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-              Four Ingredients
+              Your skin needs better.
             </h2>
             <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-              The base of every jar. The blends differ; this does not.
+              Each ingredient earns its place. Try it once. You&apos;ll
+              understand.
             </p>
 
             <BaseList />
