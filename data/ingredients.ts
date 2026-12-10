@@ -164,7 +164,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
     summary:
-      "The warm floral heart of Floral, and it lasts for hours.",
+      "Uplifting and properly floral. The warm heart of the blend.",
     source: "Jasminum grandiflorum",
     kind: "oil",
     usedIn: ["Floral"],
@@ -184,7 +184,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
     summary:
-      "A warm base that lingers after the florals fade.",
+      "A buffer against free radicals. Warm, not sweet.",
     source: "Vanilla planifolia",
     kind: "oil",
     usedIn: ["Floral"],
@@ -208,7 +208,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
     summary:
-      "Creamy sweetness that rounds the florals out.",
+      "Long used in skin preparations. Creamy, and rounds the florals out.",
     source: "Cananga odorata",
     kind: "oil",
     usedIn: ["Floral"],
@@ -226,7 +226,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     summary:
-      "Bright and resinous. Adds clarity to Suede.",
+      "Bright and resinous, long used for smooth, radiant-looking skin. Adds clarity to Suede.",
     source: "Boswellia carterii",
     kind: "oil",
     usedIn: ["Suede"],
@@ -247,7 +247,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
     summary:
-      "Warm, earthy, slightly smoky. Grounds the blend.",
+      "Warm, earthy, slightly smoky. Traditionally used on dry and weathered skin. Grounds the blend.",
     source: "Commiphora myrrha",
     kind: "oil",
     usedIn: ["Suede"],
@@ -269,7 +269,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     summary:
-      "Bright orange blossom. The lift in Balanced.",
+      "Bright orange blossom, long favored for mature skin. The lift in Balanced.",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
     usedIn: ["Balanced"],
@@ -286,7 +286,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
     summary:
-      "Crisp and green-edged. Keeps the blend clean.",
+      "Crisp and green-edged, traditionally used for balanced-looking skin. Keeps the blend clean.",
     source: "Citrus aurantium amara, leaf",
     kind: "oil",
     usedIn: ["Balanced"],
