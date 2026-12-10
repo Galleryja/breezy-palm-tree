@@ -30,50 +30,59 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
       ) : null}
 
       <div className="min-w-0 flex-1">
-        <h3 className="display text-xl text-ink">{ingredient.name}</h3>
-        <p className="mt-1 text-sm italic text-ink-faint">
-          {ingredient.source}
-        </p>
+        {/* Closed, an entry is two lines: what it is called and what it
+            brings. Everything else — the botanical name, the
+            composition, the properties, the caveat and the blends it is
+            in — is behind the toggle.
 
-        {/* The summary leads, in full ink, and the composition follows
-            in the softer grey. A reader who wants the short answer gets
-            it in one line and can stop; the long answer is still right
-            there under it. */}
-        <p className="mt-3 text-base leading-relaxed text-ink">
+            The species line used to sit under the name in the open
+            page. It is the most specialist line in the entry and it was
+            the second thing every reader met, so it went in with the
+            rest of the detail. */}
+        <h3 className="display text-xl text-ink">{ingredient.name}</h3>
+
+        <p className="mt-2 text-base leading-relaxed text-ink">
           {ingredient.summary}
         </p>
 
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          {ingredient.composition}
-        </p>
-
-        {/* The detail, folded away so the page can be scanned.
-            A native <details> needs no JavaScript, keeps this a server
+        {/* A native <details> needs no JavaScript, keeps this a server
             component, and is keyboard- and screen-reader-operable as it
-            comes — it announces its own expanded state, so the label does
-            not change when it opens.
+            comes — it announces its own expanded state, so the label
+            does not change when it opens. Find-in-page reaches inside
+            it too, which matters now that the botanical names live
+            here.
 
-            The caveat sits INSIDE, with the bullets it qualifies. Left
-            outside it would appear to qualify the composition line above,
-            which is not what it is about. */}
-        {ingredient.properties.length > 0 ? (
-          <details className="group mt-4">
-            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="h-3 w-3 shrink-0 transition-transform group-open:rotate-90"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m9 6 6 6-6 6" />
-              </svg>
-              More ({ingredient.properties.length})
-            </summary>
+            The label is a bare "More". It used to count the property
+            bullets, which was honest when they were all that was
+            folded away; the toggle now also hides the species, the
+            composition and the blends, so a number against it would be
+            counting one part of what is inside. */}
+        <details className="group mt-3">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-3 w-3 shrink-0 transition-transform group-open:rotate-90"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+            More
+          </summary>
 
+          <p className="mt-4 text-sm italic text-ink-faint">
+            {ingredient.source}
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            {ingredient.composition}
+          </p>
+
+          {ingredient.properties.length > 0 ? (
             <ul className="mt-4 space-y-2">
               {ingredient.properties.map((line) => (
                 <li key={line} className="flex gap-3">
@@ -87,24 +96,23 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
                 </li>
               ))}
             </ul>
+          ) : null}
 
-            {ingredient.caveat ? (
-              <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-                {ingredient.caveat}
-              </p>
-            ) : null}
-          </details>
-        ) : ingredient.caveat ? (
-          <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-            {ingredient.caveat}
-          </p>
-        ) : null}
+          {/* The caveat follows the bullets it qualifies. Above them it
+              would appear to qualify the composition line, which is not
+              what it is about. */}
+          {ingredient.caveat ? (
+            <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+              {ingredient.caveat}
+            </p>
+          ) : null}
 
-        {ingredient.usedIn.length > 0 ? (
-          <p className="mt-3 text-sm text-ink-faint">
-            In: {ingredient.usedIn.join(", ")}
-          </p>
-        ) : null}
+          {ingredient.usedIn.length > 0 ? (
+            <p className="mt-4 text-sm text-ink-faint">
+              In: {ingredient.usedIn.join(", ")}
+            </p>
+          ) : null}
+        </details>
       </div>
     </div>
   );
