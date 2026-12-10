@@ -28,7 +28,7 @@ export default function AboutPage() {
               alternative was keeping Why Tallow as the h1 and putting an
               h2 above it, which reads wrong to a screen reader. */}
           <h1 className="mt-4 display text-4xl leading-tight text-ink">
-            What We Would Rather Do
+            What We Do
           </h1>
 
           <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
