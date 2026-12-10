@@ -35,7 +35,15 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
           {ingredient.source}
         </p>
 
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">
+        {/* The summary leads, in full ink, and the composition follows
+            in the softer grey. A reader who wants the short answer gets
+            it in one line and can stop; the long answer is still right
+            there under it. */}
+        <p className="mt-3 text-base leading-relaxed text-ink">
+          {ingredient.summary}
+        </p>
+
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           {ingredient.composition}
         </p>
 

@@ -31,6 +31,22 @@ export type Ingredient = {
   slug: string;
   /** Common name, as it appears in the ingredient lists. */
   name: string;
+  /**
+   * One line, in plain language, on what the material brings. It leads
+   * the entry: a reader who wants the short answer gets it here and
+   * stops, and the composition and properties below are for the one who
+   * wants the long one.
+   *
+   * These restate what is already said elsewhere rather than adding a
+   * new claim. The scent lines come from the blend notes in
+   * data/products.ts and the base lines from the properties directly
+   * below them, so a summary cannot drift from the thing it summarises.
+   *
+   * The claim rules at the top of this file apply here hardest, because
+   * this is the line most likely to be lifted onto a product page or a
+   * label. Keep to appearance and feel.
+   */
+  summary: string;
   /** Botanical or source name, italicised on the page. */
   source: string;
   /**
@@ -66,6 +82,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "tallow",
     image: "/ingredients/tallow.jpg",
     name: "Grass-fed beef tallow",
+    summary:
+      "Deep moisture. Carries vitamins A, D, E and K.",
     source: "Bos taurus",
     kind: "base",
     usedIn: [],
@@ -84,6 +102,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "mango-butter",
     image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
+    summary:
+      "Softens and smooths. Velvety, with almost no scent of its own.",
     source: "Mangifera indica",
     kind: "base",
     usedIn: [],
@@ -105,6 +125,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "jojoba",
     image: "/ingredients/jojoba.jpg",
     name: "Organic jojoba oil",
+    summary:
+      "Light and absorbs fast. No greasy feel.",
     source: "Simmondsia chinensis",
     kind: "base",
     usedIn: [],
@@ -121,6 +143,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "squalane",
     image: "/ingredients/squalane.jpg",
     name: "Squalane",
+    summary:
+      "Weightless and non-comedogenic. The most stable thing in the jar.",
     source: "Olea europaea, hydrogenated",
     kind: "base",
     usedIn: [],
@@ -139,6 +163,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "jasmine",
     image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
+    summary:
+      "The warm floral heart of Floral, and it lasts for hours.",
     source: "Jasminum grandiflorum",
     kind: "oil",
     usedIn: ["Floral"],
@@ -157,6 +183,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "vanilla",
     image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
+    summary:
+      "A warm base that lingers after the florals fade.",
     source: "Vanilla planifolia",
     kind: "oil",
     usedIn: ["Floral"],
@@ -179,6 +207,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "ylang-ylang",
     image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
+    summary:
+      "Creamy sweetness that rounds the florals out.",
     source: "Cananga odorata",
     kind: "oil",
     usedIn: ["Floral"],
@@ -195,6 +225,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "frankincense",
     image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
+    summary:
+      "Bright and resinous. Adds clarity to Suede.",
     source: "Boswellia carterii",
     kind: "oil",
     usedIn: ["Suede"],
@@ -214,6 +246,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "myrrh",
     image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
+    summary:
+      "Warm, earthy, slightly smoky. Grounds the blend.",
     source: "Commiphora myrrha",
     kind: "oil",
     usedIn: ["Suede"],
@@ -234,6 +268,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "neroli",
     image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
+    summary:
+      "Bright orange blossom. The lift in Balanced.",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
     usedIn: ["Balanced"],
@@ -249,6 +285,8 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "petitgrain",
     image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
+    summary:
+      "Crisp and green-edged. Keeps the blend clean.",
     source: "Citrus aurantium amara, leaf",
     kind: "oil",
     usedIn: ["Balanced"],
