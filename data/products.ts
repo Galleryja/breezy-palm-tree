@@ -396,7 +396,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
   },
   {
     title: "Healthier-looking skin",
-    body: "From olives \u2014 something skin already makes, but we lose with age. Light and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
+    body: "Squalane, from olives \u2014 something skin already makes, but we lose with age. Light and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
   },
   {
     title: "Wholesome by nature",
