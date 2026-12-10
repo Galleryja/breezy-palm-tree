@@ -44,7 +44,7 @@ export type Ingredient = {
    *
    * The skin claims in the seven oil summaries do not. They are written
    * to the client's direction and go further than the properties under
-   * them support: barrier and texture support for frankincense, pore
+   * them support: barrier and texture support for frankincense, oil
    * balancing for neroli, calming irritation for myrrh. "Calms" and
    * "soothes" are on the unsafe list at the top of this file, and
    * irritation is among the conditions it says never to name.
@@ -191,7 +191,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
     summary:
-      "Buffer to skin stress and calming. Warm, not sweet.",
+      "Helps add a buffer to skin stress. Calming. Warm, not sweet.",
     source: "Vanilla planifolia",
     kind: "oil",
     usedIn: ["Floral"],
@@ -215,7 +215,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
     summary:
-      "Softening for skin and balancing. Rounds the florals out.",
+      "Adds to softness. Balancing. Rounds the florals out.",
     source: "Cananga odorata",
     kind: "oil",
     usedIn: ["Floral"],
@@ -233,7 +233,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     summary:
-      "Bright and resinous, barrier and texture support. Adds clarity to Suede.",
+      "Bright and resinous. Barrier and texture support. Adds clarity to Suede.",
     source: "Boswellia carterii",
     kind: "oil",
     usedIn: ["Suede"],
@@ -276,7 +276,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     summary:
-      "Bright orange blossom. Helps balance pores and support the barrier. The lift in Balanced.",
+      "Bright orange blossom. Helps balance oils and support the barrier. The lift in Balanced.",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
     usedIn: ["Balanced"],
