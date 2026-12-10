@@ -18,14 +18,15 @@ export default function ProductsPage() {
         <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
           The range
         </p>
+        {/* The paragraph under this used to explain the shape of the
+            range: one base, three blends, each blend as a balm and as a
+            roller. It is gone at the client's direction, so the two h2s
+            below ("Whipped Tallow Balm", "Perfume Roller") and the
+            cards themselves are now the only thing that says what the
+            range is. */}
         <h1 className="mt-4 display text-4xl leading-tight text-ink">
-          Three Blends, Two Ways
+          Skincare for the Everyday
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-ink-soft">
-          Every balm shares the same base — grass-fed tallow, organic mango
-          butter, organic jojoba — and differs only in the blend on top. Each
-          of those three blends comes again as a perfume roller.
-        </p>
       </header>
 
       {/* scroll-mt clears the sticky header, which is 64px on a phone
