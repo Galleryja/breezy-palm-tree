@@ -165,7 +165,7 @@ export default function IngredientsPage() {
             The Essential Oils
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            Every one certified organic. Listed in the order the blends appear.
+            Every one certified organic.
           </p>
         </div>
 
