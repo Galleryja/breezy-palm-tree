@@ -16,21 +16,33 @@ export default function AboutPage() {
           that hold prose, rather than on the article. */}
       <article>
         <header className="measure">
+          {/* The brand name rather than "Approach". The nav item above
+              already says Approach, so the eyebrow was repeating the
+              tab the reader just clicked; the label is uppercased in
+              CSS, so "Six" here renders as SIX. */}
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-            Approach
+            Six
           </p>
-          {/* What is in the jar leads the page, so this is the h1 and Why
+          {/* The argument for choosing less leads the page, and Why
               Tallow follows as the first of the two tile sections. The
               alternative was keeping Why Tallow as the h1 and putting an
               h2 above it, which reads wrong to a screen reader. */}
           <h1 className="mt-4 display text-4xl leading-tight text-ink">
-            The Same Base, Every Jar
+            What We Would Rather Do
           </h1>
 
-          <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Grass-fed tallow, mango butter, jojoba and squalane, whipped into
-            a balm for soft, nourished, visibly smoother skin. Nothing else.
-          </p>
+          <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
+            <p>
+              We would rather get a few ingredients in a proportion we can
+              stand behind &mdash; and see the benefit of &mdash; than stack
+              a dozen actives at rates nobody publishes.
+            </p>
+            <p>
+              Small batches, so every jar gets made properly. If we ever add
+              to it, it will be because something is genuinely missing
+              &mdash; not because we wanted something new to sell.
+            </p>
+          </div>
         </header>
 
         {/* Set at the h1's size, not the 2xl the prose headings below use.
@@ -69,11 +81,19 @@ export default function AboutPage() {
           <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
             A Short List Is the Point
           </h2>
+          {/* The first sentence of this paragraph used to be "We would
+              rather get four ingredients in a proportion we can stand
+              behind than stack a dozen actives at rates nobody
+              publishes." That argument is now the page's opening
+              paragraph, almost word for word, so it is gone from here
+              and only the pointer to the full list is left.
+
+              The heading still earns its place over that pointer: the
+              list is short enough that the whole of it can be published,
+              which is what the link goes to. */}
           <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
             <p>
-              We would rather get four ingredients in a proportion we can
-              stand behind than stack a dozen actives at rates nobody
-              publishes. Everything we use is set out on the{" "}
+              Everything we use is set out on the{" "}
               <Link
                 href="/ingredients"
                 className="text-ink underline underline-offset-4"
