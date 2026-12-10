@@ -37,14 +37,21 @@ export type Ingredient = {
    * stops, and the composition and properties below are for the one who
    * wants the long one.
    *
-   * These restate what is already said elsewhere rather than adding a
-   * new claim. The scent lines come from the blend notes in
-   * data/products.ts and the base lines from the properties directly
-   * below them, so a summary cannot drift from the thing it summarises.
+   * READ THIS BEFORE EDITING A SUMMARY.
    *
-   * The claim rules at the top of this file apply here hardest, because
-   * this is the line most likely to be lifted onto a product page or a
-   * label. Keep to appearance and feel.
+   * The scent and texture halves of these lines restate the blend notes
+   * in data/products.ts and the properties directly below them.
+   *
+   * The skin claims in the seven oil summaries do not. They are written
+   * to the client's direction and go further than the properties under
+   * them support: barrier and texture support for frankincense, pore
+   * balancing for neroli, calming irritation for myrrh. "Calms" and
+   * "soothes" are on the unsafe list at the top of this file, and
+   * irritation is among the conditions it says never to name.
+   *
+   * This is the line most likely to be lifted onto a product page or a
+   * label, where it carries more risk than it does here. Do not copy
+   * one onto a product page without raising it first.
    */
   summary: string;
   /** Botanical or source name, italicised on the page. */
@@ -164,7 +171,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
     summary:
-      "Uplifting and properly floral. The warm heart of the blend.",
+      "Supporting skin, uplifting compounds, floral.",
     source: "Jasminum grandiflorum",
     kind: "oil",
     usedIn: ["Floral"],
@@ -184,7 +191,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
     summary:
-      "A buffer against free radicals. Warm, not sweet.",
+      "Buffer to skin stress and calming. Warm, not sweet.",
     source: "Vanilla planifolia",
     kind: "oil",
     usedIn: ["Floral"],
@@ -208,7 +215,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
     summary:
-      "Long used in skin preparations. Creamy, and rounds the florals out.",
+      "Softening for skin and balancing. Rounds the florals out.",
     source: "Cananga odorata",
     kind: "oil",
     usedIn: ["Floral"],
@@ -226,7 +233,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     summary:
-      "Bright and resinous, long used for smooth, radiant-looking skin. Adds clarity to Suede.",
+      "Bright and resinous, barrier and texture support. Adds clarity to Suede.",
     source: "Boswellia carterii",
     kind: "oil",
     usedIn: ["Suede"],
@@ -247,7 +254,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
     summary:
-      "Warm, earthy, slightly smoky. Traditionally used on dry and weathered skin. Grounds the blend.",
+      "Warm, earthy, slightly smoky. Helps calm irritation and dryness. Grounds the blend.",
     source: "Commiphora myrrha",
     kind: "oil",
     usedIn: ["Suede"],
@@ -269,7 +276,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     summary:
-      "Bright orange blossom, long favored for mature skin. The lift in Balanced.",
+      "Bright orange blossom. Helps balance pores and support the barrier. The lift in Balanced.",
     source: "Citrus aurantium amara, flower",
     kind: "oil",
     usedIn: ["Balanced"],
@@ -286,7 +293,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
     summary:
-      "Crisp and green-edged, traditionally used for balanced-looking skin. Keeps the blend clean.",
+      "Crisp and green-edged. Supports balanced skin and stress. Keeps the blend clean.",
     source: "Citrus aurantium amara, leaf",
     kind: "oil",
     usedIn: ["Balanced"],
