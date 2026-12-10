@@ -144,7 +144,7 @@ export const INGREDIENTS: Ingredient[] = [
     image: "/ingredients/squalane.jpg",
     name: "Squalane",
     summary:
-      "From olives — something skin makes, but we lose with age. Light and non-comedogenic.",
+      "From olives — something skin makes, but we lose with age. Hydrating, light, and non-comedogenic.",
     source: "Olea europaea, hydrogenated",
     kind: "base",
     usedIn: [],
