@@ -65,7 +65,7 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             {
-              title: "Barrier Support",
+              title: "Support",
               body: "Natural ingredients that do real work. Skin left soft, nourished and visibly smoother, with the barrier better off than it started.",
             },
             {
@@ -89,6 +89,28 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Client-written. A band of nothing but the line, so it lands as
+          a statement rather than as a fourth card: no box, no border of
+          its own beyond the rule, no button.
+
+          A div rather than a section, and the line is a p rather than a
+          heading: it heads nothing, and putting it in the outline would
+          drop "Your skin needs better, not more" into the page's heading
+          list between Made Fresh and Four Ingredients, where a screen
+          reader would announce it as a section label for a section that
+          does not exist. */}
+      <div className="wrap rule pb-14 pt-8 md:pt-10">
+        <div className="measure">
+          <p className="display text-3xl leading-[1.08] text-ink sm:text-4xl md:text-5xl">
+            Your skin needs better, not more.
+          </p>
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
+            Each ingredient earns its place. Try it once. You&apos;ll
+            understand.
+          </p>
+        </div>
+      </div>
 
       {/* Names the base, which the cards above deliberately do not: they
           say "grass-fed tallow, organic botanicals" and stop. One column
