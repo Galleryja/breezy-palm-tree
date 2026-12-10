@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 
 function Entry({ ingredient }: { ingredient: Ingredient }) {
   return (
-    <div className="rule flex flex-col gap-5 pt-6 sm:flex-row sm:gap-7">
+    // Image above the text until lg. From sm to lg an entry is half the
+    // page wide, and a 160px image beside the rest leaves the name and the
+    // composition line fighting over about 180px.
+    <div className="rule flex flex-col gap-5 pt-6 lg:flex-row lg:gap-6">
       {ingredient.image ? (
         // Decorative: the heading immediately beside it already names the
         // material, so alt text here would only repeat it to a screen reader.
@@ -22,7 +25,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
         <img
           src={ingredient.image}
           alt=""
-          className="h-44 w-full shrink-0 rounded-sm bg-paper-deep object-cover sm:h-40 sm:w-40"
+          className="h-44 w-full shrink-0 rounded-sm bg-paper-deep object-cover lg:h-36 lg:w-36"
         />
       ) : null}
 
@@ -105,44 +108,58 @@ export default function IngredientsPage() {
 
   return (
     <div className="wrap py-16">
-      <article className="measure">
-        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-          Reference
-        </p>
-        <h1 className="mt-4 display text-4xl leading-tight text-ink">
-          What&apos;s In It?
-        </h1>
+      {/* The article is full width so the two ingredient grids can use it.
+          Every block of prose carries .measure itself, so the reading line
+          stays where it was. */}
+      <article>
+        <div className="measure">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
+            Reference
+          </p>
+          <h1 className="mt-4 display text-4xl leading-tight text-ink">
+            What&apos;s In It?
+          </h1>
 
-        <p className="mt-6 text-base leading-relaxed text-ink-soft">
-          Every material we use, what it is made of, and what is documented
-          about it. Some of these have centuries of traditional use behind them;
-          many have been studied in laboratories.
-        </p>
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
+            Every material we use, what it is made of, and what is documented
+            about it. Some of these have centuries of traditional use behind
+            them; many have been studied in laboratories.
+          </p>
 
-        <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
-          The Base
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">
-          In every whipped tallow balm. The rollers are jojoba alone.
-        </p>
-        <div className="mt-6 space-y-7">
+          <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
+            The Base
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            In every whipped tallow balm. The rollers are jojoba alone.
+          </p>
+        </div>
+
+        {/* Two across from md. Each entry carries its own rule, so a column
+            reads as a list rather than as a run of loose cards. gap-x is
+            wider than gap-y to keep the two columns apart: the rules would
+            otherwise look like one continuous line across the page. */}
+        <div className="mt-6 grid gap-x-12 gap-y-7 md:grid-cols-2">
           {base.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
         </div>
 
-        <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
-          The Essential Oils
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">
-          Every one certified organic. Listed in the order the blends appear.
-        </p>
-        <div className="mt-6 space-y-7">
+        <div className="measure">
+          <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
+            The Essential Oils
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            Every one certified organic. Listed in the order the blends appear.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-x-12 gap-y-7 md:grid-cols-2">
           {oils.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
         </div>
 
+        <div className="measure">
         <p className="rule mt-14 pt-12 text-sm leading-relaxed text-ink-faint">
           {INGREDIENTS.length} materials in total. The full list for any single
           product, with its naturally occurring fragrance allergens, is on that
@@ -170,6 +187,7 @@ export default function IngredientsPage() {
           and they smell good. They are not intended to diagnose, treat, cure or
           prevent anything.
         </p>
+        </div>
       </article>
     </div>
   );
