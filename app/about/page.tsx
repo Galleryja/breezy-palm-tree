@@ -58,6 +58,11 @@ const DOES_NOT: string[] = [
  * an accordion: if this redesign is ever shipped, this section wants
  * either more questions or none, rather than a single row to click.
  *
+ * The one that is left now also repeats the page. Its answer opens on
+ * the argument the header above carries in the client's own words, so
+ * shipping it as it stands would say the same thing twice on one
+ * screen. Rework it with the section, not on its own.
+ *
  * Native details/summary rather than React state: no client component, no
  * hydration, and it still works with keyboard, screen reader and find-in-
  * page, which a div-and-useState accordion does not without extra work.
@@ -79,19 +84,31 @@ export default function AboutPage() {
           that hold prose, rather than on the article. */}
       <article>
         <header className="measure">
-          <Eyebrow>Approach</Eyebrow>
-          {/* What is in the jar leads the page, so this is the h1 and Why
+          {/* The brand name rather than "Approach". The nav item above
+              already says Approach, so the eyebrow was repeating the tab
+              the reader just clicked; Eyebrow uppercases in CSS, so this
+              renders as SIX. */}
+          <Eyebrow>Six</Eyebrow>
+          {/* The argument for choosing less leads the page, and Why
               Tallow follows as the first of the two tile sections. The
               alternative was keeping Why Tallow as the h1 and putting an
               h2 above it, which reads wrong to a screen reader. */}
           <h1 className="mt-4 display text-4xl leading-tight text-ink">
-            The Same Base, Every Jar
+            What We Would Rather Do
           </h1>
 
-          <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Grass-fed tallow, mango butter, jojoba and squalane, whipped into
-            a balm for soft, nourished, visibly smoother skin. Nothing else.
-          </p>
+          <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
+            <p>
+              We would rather get a few ingredients in a proportion we can
+              stand behind &mdash; and see the benefit of &mdash; than stack
+              a dozen actives at rates nobody publishes.
+            </p>
+            <p>
+              Small batches, so every jar gets made properly. If we ever add
+              to it, it will be because something is genuinely missing
+              &mdash; not because we wanted something new to sell.
+            </p>
+          </div>
         </header>
 
         <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-4">
