@@ -88,23 +88,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The brand itself, last on the page. Everything above sells the
-          products or argues for them; none of it says who made any of
-          it. Deliberately plain — no card, no border, no button — so it
-          reads as someone talking rather than as one more claim. */}
-      <section className="wrap rule pb-16 pt-8 md:pt-10">
-        <div className="measure">
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-            Started in a Kitchen
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-ink-soft">
-            Six started in a kitchen. One small batch, a short list of
-            natural ingredients, and the belief they could do the work on
-            their own. Everything we have made since has come from that.
-            Nothing more.
-          </p>
-        </div>
-      </section>
     </>
   );
 }

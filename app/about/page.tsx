@@ -120,6 +120,22 @@ export default function AboutPage() {
             </p>
           </div>
 
+          {/* The brand itself, last before the call to action. The whole
+              page above it argues for what is in the jar; this is the
+              only part that says who made it, so it closes rather than
+              opens — The Same Base, Every Jar keeps the top. */}
+          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">
+            Started in a Kitchen
+          </h2>
+          <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
+            <p>
+              Six started in a kitchen. One small batch, a short list of
+              natural ingredients, and the belief they could do the work on
+              their own. Everything we have made since has come from that.
+              Nothing more.
+            </p>
+          </div>
+
           <Link
             href="/products"
             className="mt-12 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
