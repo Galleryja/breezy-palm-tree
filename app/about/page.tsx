@@ -85,41 +85,6 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">Why the Range Stays Small</h2>
-          <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
-            <p>
-              Three blends is the range, not a step on the way to twenty. Small
-              batches mean nothing sits in a warehouse losing its scent, and every
-              jar gets made properly. If we ever add to it, it will be because
-              something is genuinely missing — not because we wanted something new
-              to sell.
-            </p>
-          </div>
-
-          <h2 className="rule mt-14 pt-12 display text-2xl text-ink">On Essential Oils</h2>
-          <div className="mt-5 space-y-5 text-base leading-relaxed text-ink-soft">
-            <p>
-              Every oil in the blends is certified organic, chosen for how it
-              smells and how it wears. Some carry long histories — frankincense and
-              myrrh have been traded for four thousand years — and we will happily
-              tell you about them. What we can't do is tell you a balm treats a
-              medical condition. What we do is choose each oil deliberately, for
-              how it behaves on skin as much as how it smells.
-            </p>
-            <p>
-              We publish the fragrance allergens that occur naturally in each
-              blend on the product page, before you buy. The citrus blend uses
-              blossom and leaf rather than peel oils, so it will not make skin
-              sun-sensitive. No regulator requires either of those here. It seemed
-              like the obvious thing to do.
-            </p>
-            <p>
-              The ingredients page also records where the category tends to
-              overstate things, including where we would have liked to claim
-              more and could not.
-            </p>
-          </div>
-
           <Link
             href="/products"
             className="mt-12 inline-flex items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
