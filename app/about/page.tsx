@@ -57,6 +57,14 @@ export default function AboutPage() {
                 add to it, it will be because something is genuinely missing
                 &mdash; not because we wanted something new to sell.
               </p>
+              {/* Full ink, where the two paragraphs above are the softer
+                  grey. Two short declaratives after two long arguments
+                  are a close, not a third round of reasoning, and in the
+                  same grey they read as a fragment someone forgot to
+                  finish. The weight marks them as the last word. */}
+              <p className="text-ink">
+                Healthy and 100% natural. Skincare made for the everyday.
+              </p>
             </div>
           </div>
 
