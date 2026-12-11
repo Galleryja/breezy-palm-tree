@@ -23,7 +23,12 @@ export default function HomePage() {
               The bullet is aria-hidden and the gap around it is real
               whitespace, so a screen reader gets "The Balms Tallow"
               and not "The Balms bullet Tallow". */}
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+          {/* 1.6rem below 360px. "The Rollers • Perfume" sets at 10.39
+              times its font size, and a 320px screen leaves 280px, so
+              text-3xl there is 30px against a ceiling of 27 and the
+              heading breaks in two. Both headings take the step, so
+              they stay the same size as each other. */}
+          <h2 className="display text-[1.6rem] leading-tight text-ink min-[360px]:text-3xl md:text-4xl">
             The Balms{" "}
             <span aria-hidden="true" className="text-ink-faint">
               &bull;
@@ -52,7 +57,16 @@ export default function HomePage() {
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Rollers</h2>
+          {/* Matching The Balms above: the page's own name for the
+              section, then the nav's name for it, one size, one
+              line. */}
+          <h2 className="display text-[1.6rem] leading-tight text-ink min-[360px]:text-3xl md:text-4xl">
+            The Rollers{" "}
+            <span aria-hidden="true" className="text-ink-faint">
+              &bull;
+            </span>{" "}
+            Perfume
+          </h2>
           {/* Product name in full ink, matching The Balms above. */}
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
             <span className="display-soft text-ink">Natural perfume</span> —
