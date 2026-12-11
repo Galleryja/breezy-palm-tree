@@ -111,40 +111,30 @@ export function Hero() {
             seven of twelve columns is about 590px and
             "Elevated Skincare for the everyday." cannot be one line
             in that at any size worth setting it at. */}
-        {/* @container, so the size below can be set as a fraction of
-            this element's own width. The obvious unit is vw, but 100vw
-            counts the scrollbar on the platforms that still take space
-            for one, which would put the line a dozen pixels wider than
-            the room it has and break it in two on exactly the machines
-            hardest to check. cqw is the container's content box. */}
-        <div className="@container">
-          <h1 className="leading-[1.02] text-[min(6cqw,3.9rem)]">
-            {/* Two weights, so the line carries its own hierarchy:
-                the claim at 800 in full ink, the qualifier at 500 in a
-                softer one. Size and leading live on the h1; the faces
-                live on the spans, because .display and .display-soft
-                each set their own weight and tracking.
+        {/* 2rem below 390px. "Elevated Skincare" sets at 8.41 times its
+            font size, so a 320px screen's 280px of content gives a
+            ceiling of 33px and 2.5rem there puts the longer half onto
+            a line of its own — four lines instead of two. */}
+        <h1 className="text-[2rem] leading-[1.02] min-[390px]:text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
+          {/* Two weights, so the line carries its own hierarchy: the
+              claim at 800 in full ink, the qualifier at 500 in a
+              softer one. Size and leading live on the h1; the faces
+              live on the spans, because .display and .display-soft
+              each set their own weight and tracking. */}
+          <span className="display text-ink">Elevated Skincare</span>
+          {/* Two lines again, and the break is hard at every width so
+              it always lands where the weight changes rather than
+              wherever the line happens to run out.
 
-                No break of any kind now, hard or soft. The string sets
-                at 16.08 times its font size, so one line needs a size
-                of at most a 16.08th of the width available: 6cqw
-                leaves about 3% in hand against that, and the 3.9rem
-                cap holds it under the 65.2px ceiling the 1048px
-                content box sets from 1088px up.
-
-                The cost is at the other end. At 320px that arithmetic
-                gives a 17px headline, which is the size of the body
-                copy under it, and the line stops reading as a
-                headline well before a phone gets that narrow. One
-                line everywhere is what was asked for; a floor on the
-                size would buy the headline back and break the line on
-                small screens. */}
-            <span className="display text-ink">Elevated Skincare</span>{" "}
-            <span className="display-soft text-ink-faint">
-              for the everyday.
-            </span>
-          </h1>
-        </div>
+              The size goes back to a fixed scale. It was tied to the
+              container's width while this had to be one line, which
+              is what dragged the headline down to 21px on a phone;
+              broken in two it has no reason to be. */}
+          <br />
+          <span className="display-soft text-ink-faint">
+            for the everyday.
+          </span>
+        </h1>
 
         <div className="mt-7 lg:mt-9 lg:grid lg:grid-cols-12">
           <div className="lg:col-span-5 lg:col-start-8">

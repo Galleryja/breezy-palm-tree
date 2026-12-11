@@ -14,26 +14,11 @@ export default function HomePage() {
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
-          {/* "The Balms" is what the section has always been called;
-              "Tallow" is what the nav calls it, so the two sit on one
-              line at one size with a bullet between them rather than
-              the reader having to work out that they are the same
-              thing.
-
-              The bullet is aria-hidden and the gap around it is real
-              whitespace, so a screen reader gets "The Balms Tallow"
-              and not "The Balms bullet Tallow". */}
-          {/* 1.6rem below 360px. "The Rollers • Perfume" sets at 10.39
-              times its font size, and a 320px screen leaves 280px, so
-              text-3xl there is 30px against a ceiling of 27 and the
-              heading breaks in two. Both headings take the step, so
-              they stay the same size as each other. */}
-          <h2 className="display text-[1.6rem] leading-tight text-ink min-[360px]:text-3xl md:text-4xl">
-            The Balms{" "}
-            <span aria-hidden="true" className="text-ink-faint">
-              &bull;
-            </span>{" "}
-            Tallow
+          {/* One name, the product's own: the section used to be "The
+              Balms" and then "The Balms • Tallow", and is now what the
+              thing on the label is called. */}
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+            The Tallow Balm
           </h2>
           {/* The product name is set in full ink at the display face's
               500, so the thing being sold steps forward out of the grey
@@ -57,15 +42,9 @@ export default function HomePage() {
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
-          {/* Matching The Balms above: the page's own name for the
-              section, then the nav's name for it, one size, one
-              line. */}
-          <h2 className="display text-[1.6rem] leading-tight text-ink min-[360px]:text-3xl md:text-4xl">
-            The Rollers{" "}
-            <span aria-hidden="true" className="text-ink-faint">
-              &bull;
-            </span>{" "}
-            Perfume
+          {/* Matching The Tallow Balm above. */}
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+            The Perfume Roller
           </h2>
           {/* Product name in full ink, matching The Balms above. */}
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
