@@ -56,18 +56,14 @@
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 
-  /* The two motions in the wordmark lockup. Both are measured in
-     pixels rather than em so they stay the same size as the mark
-     scales: the point is a drift you notice only if you look, and a
-     drift proportional to a 64px logo would be a lurch.
+  /* The wordmark's drift, measured in pixels rather than em so it
+     stays the same size as the mark scales: the point is a movement
+     you notice only if you look, and a drift proportional to a 56px
+     logo would be a lurch.
 
-     The periods are deliberately coprime-ish (7s against 2.6s) so the
-     mark and the letters under it never settle into a visible lockstep.
-
-     Every use of these is behind motion-safe:, so a visitor who has
-     asked their system for less motion gets a still logo. */
+     Used behind motion-safe:, so a visitor who has asked their system
+     for less motion gets a still logo. */
   --animate-mark-float: mark-float 7s ease-in-out infinite;
-  --animate-mark-wave: mark-wave 2.6s ease-in-out infinite;
 
   @keyframes mark-float {
     0%,
@@ -76,20 +72,6 @@
     }
     50% {
       transform: translateY(-2px);
-    }
-  }
-
-  /* Up on a third of the cycle and back, then flat for the rest, so a
-     staggered row reads as one wave travelling along the word rather
-     than six letters bouncing at once. */
-  @keyframes mark-wave {
-    0%,
-    55%,
-    100% {
-      transform: translateY(0);
-    }
-    27% {
-      transform: translateY(-2.5px);
     }
   }
 }

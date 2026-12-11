@@ -33,8 +33,13 @@ const HERO_IMAGE: string | null = "/hero.jpg";
 export function Hero() {
   return (
     <section>
-      {/* Full-bleed: breaks out of the page gutter to meet both edges. */}
-      <div className="relative h-[30vh] min-h-[200px] w-full overflow-hidden bg-ink md:h-[44vh] md:min-h-[320px]">
+      {/* Full-bleed, and pulled up under the header: the negative margin
+          is exactly the bar's height (h-16, h-20 from sm), so the
+          picture starts at the very top of the window and the header
+          floats on it rather than sitting in a white strip above it.
+          The same amount is added back to the panel's height, so the
+          visible picture is the size it always was. */}
+      <div className="relative -mt-16 h-[calc(30vh+4rem)] min-h-[264px] w-full overflow-hidden bg-ink sm:-mt-20 sm:h-[calc(30vh+5rem)] sm:min-h-[280px] md:h-[calc(44vh+5rem)] md:min-h-[400px]">
         {HERO_VIDEO ? (
           <video
             className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
@@ -67,7 +72,10 @@ export function Hero() {
         {/* Scrim: keeps the button legible over whatever ends up behind it. */}
         <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
 
-        <div className="absolute inset-0 flex items-center justify-center">
+        {/* The padding matches the header height, so the button is
+            centred in the picture a visitor can actually see rather
+            than in the panel, which now runs up behind the bar. */}
+        <div className="absolute inset-0 flex items-center justify-center pt-16 sm:pt-20">
           <Link
             href="/products"
             className="label rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
@@ -75,6 +83,15 @@ export function Hero() {
             Shop the range
           </Link>
         </div>
+
+        {/* The header watches this to know when the photograph has
+            scrolled out from under it and the bar has to turn solid.
+            Nothing is drawn: it marks the bottom edge of the panel. */}
+        <div
+          data-hero-end
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-px"
+        />
       </div>
 
       <div className="wrap pb-6 pt-10 md:pb-8 md:pt-16">

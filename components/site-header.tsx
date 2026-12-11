@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { WordmarkLockup } from "@/components/wordmark-lockup";
+import { Wordmark } from "@/components/wordmark";
 
 // "All Products" is the products page itself; the other two jump to the
 // two sections already on it, which is why they are anchors rather than
@@ -16,7 +16,7 @@ const SHOP = [
   { href: "/products#rollers", label: "Roller" },
 ];
 
-function ShopMenu({ active }: { active: boolean }) {
+function ShopMenu({ active, onPhoto }: { active: boolean; onPhoto: boolean }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -99,10 +99,12 @@ function ShopMenu({ active }: { active: boolean }) {
       event.preventDefault();
       setOpen(true);
     },
-    className: `flex items-center gap-1.5 ${
-      active
-        ? "text-ink underline underline-offset-4"
-        : "text-ink-soft transition-colors hover:text-ink"
+    className: `flex items-center gap-1.5 transition-colors ${
+      onPhoto
+        ? "text-white/90 hover:text-white"
+        : active
+          ? "text-ink underline underline-offset-4"
+          : "text-ink-soft hover:text-ink"
     }`,
   };
 
@@ -172,35 +174,114 @@ function ShopMenu({ active }: { active: boolean }) {
 export function SiteHeader() {
   const { count, ready } = useCart();
   const pathname = usePathname();
+  const bar = useRef<HTMLElement>(null);
+
+  // The homepage merges the bar into the hero photograph: the header is
+  // transparent and the picture runs up behind it. Everywhere else the
+  // bar is the white surface it has always been.
+  const overlay = pathname === "/";
+
+  // ...but only while the photograph is actually behind it. White nav
+  // links over the paper ground below the hero would be unreadable, so
+  // the bar turns solid the moment the bottom of the hero passes under
+  // it. The hero marks its own bottom edge with data-hero-end; with no
+  // such element on the page the bar stays solid, which is the safe way
+  // to be wrong.
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) {
+      setSolid(false);
+      return;
+    }
+
+    const end = document.querySelector("[data-hero-end]");
+
+    function check() {
+      if (!end) {
+        setSolid(true);
+        return;
+      }
+      const height = bar.current?.offsetHeight ?? 0;
+      setSolid(end.getBoundingClientRect().top <= height);
+    }
+
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [overlay, pathname]);
+
+  const onPhoto = overlay && !solid;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-header/85 backdrop-blur">
+    <header
+      ref={bar}
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
+        onPhoto
+          ? "border-transparent bg-transparent"
+          : "border-line bg-header/85 backdrop-blur"
+      }`}
+    >
       <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20 sm:gap-6">
-        <Link href="/" aria-label="Six, home" className="text-ink">
-          {/* The mark is a touch smaller than it was, h-10/h-16 down to
-              h-9/h-14, to leave room for TALLOW under it inside the
-              same 64/80px bar. */}
-          <WordmarkLockup markClassName="h-9 w-auto sm:h-14" />
+        <Link href="/" aria-label="Six, home">
+          {/* The mark sits on a white plaque at every width and on every
+              page. Over the hero photograph the plaque is what makes it
+              readable; on the white bar it is white on white and
+              invisible, which is the point — the logo does not move or
+              change size between the homepage and the rest of the site.
+
+              h-10/h-14 is as large as the mark goes with the plaque
+              around it: the padding has to fit inside the same 64/80px
+              bar, with enough left over that the plaque floats in the
+              bar rather than filling it edge to edge.
+
+              The shadow is only there over the photograph. On the
+              white bar it would be the one thing giving the plaque an
+              outline, and the plaque would read as a card someone
+              forgot to remove. */}
+          <span
+            className={`inline-flex rounded-2xl bg-header px-4 py-1.5 text-ink sm:px-5 ${
+              onPhoto ? "shadow-sm shadow-ink/10" : ""
+            }`}
+          >
+            <Wordmark
+              className="h-10 w-auto motion-safe:animate-mark-float sm:h-14"
+              title="Six"
+            />
+          </span>
         </Link>
 
         <nav className="flex items-center gap-5 text-sm sm:gap-6">
-          <ShopMenu active={pathname.startsWith("/products")} />
+          <ShopMenu
+            active={pathname.startsWith("/products")}
+            onPhoto={onPhoto}
+          />
 
           <Link
             href="/about"
             aria-current={pathname.startsWith("/about") ? "page" : undefined}
-            className={
-              pathname.startsWith("/about")
-                ? "text-ink underline underline-offset-4"
-                : "text-ink-soft transition-colors hover:text-ink"
-            }
+            className={`transition-colors ${
+              onPhoto
+                ? "text-white/90 hover:text-white"
+                : pathname.startsWith("/about")
+                  ? "text-ink underline underline-offset-4"
+                  : "text-ink-soft hover:text-ink"
+            }`}
           >
             Approach
           </Link>
 
           <Link
             href="/cart"
-            className="text-ink-soft transition-colors hover:text-ink"
+            className={`transition-colors ${
+              onPhoto
+                ? "text-white/90 hover:text-white"
+                : "text-ink-soft hover:text-ink"
+            }`}
           >
             Bag
             {/* Render the count only after hydration, or server and client
