@@ -17,7 +17,7 @@ import { Wordmark } from "@/components/wordmark";
  */
 const SHOP = [
   { href: "/products#balms", label: "Tallow" },
-  { href: "/products#rollers", label: "Perfume" },
+  { href: "/products#rollers", label: "Roller" },
 ];
 
 export function SiteHeader() {
@@ -99,7 +99,15 @@ export function SiteHeader() {
 
   const onPhoto = overlay && !solid;
 
-  /** One row of the panel. */
+  /**
+   * One row of the panel.
+   *
+   * An indented row sits under the row above it and is set in the
+   * softer ink, but at the same size: the indent and the colour carry
+   * the hierarchy on their own, and dropping the size as well made
+   * Tallow and Roller read as footnotes to Shop rather than as the two
+   * halves of it.
+   */
   function Item({
     href,
     label,
@@ -120,7 +128,7 @@ export function SiteHeader() {
         aria-current={active ? "page" : undefined}
         onClick={() => setOpen(false)}
         className={`block py-2.5 pr-4 transition-colors hover:bg-paper-deep focus-visible:bg-paper-deep ${
-          indent ? "pl-9 text-sm text-ink-soft" : "pl-4 text-ink"
+          indent ? "pl-9 text-ink-soft" : "pl-4 text-ink"
         } ${active ? "underline underline-offset-4" : ""}`}
       >
         {label}
