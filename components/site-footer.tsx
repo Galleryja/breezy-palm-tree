@@ -13,11 +13,11 @@ export function SiteFooter() {
           print, and the band between the columns and the copyright
           goes away with them.
 
-          The three navigation columns are set in Permanent Marker, a
-          felt-tip hand. The wordmark block is not: the mark and its
-          line keep the brand's own faces, so the hand reads as a note
-          written beside them rather than as the house type. The
-          copyright row below stays in Inter for the same reason.
+          Everything in this grid is set in Permanent Marker, a felt-tip
+          hand: the line under the wordmark and the three navigation
+          columns. The wordmark itself keeps its blackletter, and the
+          copyright row below the rule stays in Inter, so the hand is
+          the footer's navigation voice and not the whole footer.
 
           Permanent Marker runs small for its point size and has no
           bold, so each column steps up to 15px for the links and 17px
@@ -26,7 +26,7 @@ export function SiteFooter() {
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 sm:grid-cols-4">
         <div className="col-span-2 sm:col-span-1">
           <Wordmark className="mark-bold h-12 w-auto text-ink" title="Six" />
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
+          <p className="font-marker mt-3 max-w-xs text-[15px] leading-relaxed text-ink-soft">
             Made properly, from natural elements.
           </p>
         </div>
