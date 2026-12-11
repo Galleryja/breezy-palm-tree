@@ -25,6 +25,8 @@
  * an Add to Bag button than it does in a reference list.
  */
 
+import { LISTED_BLENDS } from "@/data/products";
+
 export type IngredientKind = "base" | "oil";
 
 export type Ingredient = {
@@ -307,6 +309,16 @@ export const INGREDIENTS: Ingredient[] = [
   },
 ];
 
+/**
+ * The oils of a blend that is not on sale are dropped here, so the
+ * ingredients page never describes a material as "the lift in
+ * Balanced" while the range page shows no Balanced to buy. A base
+ * material has an empty usedIn and is always kept.
+ */
+export const LISTED_INGREDIENTS: Ingredient[] = INGREDIENTS.filter(
+  (i) => i.usedIn.length === 0 || i.usedIn.some((b) => LISTED_BLENDS.includes(b)),
+);
+
 export function ingredientsByKind(kind: IngredientKind): Ingredient[] {
-  return INGREDIENTS.filter((i) => i.kind === kind);
+  return LISTED_INGREDIENTS.filter((i) => i.kind === kind);
 }

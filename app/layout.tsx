@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     template: "%s — Six",
   },
   description:
-    "Three organic essential oil blends, each as a whipped grass-fed tallow balm and as a perfume roller. Made in small batches.",
+    "Organic essential oil blends, each as a whipped grass-fed tallow balm and as a perfume roller. Made in small batches.",
   openGraph: {
     type: "website",
     siteName: "Six Skincare Products",

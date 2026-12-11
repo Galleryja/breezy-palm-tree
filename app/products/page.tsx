@@ -5,7 +5,7 @@ import { productsByFormat } from "@/data/products";
 export const metadata: Metadata = {
   title: "The Range",
   description:
-    "Three organic essential oil blends, each as a whipped tallow balm and as a perfume roller. Grass-fed tallow, organic mango butter, organic jojoba and squalane throughout.",
+    "Organic essential oil blends, each as a whipped tallow balm and as a perfume roller. Grass-fed tallow, organic mango butter, organic jojoba and squalane throughout.",
 };
 
 export default function ProductsPage() {

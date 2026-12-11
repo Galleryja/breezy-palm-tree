@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  INGREDIENTS,
+  LISTED_INGREDIENTS,
   ingredientsByKind,
   type Ingredient,
 } from "@/data/ingredients";
@@ -213,7 +213,7 @@ export default function IngredientsPage() {
 
         <div className="measure">
         <p className="rule mt-14 pt-12 text-sm leading-relaxed text-ink-faint">
-          {INGREDIENTS.length} materials in total. The full list for any single
+          {LISTED_INGREDIENTS.length} materials in total. The full list for any single
           product, with its naturally occurring fragrance allergens, is on that
           product&apos;s own page.
         </p>

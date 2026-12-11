@@ -48,6 +48,21 @@ export type Product = {
    * say the balm treats, heals or changes a condition.
    */
   blurb?: string;
+  /**
+   * Not for sale yet.
+   *
+   * An unlisted product is absent from PRODUCTS, which is the list the
+   * whole site reads, so it is off the range page, off the home page,
+   * off the other products' "the other one in this blend" link, and
+   * out of generateStaticParams, and its own page 404s. getProduct
+   * does not return it either, so the cart drops it from storage and
+   * the checkout route refuses it: the price can never be charged for
+   * something that cannot be made.
+   *
+   * The entry stays here in full — copy, notes, ingredients, photos —
+   * so bringing it back is deleting this one line.
+   */
+  unlisted?: boolean;
   /** The oils in the blend, and what each one does. */
   notes: { name: string; note: string }[];
   /** Full ingredient list, as it would appear on the label. */
@@ -200,7 +215,11 @@ const ROLLER_BASE_NOTES = [
   },
 ];
 
-export const PRODUCTS: Product[] = [
+/**
+ * Every product, listed or not. Nothing outside this file should read
+ * it: PRODUCTS, below, is the range the site actually sells.
+ */
+const ALL_PRODUCTS: Product[] = [
   {
     slug: "floral-balm",
     /* The second shot is Floral's own open jar rather than the shared
@@ -277,6 +296,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "balanced-balm",
+    /* Not in stock yet. Delete this line to put it on sale. */
+    unlisted: true,
     photos: ["/products/balanced-balm-1.png", TEXTURE_PHOTO],
     order: 3,
     format: "balm",
@@ -369,6 +390,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "balanced-roller",
+    /* Not in stock yet. Delete this line to put it on sale. */
+    unlisted: true,
     photos: [ROLLER_PHOTO],
     order: 6,
     format: "roller",
@@ -447,6 +470,27 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
     title: "Wholesome by nature",
     body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being. Chosen for how it behaves on skin as much as how it smells.",
   },
+];
+
+/**
+ * The range on sale: every product that is not unlisted.
+ *
+ * Everything on the site goes through this — the grids, the product
+ * pages, the cart and the checkout route — so an unlisted product is
+ * hidden everywhere at once rather than in each place that renders a
+ * card.
+ */
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !p.unlisted);
+
+/**
+ * The blend names a visitor can actually buy, e.g. "Floral".
+ *
+ * data/ingredients.ts reads this to drop the oils that belong only to
+ * a blend that is not on sale, so the ingredients page never points at
+ * something the range page does not show.
+ */
+export const LISTED_BLENDS: string[] = [
+  ...new Set(PRODUCTS.map((p) => p.name)),
 ];
 
 export function getProduct(slug: string): Product | undefined {
