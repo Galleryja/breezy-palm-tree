@@ -226,7 +226,12 @@ export function SiteHeader() {
           : "border-line bg-header/85 backdrop-blur"
       }`}
     >
-      <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20 sm:gap-6">
+      {/* The bar is taller than the usual 64/80 — 80/104 — because the
+          plaque has to hold a larger mark and a wider white margin
+          around it and still float inside the bar rather than fill it.
+          Every page pays for that, not just the homepage, since the
+          header is global. */}
+      <div className="wrap flex h-20 items-center justify-between gap-4 sm:h-[6.5rem] sm:gap-6">
         <Link href="/" aria-label="Six, home">
           {/* The mark sits on a white plaque at every width and on every
               page. Over the hero photograph the plaque is what makes it
@@ -234,22 +239,22 @@ export function SiteHeader() {
               invisible, which is the point — the logo does not move or
               change size between the homepage and the rest of the site.
 
-              h-10/h-14 is as large as the mark goes with the plaque
-              around it: the padding has to fit inside the same 64/80px
-              bar, with enough left over that the plaque floats in the
-              bar rather than filling it edge to edge.
+              h-12/h-16 inside px-5/px-7 and py-2.5/py-3 of white. That
+              is 68 of the 80px bar on a phone and 88 of 104 at
+              desktop, so the plaque keeps about 8px of bar above and
+              below it at both sizes.
 
               The shadow is only there over the photograph. On the
               white bar it would be the one thing giving the plaque an
               outline, and the plaque would read as a card someone
               forgot to remove. */}
           <span
-            className={`inline-flex rounded-2xl bg-header px-4 py-1.5 text-ink sm:px-5 ${
+            className={`inline-flex rounded-2xl bg-header px-5 py-2.5 text-ink sm:rounded-3xl sm:px-7 sm:py-3 ${
               onPhoto ? "shadow-sm shadow-ink/10" : ""
             }`}
           >
             <Wordmark
-              className="h-10 w-auto motion-safe:animate-mark-float sm:h-14"
+              className="h-12 w-auto motion-safe:animate-mark-float sm:h-16"
               title="Six"
             />
           </span>
