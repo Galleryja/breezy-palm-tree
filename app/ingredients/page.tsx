@@ -14,64 +14,100 @@ export const metadata: Metadata = {
 
 function Entry({ ingredient }: { ingredient: Ingredient }) {
   return (
-    // Image above the text until lg. From sm to lg an entry is half the
-    // page wide, and a 160px image beside the rest leaves the name and the
-    // composition line fighting over about 180px.
-    <div className="rule flex flex-col gap-5 pt-6 lg:flex-row lg:gap-6">
+    /* No rule between entries any more. Eleven hairlines running down
+       two columns read as a specification sheet; the same eleven
+       entries with air between them read as a page somebody laid out.
+       The grids below carry the spacing instead.
+
+       Image above the text until lg. From sm to lg an entry is half
+       the page wide, and a 144px image beside the rest leaves the name
+       and the summary fighting over about 180px. */
+    <div className="group flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
       {ingredient.image ? (
-        // Decorative: the heading immediately beside it already names the
-        // material, so alt text here would only repeat it to a screen reader.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={ingredient.image}
-          alt=""
-          className="h-44 w-full shrink-0 rounded-sm bg-paper-deep object-cover lg:h-36 lg:w-36"
-        />
+        /* The wrapper clips the scale, so the photograph grows inside a
+           frame that does not move. motion-safe only: a reader who has
+           asked for less motion gets the still image.
+
+           Its height is held by lg:items-start on the row above rather
+           than self-start here: in the stacked layout this wrapper is
+           a column flex item, and aligning it to the start would
+           collapse it to the width of an image that is itself w-full.
+           Without it the wrapper stretches to the height of the text
+           beside it and shows a band of its own tint under the
+           photograph. */
+        <div className="shrink-0 overflow-hidden rounded-2xl bg-paper-deep">
+          {/* Decorative: the heading immediately beside it already names
+              the material, so alt text here would only repeat it to a
+              screen reader. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={ingredient.image}
+            alt=""
+            className="h-44 w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04] lg:h-36 lg:w-36"
+          />
+        </div>
       ) : null}
 
       <div className="min-w-0 flex-1">
-        {/* Closed, an entry is two lines: what it is called and what it
-            brings. Everything else — the botanical name, the
-            composition, the properties, the caveat and the blends it is
-            in — is behind the toggle.
-
-            The species line used to sit under the name in the open
-            page. It is the most specialist line in the entry and it was
-            the second thing every reader met, so it went in with the
-            rest of the detail. */}
+        {/* Closed, an entry is the name, the one line on what it
+            brings, and — for an oil — the blends it turns up in.
+            Everything else is behind the toggle. */}
         <h3 className="display text-xl text-ink">{ingredient.name}</h3>
 
         <p className="mt-2 text-base leading-relaxed text-ink">
           {ingredient.summary}
         </p>
 
+        {/* The blends, as chips, and in the closed entry rather than as
+            the last line of the longest hidden block. Which of the
+            three a given oil is in is the one piece of detail a shopper
+            is actually here for, and "In: Floral, Suede" set as a
+            sentence was the most buried thing on the page.
+
+            The four base materials carry an empty usedIn — they are in
+            every balm — so only the oils show a row. */}
+        {ingredient.usedIn.length > 0 ? (
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {ingredient.usedIn.map((blend) => (
+              <li
+                key={blend}
+                className="rounded-full bg-accent-soft px-2.5 py-1 label text-[0.7rem] text-accent"
+              >
+                {blend}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         {/* A native <details> needs no JavaScript, keeps this a server
             component, and is keyboard- and screen-reader-operable as it
-            comes — it announces its own expanded state, so the label
-            does not change when it opens. Find-in-page reaches inside
-            it too, which matters now that the botanical names live
-            here.
+            comes. Find-in-page reaches inside it too, which matters now
+            that the botanical names live here.
 
-            The label is a bare "More". It used to count the property
-            bullets, which was honest when they were all that was
-            folded away; the toggle now also hides the species, the
-            composition and the blends, so a number against it would be
-            counting one part of what is inside. */}
-        <details className="group mt-3">
-          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+            Styled as a pill rather than a blue text link: the page has
+            one real link in it (See the Range) and eleven of these, and
+            when they all looked like links the actual link stopped
+            reading as one.
+
+            A named group, group/d, because the entry itself is already
+            a group for the photograph's hover. The plus turns 45
+            degrees into a cross, and the word under it swaps, so the
+            control says what it will do next either way round. */}
+        <details className="group/d mt-4">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-line px-3 py-1.5 label text-[0.7rem] text-ink-soft transition-colors hover:border-ink-faint/50 hover:text-ink [&::-webkit-details-marker]:hidden">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="h-3 w-3 shrink-0 transition-transform group-open:rotate-90"
+              className="h-3 w-3 shrink-0 transition-transform duration-200 group-open/d:rotate-45"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"
-              strokeLinejoin="round"
             >
-              <path d="m9 6 6 6-6 6" />
+              <path d="M12 5v14M5 12h14" />
             </svg>
-            More
+            <span className="group-open/d:hidden">More</span>
+            <span className="hidden group-open/d:inline">Less</span>
           </summary>
 
           <p className="mt-4 text-sm italic text-ink-faint">
@@ -82,35 +118,34 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
             {ingredient.composition}
           </p>
 
+          {/* The properties were four bulleted paragraphs apiece, which
+              over eleven entries is forty-odd hard square markers down
+              the page — the look of a datasheet. They are full
+              sentences, not list items, so they are set as paragraphs
+              and one hairline groups them, instead of a marker
+              repeating beside each. */}
           {ingredient.properties.length > 0 ? (
-            <ul className="mt-4 space-y-2">
+            <div className="mt-4 space-y-3 border-l border-line pl-5">
               {ingredient.properties.map((line) => (
-                <li key={line} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-                  />
-                  <span className="text-base leading-relaxed text-ink-soft">
-                    {line}
-                  </span>
-                </li>
+                <p key={line} className="text-sm leading-relaxed text-ink-soft">
+                  {line}
+                </p>
               ))}
-            </ul>
+            </div>
           ) : null}
 
-          {/* The caveat follows the bullets it qualifies. Above them it
-              would appear to qualify the composition line, which is not
-              what it is about. */}
+          {/* The caveat follows the properties it qualifies. Above them
+              it would appear to qualify the composition line, which is
+              not what it is about. It took the hairline the properties
+              now use, so it moves to a tinted block, which also stops
+              the two reading as one continuous aside. */}
           {ingredient.caveat ? (
-            <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-              {ingredient.caveat}
-            </p>
-          ) : null}
-
-          {ingredient.usedIn.length > 0 ? (
-            <p className="mt-4 text-sm text-ink-faint">
-              In: {ingredient.usedIn.join(", ")}
-            </p>
+            <div className="mt-5 rounded-xl bg-paper-deep p-4">
+              <p className="label text-[0.7rem] text-ink-faint">Worth knowing</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                {ingredient.caveat}
+              </p>
+            </div>
           ) : null}
         </details>
       </div>
@@ -150,11 +185,12 @@ export default function IngredientsPage() {
           </p>
         </div>
 
-        {/* Two across from md. Each entry carries its own rule, so a column
-            reads as a list rather than as a run of loose cards. gap-x is
-            wider than gap-y to keep the two columns apart: the rules would
-            otherwise look like one continuous line across the page. */}
-        <div className="mt-6 grid gap-x-12 gap-y-7 md:grid-cols-2">
+        {/* Two across from md. The entries no longer carry rules, so the
+            gaps are the only thing separating them: gap-y is generous
+            enough that an entry and the one under it do not run
+            together, and items-start keeps a row from stretching its
+            shorter entry to match an expanded neighbour. */}
+        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2">
           {base.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
@@ -169,7 +205,7 @@ export default function IngredientsPage() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-x-12 gap-y-7 md:grid-cols-2">
+        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2">
           {oils.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
