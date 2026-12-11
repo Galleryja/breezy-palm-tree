@@ -104,45 +104,59 @@ export function Hero() {
           above it rather than the start of a separate block, and 64px
           of paper between the two read as a gap to be closed. */}
       <div className="wrap pb-6 pt-4 md:pb-8 md:pt-6">
-        {/* The headline runs the full width on its own row and the
-            strapline sits under it in the right-hand five columns, so
-            the asymmetry survives. It used to be the other way round
-            — headline in the left seven, strapline beside it — but
-            seven of twelve columns is about 590px and
-            "Elevated Skincare for the everyday." cannot be one line
-            in that at any size worth setting it at. */}
-        {/* 2rem below 390px. "Elevated Skincare" sets at 8.41 times its
-            font size, so a 320px screen's 280px of content gives a
-            ceiling of 33px and 2.5rem there puts the longer half onto
-            a line of its own — four lines instead of two. */}
-        <h1 className="text-[2rem] leading-[1.02] min-[390px]:text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
-          {/* Two weights, so the line carries its own hierarchy: the
-              claim at 800 in full ink, the qualifier at 500 in a
-              softer one. Size and leading live on the h1; the faces
-              live on the spans, because .display and .display-soft
-              each set their own weight and tracking. */}
-          <span className="display text-ink">Elevated Skincare</span>
-          {/* Two lines again, and the break is hard at every width so
-              it always lands where the weight changes rather than
-              wherever the line happens to run out.
+        {/* One row, two blocks, bottoms aligned.
 
-              The size goes back to a fixed scale. It was tied to the
-              container's width while this had to be one line, which
-              is what dragged the headline down to 21px on a phone;
-              broken in two it has no reason to be. */}
-          <br />
-          <span className="display-soft text-ink-faint">
-            for the everyday.
-          </span>
-        </h1>
+            The headline takes the left seven columns and the strapline
+            the right four, and lg:items-end puts the foot of the link
+            on the foot of "everyday." rather than letting the second
+            block hang below the first. That is the whole point of the
+            change: the two used to sit on separate rows, which left
+            the bottom-left quarter of the band empty.
 
-        {/* Tight under the headline, the same move as the headline
-            being tight under the picture: mt-3/mt-4 where this was
-            mt-7/mt-9. The descender on "everyday." eats into the gap
-            as well, so the measured space between the two is smaller
-            than the margin says. */}
-        <div className="mt-3 lg:mt-4 lg:grid lg:grid-cols-12">
-          <div className="lg:col-span-5 lg:col-start-8">
+            Seven of twelve columns is 564px at the lg breakpoint and
+            601px at the cap. "Elevated Skincare" sets at 8.41 times
+            its font size, so 3.5rem needs 471px and clears both. The
+            headline keeps its hard break — it is two lines here by
+            design, not by running out of room.
+
+            Below lg the grid does not apply and the two stack, which
+            is the arrangement a phone wants anyway. */}
+        <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6">
+          <div className="lg:col-span-7">
+            {/* 2rem below 390px. "Elevated Skincare" sets at 8.41
+                times its font size, so a 320px screen's 280px of
+                content gives a ceiling of 33px and 2.5rem there puts
+                the longer half onto a line of its own — four lines
+                instead of two. */}
+            <h1 className="text-[2rem] leading-[1.02] min-[390px]:text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
+              {/* Two weights, so the line carries its own hierarchy: the
+                claim at 800 in full ink, the qualifier at 500 in a
+                softer one. Size and leading live on the h1; the faces
+                live on the spans, because .display and .display-soft
+                each set their own weight and tracking. */}
+              <span className="display text-ink">Elevated Skincare</span>
+              {/* Two lines again, and the break is hard at every width so
+                it always lands where the weight changes rather than
+                wherever the line happens to run out.
+
+                The size goes back to a fixed scale. It was tied to the
+                container's width while this had to be one line, which
+                is what dragged the headline down to 21px on a phone;
+                broken in two it has no reason to be. */}
+              <br />
+              <span className="display-soft text-ink-faint">
+                for the everyday.
+              </span>
+            </h1>
+          </div>
+
+          {/* Stacked, this is tight under the headline, the same move
+              as the headline being tight under the picture. The
+              descender on "everyday." eats into the gap as well, so
+              the measured space is smaller than the margin says. In
+              the row it has no top margin at all: the bottoms are
+              what line up. */}
+          <div className="mt-3 lg:col-span-4 lg:col-start-9 lg:mt-0">
             {/* Client-written. One paragraph rather than two hard
                 lines, so it reflows inside whatever width the column
                 gives. */}
@@ -155,7 +169,7 @@ export function Hero() {
                 no layout and the link's hit area does not move. */}
             <Link
               href="/about"
-              className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
+              className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink lg:mt-3"
             >
               <span className="underline underline-offset-4">Why tallow?</span>
               <span
