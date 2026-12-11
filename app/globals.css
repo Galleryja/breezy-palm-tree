@@ -16,19 +16,26 @@
 }
 
 @theme {
-  /* Warm off-white ground against a white header bar, with the blue
-     accent kept. The warmth is in the paper and the ink, not in the
-     accent — that stays Nordic blue, which is what stops the page
-     drifting toward beige. Every pairing below clears WCAG AA (4.5:1);
-     the tightest is ink-faint on paper-deep at 4.96:1. */
-  --color-paper: #faf7f3;
-  --color-paper-deep: #f1eae1;
+  /* Off-white ground against a white header bar, with the blue accent
+     kept. The warmth is in the paper and the ink, not in the accent —
+     that stays Nordic blue, which is what stops the page drifting
+     toward beige. Every pairing below clears WCAG AA (4.5:1); the
+     tightest is ink-faint on paper-deep at 4.99:1.
+
+     The three surface tones were pulled back off cream: the gap
+     between their red and blue channels is roughly a third narrower
+     than it was (paper 7 -> 4, paper-deep 16 -> 10, line 19 -> 13),
+     at the same lightness. Still warm, just not buttery. Nothing moved
+     far enough to change a contrast ratio by more than a hundredth,
+     and every one moved up, not down. */
+  --color-paper: #faf8f6;
+  --color-paper-deep: #f0ebe6;
   --color-ink: #1b1815;
   --color-ink-soft: #524a41;
   /* Do not lighten: this is the darkest value that still passes AA on
      paper-deep, which is the tightest pairing in the system. */
   --color-ink-faint: #6b6358;
-  --color-line: #e8e0d5;
+  --color-line: #e6e0d9;
 
   /* The bar colour, used by both the header and the footer, so the page
      opens and closes on the same surface. White, which now reads as a
