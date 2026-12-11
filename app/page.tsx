@@ -31,13 +31,13 @@ export default function HomePage() {
             something a band of claims would not. */}
         <BenefitsBand
           items={[
-            "Whipped, cloud-like moisturizer",
+            "Whipped, Cloud-like",
             "Works naturally with your skin",
             "Helps lock in moisture",
             "Leaves it soft",
             "Visibly supple",
           ]}
-          summary="Whipped, cloud-like moisturizer. Works naturally with your skin. Helps lock in moisture. Leaves it soft. Visibly supple."
+          summary="Whipped and cloud-like. Works naturally with your skin. Helps lock in moisture. Leaves it soft. Visibly supple."
         />
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -48,21 +48,32 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        <div className="mb-10">
-          {/* Matching The Tallow Balm above. */}
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-            The Perfume Roller
-          </h2>
-          {/* Product name in full ink, matching The Tallow Balm
-              above. */}
-          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-            <span className="display-soft text-ink">Natural perfume</span> —
-            three blends in organic jojoba, to carry. The essence of the plant
-            itself: uplifting, supporting, and subtle rather than loud.
-          </p>
-        </div>
+        {/* Matching The Tallow Balm above. */}
+        <h2 className="display mb-5 text-3xl leading-tight text-ink md:text-4xl">
+          The Perfume Roller
+        </h2>
 
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {/* The same treatment as the balms, and for the same reason:
+            the paragraph that used to sit here made these five claims
+            in a sentence, so the band and the paragraph together would
+            have said everything twice. The phrases are that
+            paragraph's own words, cut to band length. */}
+        <BenefitsBand
+          items={[
+            "Natural perfume",
+            "Three blends in organic jojoba",
+            "Essence of the plant itself",
+            "Uplifting and Supporting",
+            "Subtle rather than loud",
+          ]}
+          summary="Natural perfume. Three blends in organic jojoba. Essence of the plant itself. Uplifting and supporting. Subtle rather than loud."
+          /* This track is 2652px against the balms' 2310px, so at a
+             shared duration it would travel about a sixth faster. 30s
+             puts both bands at roughly 44 pixels a second. */
+          seconds={30}
+        />
+
+        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {rollers.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

@@ -26,11 +26,27 @@ const DOT = "✦";
 export function BenefitsBand({
   items,
   summary,
+  seconds = 26,
 }: {
   /** The phrases, in order. Keep them short: this is a band, not prose. */
   items: string[];
   /** The same claims as one sentence, for screen readers. */
   summary: string;
+  /**
+   * One full cycle, in seconds.
+   *
+   * This is a duration, not a speed, so a wider track covers more
+   * ground in the same time and travels faster. Two bands on one page
+   * at the same duration therefore move at visibly different rates —
+   * 2310px and 2718px of track at 26s works out at 44 and 52 pixels a
+   * second, about a fifth apart, which reads as a mistake when both
+   * are on screen.
+   *
+   * So each band is given a duration in proportion to its own track:
+   * roughly its width in pixels divided by 44. Change the phrases and
+   * this wants changing with them.
+   */
+  seconds?: number;
 }) {
   /* One set, rendered twice below. The key is the index rather than the
      phrase, because the two copies repeat every phrase and React needs
@@ -61,6 +77,7 @@ export function BenefitsBand({
       <p className="sr-only">{summary}</p>
       <div
         aria-hidden="true"
+        style={{ animationDuration: `${seconds}s` }}
         className="flex w-max motion-safe:animate-six-band motion-safe:group-hover:[animation-play-state:paused]"
       >
         <Set copy={0} />
