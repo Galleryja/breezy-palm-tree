@@ -100,6 +100,16 @@ const ROLLER_BASE = "Organic jojoba oil (Simmondsia Chinensis)";
 export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
 
 /**
+ * The roller bottle, shared by all three blends.
+ *
+ * It is one bottle, not three: the oils differ, the 10 ml vessel does
+ * not, and until each blend is photographed in its own bottle a single
+ * honest shot beats three tinted drawings. Replace per blend as real
+ * photographs land, the way the balms were done one at a time.
+ */
+export const ROLLER_PHOTO = "/products/roller-bottle.jpg";
+
+/**
  * What the base does, in three lengths. Client copy, set as written.
  *
  * One phrase runs through all of them and goes past the rules at the top of
@@ -298,6 +308,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "floral-roller",
+    photos: [ROLLER_PHOTO],
     order: 4,
     format: "roller",
     name: "Floral",
@@ -330,6 +341,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "suede-roller",
+    photos: [ROLLER_PHOTO],
     order: 5,
     format: "roller",
     name: "Suede",
@@ -357,6 +369,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "balanced-roller",
+    photos: [ROLLER_PHOTO],
     order: 6,
     format: "roller",
     name: "Balanced",

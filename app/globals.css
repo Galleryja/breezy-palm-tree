@@ -39,25 +39,36 @@
      ink-soft at +17 was the warmest thing in the system after the
      line.
 
-     Lightness is held, so every ratio either held or improved: the
-     tightest pairing went 4.99 -> 5.29, and nothing went down. The
-     accent is untouched — it was already the cool note in a warm
+     Taking the warmth out held lightness, so every ratio improved;
+     the surfaces were then taken down a step in lightness as well, so
+     the page reads as a tinted sheet rather than as white: paper
+     f8f9fa -> f3f5f8, paper-deep eceff2 -> e7ebf1, line dde2e7 ->
+     d8dee6.
+
+     That step costs a little contrast. The tightest pairing,
+     ink-faint on paper-deep, runs 5.10:1 — clear of AA, and about as
+     dark as the surfaces can go before it stops being. Ink on paper
+     is 16.3:1, ink-soft 8.5:1, the accent 6.7:1.
+
+     The accent is untouched — it was already the cool note in a warm
      palette and is now simply at home. */
-  --color-paper: #f8f9fa;
-  --color-paper-deep: #eceff2;
+  --color-paper: #f3f5f8;
+  --color-paper-deep: #e7ebf1;
   --color-ink: #16181b;
   --color-ink-soft: #41484f;
   /* Do not lighten: this is the darkest value that still passes AA on
      paper-deep, which is the tightest pairing in the system. */
   --color-ink-faint: #5b636b;
-  --color-line: #dde2e7;
+  --color-line: #d8dee6;
 
   /* The bar colour, used by both the header and the footer, so the page
      opens and closes on the same surface. White, a shade lighter than
-     the paper and no longer a different temperature from it — the
-     contrast is 1.10:1, so the bottom border still does most of the
-     work of marking the edge. Everything on it clears AA: wordmark and
-     headings 17.8:1, nav 9.3:1, the footer's small print 6.1:1. */
+     the paper and the same temperature as it. Now that the paper is a
+     tinted sheet rather than near-white, the bar reads as a bar: the
+     contrast is 1.09:1 against 1.05:1 before, though the bottom
+     border still does most of the work of marking the edge.
+     Everything on it clears AA: wordmark and headings 17.8:1, nav
+     9.3:1, the footer's small print 6.1:1. */
   --color-header: #ffffff;
 
   --color-accent: #35597a;
