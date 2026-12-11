@@ -136,7 +136,12 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-7 lg:mt-9 lg:grid lg:grid-cols-12">
+        {/* Tight under the headline, the same move as the headline
+            being tight under the picture: mt-3/mt-4 where this was
+            mt-7/mt-9. The descender on "everyday." eats into the gap
+            as well, so the measured space between the two is smaller
+            than the margin says. */}
+        <div className="mt-3 lg:mt-4 lg:grid lg:grid-cols-12">
           <div className="lg:col-span-5 lg:col-start-8">
             {/* Client-written. One paragraph rather than two hard
                 lines, so it reflows inside whatever width the column

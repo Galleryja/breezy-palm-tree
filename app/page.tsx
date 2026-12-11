@@ -46,7 +46,8 @@ export default function HomePage() {
           <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
             The Perfume Roller
           </h2>
-          {/* Product name in full ink, matching The Balms above. */}
+          {/* Product name in full ink, matching The Tallow Balm
+              above. */}
           <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
             <span className="display-soft text-ink">Natural perfume</span> —
             three blends in organic jojoba, to carry. The essence of the plant
