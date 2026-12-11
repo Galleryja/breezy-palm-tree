@@ -35,10 +35,11 @@ export default function HomePage() {
             "Works with your skin",
             "Helps lock in moisture",
             "Leaves skin soft and visibly supple",
-            "Leaves skin radiant and supports the barrier",
+            "Radiant skin",
+            "Provides barrier support",
           ]}
-          summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Leaves skin radiant and supports the barrier."
-          /* 2992px of track. The duration is set from the width so the
+          summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Radiant skin. Provides barrier support."
+          /* 3009px of track. The duration is set from the width so the
              two bands travel at the same speed rather than the same
              rate: roughly the width in pixels over 88, which is 44
              pixels a second once the track is halved. */
@@ -66,14 +67,14 @@ export default function HomePage() {
         <BenefitsBand
           items={[
             "100% Natural",
-            "Organic jojoba oil base",
+            "Organic jojoba base",
             "Uplifting and balancing",
             "Subtle rather than loud",
             "Healthy plant properties that support skin",
           ]}
-          summary="100% natural. Organic jojoba oil base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
-          /* 2721px, by the same arithmetic as the band above. */
-          seconds={31}
+          summary="100% natural. Organic jojoba base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
+          /* 2675px, by the same arithmetic as the band above. */
+          seconds={30}
         />
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
