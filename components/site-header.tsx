@@ -152,7 +152,7 @@ export function SiteHeader() {
               and ink everywhere else. The colour crosses over with the
               bar, on the same transition. */}
           <Wordmark
-            className={`h-12 w-auto transition-colors duration-300 motion-safe:animate-mark-float sm:h-16 ${
+            className={`mark-bold h-12 w-auto transition-colors duration-300 motion-safe:animate-mark-float sm:h-16 ${
               onPhoto ? "text-white" : "text-ink"
             }`}
             title="Six"

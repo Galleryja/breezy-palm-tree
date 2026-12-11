@@ -121,6 +121,31 @@
     border-top: 1px solid var(--color-line);
   }
 
+  /* Weight for the wordmark.
+
+     The mark is a traced outline, not live text, so there is no font
+     weight to turn up: the glyphs are filled paths. Stroking them in
+     the same colour thickens every edge by half the stroke on each
+     side, which is the same thing a faux-bold does.
+
+     One unit, against a cap height of 34, so each edge grows by about
+     1.5% of the cap. Blackletter has very fine counters — the eye of
+     the S, the gap inside the I — and at 1.4 they start to close; by
+     1.8 the mark is a blot at header size.
+
+     Round joins, not the default miter. This face is nothing but sharp
+     corners, and a mitred stroke throws a long spike off each one.
+
+     This lives here rather than on the component because
+     components/wordmark.tsx is generated: scripts/trace-wordmark.py
+     rewrites the whole file, so anything added to it is lost on the
+     next run. */
+  .mark-bold path {
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
   /* The three type roles. Having them as utilities rather than as a pile
      of classes at each call site means a weight or tracking change
      happens once, and every heading on the site moves together.
