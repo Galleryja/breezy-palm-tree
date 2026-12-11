@@ -39,7 +39,7 @@ export function Hero() {
           floats on it rather than sitting in a white strip above it.
           The same amount is added back to the panel's height, so the
           visible picture is the size it always was. */}
-      <div className="relative -mt-20 h-[calc(30vh+5rem)] min-h-[280px] w-full overflow-hidden bg-ink sm:-mt-[6.5rem] sm:h-[calc(30vh+6.5rem)] sm:min-h-[304px] md:h-[calc(44vh+6.5rem)] md:min-h-[424px]">
+      <div className="relative -mt-24 h-[calc(30vh+6rem)] min-h-[296px] w-full overflow-hidden bg-ink sm:-mt-[7.5rem] sm:h-[calc(30vh+7.5rem)] sm:min-h-[320px] md:h-[calc(44vh+7.5rem)] md:min-h-[440px]">
         {HERO_VIDEO ? (
           <video
             className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
@@ -75,7 +75,7 @@ export function Hero() {
         {/* The padding matches the header height, so the button is
             centred in the picture a visitor can actually see rather
             than in the panel, which now runs up behind the bar. */}
-        <div className="absolute inset-0 flex items-center justify-center pt-20 sm:pt-[6.5rem]">
+        <div className="absolute inset-0 flex items-center justify-center pt-24 sm:pt-[7.5rem]">
           <Link
             href="/products"
             className="label rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"

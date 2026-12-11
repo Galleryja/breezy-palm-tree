@@ -231,7 +231,7 @@ export function SiteHeader() {
           around it and still float inside the bar rather than fill it.
           Every page pays for that, not just the homepage, since the
           header is global. */}
-      <div className="wrap flex h-20 items-center justify-between gap-4 sm:h-[6.5rem] sm:gap-6">
+      <div className="wrap flex h-20 items-center justify-between gap-2 min-[390px]:h-24 min-[390px]:gap-3 sm:h-[7.5rem] sm:gap-6">
         <Link href="/" aria-label="Six, home">
           {/* The mark sits on a white plaque at every width and on every
               page. Over the hero photograph the plaque is what makes it
@@ -239,28 +239,41 @@ export function SiteHeader() {
               invisible, which is the point — the logo does not move or
               change size between the homepage and the rest of the site.
 
-              h-12/h-16 inside px-5/px-7 and py-2.5/py-3 of white. That
-              is 68 of the 80px bar on a phone and 88 of 104 at
-              desktop, so the plaque keeps about 8px of bar above and
-              below it at both sizes.
+              h-12/h-16 inside py-3.5/py-5 of white. That is 76 of the
+              96px bar on a phone and 104 of 120 at desktop, so the
+              plaque keeps 8px or more of bar above and below it at
+              both sizes.
+
+              The side padding is px-5 on a phone against px-10 at
+              desktop, and it is the nav that sets that ceiling, not
+              the bar: at 390px the plaque and "Shop / Approach / Bag"
+              have about 350px between them, and px-7 put the two 9px
+              over it. The gap between them narrows on a phone for the
+              same reason.
+
+              Below 390px there is not enough room for even that, so
+              the mark, the padding, the bar and the nav's own type all
+              step down once more. 320px is the narrowest screen worth
+              supporting and it has about 280px of content width; the
+              plaque and the nav have to share it.
 
               The shadow is only there over the photograph. On the
               white bar it would be the one thing giving the plaque an
               outline, and the plaque would read as a card someone
               forgot to remove. */}
           <span
-            className={`inline-flex rounded-2xl bg-header px-5 py-2.5 text-ink sm:rounded-3xl sm:px-7 sm:py-3 ${
+            className={`inline-flex rounded-2xl bg-header px-3 py-2.5 text-ink min-[390px]:rounded-3xl min-[390px]:px-5 min-[390px]:py-3.5 sm:rounded-[2rem] sm:px-10 sm:py-5 ${
               onPhoto ? "shadow-sm shadow-ink/10" : ""
             }`}
           >
             <Wordmark
-              className="h-12 w-auto motion-safe:animate-mark-float sm:h-16"
+              className="h-8 w-auto motion-safe:animate-mark-float min-[390px]:h-12 sm:h-16"
               title="Six"
             />
           </span>
         </Link>
 
-        <nav className="flex items-center gap-5 text-sm sm:gap-6">
+        <nav className="flex items-center gap-3 text-[0.8125rem] min-[390px]:gap-4 min-[390px]:text-sm sm:gap-6">
           <ShopMenu
             active={pathname.startsWith("/products")}
             onPhoto={onPhoto}
