@@ -209,7 +209,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
     blurb:
-      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base \u2014 properly floral, and never dessert.",
+      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base, never dessert \u2014 properly floral.",
     notes: [
       {
         name: "Organic jasmine absolute",
@@ -246,6 +246,8 @@ export const PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. It is the most grounding thing in the range and the one that reads properly unisex. If florals feel cloying to you, start here.",
+    blurb:
+      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. It is the most grounding thing in the range and the one that reads properly unisex. If florals feel cloying to you, start here.",
     notes: [
       {
         name: "Organic frankincense oil",
