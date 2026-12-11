@@ -3,6 +3,7 @@ import { ProductCard } from "@/components/product-card";
 import { productsByFormat } from "@/data/products";
 import { Hero } from "@/components/hero";
 import { BaseList } from "@/components/base-list";
+import { BenefitsBand } from "@/components/benefits-band";
 
 export default function HomePage() {
   const balms = productsByFormat("balm");
@@ -13,27 +14,33 @@ export default function HomePage() {
       <Hero />
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        <div className="mb-10">
-          {/* One name, the product's own: the section used to be "The
-              Balms" and then "The Balms • Tallow", and is now what the
-              thing on the label is called. */}
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-            The Tallow Balm
-          </h2>
-          {/* The product name is set in full ink at the display face's
-              500, so the thing being sold steps forward out of the grey
-              and the explanation stays quiet behind it. Same move as the
-              two weights in the hero headline. The words are unchanged. */}
-          <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-            <span className="display-soft text-ink">
-              Whipped tallow moisturizer
-            </span>{" "}
-            — works naturally with your skin to help lock in moisture, leave
-            it soft, and visibly supple.
-          </p>
-        </div>
+        {/* One name, the product's own: the section used to be "The
+            Balms" and then "The Balms • Tallow", and is now what the
+            thing on the label is called. */}
+        <h2 className="display mb-5 text-3xl leading-tight text-ink md:text-4xl">
+          The Tallow Balm
+        </h2>
 
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {/* The band replaces the paragraph that used to sit here. That
+            paragraph made the same five claims the band makes, nearly
+            word for word, so the two together had the section saying
+            everything twice. The band carries them now and the heading
+            runs straight into it.
+
+            The roller section below keeps its paragraph: its copy says
+            something a band of claims would not. */}
+        <BenefitsBand
+          items={[
+            "Whipped, cloud-like moisturizer",
+            "Works naturally with your skin",
+            "Helps lock in moisture",
+            "Leaves it soft",
+            "Visibly supple",
+          ]}
+          summary="Whipped, cloud-like moisturizer. Works naturally with your skin. Helps lock in moisture. Leaves it soft. Visibly supple."
+        />
+
+        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {balms.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

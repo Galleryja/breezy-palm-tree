@@ -74,6 +74,31 @@
       transform: translateY(-2px);
     }
   }
+
+  /* The benefits band's travel.
+
+     The track holds the same set of phrases twice, so translating it
+     by exactly half its own width lands the second copy where the
+     first one started and the loop has no seam. The percentage is
+     load-bearing: any other value, or a third copy of the set, and the
+     band visibly jumps once a cycle.
+
+     linear, not ease: a marquee that slows at the ends reads as broken
+     rather than eased. 26s is slow enough to finish reading a phrase
+     before it leaves.
+
+     Used behind motion-safe:, and the band pauses on hover so a phrase
+     can be held still. */
+  --animate-six-band: six-band 26s linear infinite;
+
+  @keyframes six-band {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
