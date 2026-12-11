@@ -32,12 +32,17 @@ export default function HomePage() {
         <BenefitsBand
           items={[
             "Whipped, Cloud-like",
-            "Works naturally with your skin",
+            "Works with your skin",
             "Helps lock in moisture",
-            "Leaves it soft",
-            "Visibly supple",
+            "Leaves skin soft and visibly supple",
+            "Leaves skin radiant and supports the barrier",
           ]}
-          summary="Whipped and cloud-like. Works naturally with your skin. Helps lock in moisture. Leaves it soft. Visibly supple."
+          summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Leaves skin radiant and supports the barrier."
+          /* 2992px of track. The duration is set from the width so the
+             two bands travel at the same speed rather than the same
+             rate: roughly the width in pixels over 88, which is 44
+             pixels a second once the track is halved. */
+          seconds={34}
         />
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -60,17 +65,15 @@ export default function HomePage() {
             paragraph's own words, cut to band length. */}
         <BenefitsBand
           items={[
-            "Natural perfume",
-            "Three blends in organic jojoba",
-            "Essence of the plant itself",
-            "Uplifting and Supporting",
+            "100% Natural",
+            "Organic jojoba oil base",
+            "Uplifting and balancing",
             "Subtle rather than loud",
+            "Healthy plant properties that support skin",
           ]}
-          summary="Natural perfume. Three blends in organic jojoba. Essence of the plant itself. Uplifting and supporting. Subtle rather than loud."
-          /* This track is 2652px against the balms' 2310px, so at a
-             shared duration it would travel about a sixth faster. 30s
-             puts both bands at roughly 44 pixels a second. */
-          seconds={30}
+          summary="100% natural. Organic jojoba oil base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
+          /* 2721px, by the same arithmetic as the band above. */
+          seconds={31}
         />
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
