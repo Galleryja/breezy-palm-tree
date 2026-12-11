@@ -14,7 +14,22 @@ export default function HomePage() {
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <div className="mb-10">
-          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">The Balms</h2>
+          {/* "The Balms" is what the section has always been called;
+              "Tallow" is what the nav calls it, so the two sit on one
+              line at one size with a bullet between them rather than
+              the reader having to work out that they are the same
+              thing.
+
+              The bullet is aria-hidden and the gap around it is real
+              whitespace, so a screen reader gets "The Balms Tallow"
+              and not "The Balms bullet Tallow". */}
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+            The Balms{" "}
+            <span aria-hidden="true" className="text-ink-faint">
+              &bull;
+            </span>{" "}
+            Tallow
+          </h2>
           {/* The product name is set in full ink at the display face's
               500, so the thing being sold steps forward out of the grey
               and the explanation stays quiet behind it. Same move as the

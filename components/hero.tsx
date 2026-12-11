@@ -100,45 +100,50 @@ export function Hero() {
       </div>
 
       <div className="wrap pb-6 pt-10 md:pb-8 md:pt-16">
-        {/* Asymmetric from lg up: the headline takes the left seven
-            columns, the strapline and link the right five, and the two
-            sit on a shared baseline rather than a shared top, so the
-            small text aligns with the bottom of the big text.
-
-            lg rather than md: at 768px seven of twelve columns is only
-            about 405px, which breaks the headline into four ragged
-            lines. Below lg it stacks and runs full width. */}
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
+        {/* The headline runs the full width on its own row and the
+            strapline sits under it in the right-hand five columns, so
+            the asymmetry survives. It used to be the other way round
+            — headline in the left seven, strapline beside it — but
+            seven of twelve columns is about 590px and
+            "Elevated Skincare for the everyday." cannot be one line
+            in that at any size worth setting it at. */}
+        <h1 className="text-[2.5rem] leading-[1.02] sm:text-5xl lg:text-[min(5.8vw,3.9rem)]">
           {/* Two weights, so the line carries its own hierarchy: the
-              claim at 800 in full ink, the qualifier at 500 in a softer
-              one. Size and leading live on the h1; the faces live on
-              the spans, because .display and .display-soft each set
-              their own weight and tracking.
+              claim at 800 in full ink, the qualifier at 500 in a
+              softer one. Size and leading live on the h1; the faces
+              live on the spans, because .display and .display-soft
+              each set their own weight and tracking. */}
+          <span className="display text-ink">Elevated Skincare</span>
+          {/* Forced between md and lg only. Below md the line wraps on
+              its own; from lg it is one line and must not break at
+              all. In between it is too wide for one line and too
+              narrow to wrap tidily, so the break is placed where the
+              weight changes rather than left to land mid-phrase.
 
-              56px from md rather than the 72px it was at full width:
-              seven of twelve columns is about 590px at desktop, and
-              "Elevated Skincare" at 72px does not fit on one line in
-              that. The break is forced from md so it lands exactly
-              where the weight changes; below md it is hidden and the
-              line wraps on its own. */}
-          <h1 className="text-[2.5rem] leading-[1.02] sm:text-5xl lg:col-span-7 lg:text-[3.5rem]">
-            <span className="display text-ink">Elevated Skincare</span>
-            <br className="hidden md:inline" />{" "}
-            <span className="display-soft text-ink-faint">
-              for the everyday.
-            </span>
-          </h1>
+              The size is tied to the viewport from lg because the one
+              line has to fit the wrap, which is the viewport until
+              1128px and 1088px after it. The string sets at 16.08
+              times its font size, so 1088 / 16.08 is a ceiling of
+              67.7px; 5.8vw capped at 3.9rem stays under that at every
+              width, with a few percent in hand. */}
+          <br className="hidden md:inline lg:hidden" />{" "}
+          <span className="display-soft text-ink-faint">
+            for the everyday.
+          </span>
+        </h1>
 
-          <div className="lg:col-span-5 lg:pb-2">
-            {/* Client-written. One paragraph rather than two hard lines,
-                so it reflows inside whatever width the column gives. */}
+        <div className="mt-7 lg:mt-9 lg:grid lg:grid-cols-12">
+          <div className="lg:col-span-5 lg:col-start-8">
+            {/* Client-written. One paragraph rather than two hard
+                lines, so it reflows inside whatever width the column
+                gives. */}
             <p className="text-lg leading-relaxed text-ink-soft">
               Natural ingredients, chosen for what they do. No fillers, no
               synthetic bulk.
             </p>
 
-            {/* The arrow nudges on hover. Transform only, so it costs no
-                layout and the link's hit area does not move. */}
+            {/* The arrow nudges on hover. Transform only, so it costs
+                no layout and the link's hit area does not move. */}
             <Link
               href="/about"
               className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
