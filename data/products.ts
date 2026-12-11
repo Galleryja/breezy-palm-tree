@@ -274,6 +274,8 @@ export const PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Balanced. Neroli comes from the blossom and petitgrain from the leaves and twigs of the same tree. Together they read light and green-edged — citrus without the sharpness of peel oils. This is the bright option in a range that otherwise leans rich.",
+    blurb:
+      "Whipped tallow that melts in and leaves skin soft and supple. Scented with neroli and petitgrain, both from the bitter orange tree: light, green-edged citrus, easy to wear in daylight. The bright one in the range.",
     notes: [
       {
         name: "Organic neroli oil",
