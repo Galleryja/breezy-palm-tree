@@ -5,9 +5,14 @@ import Link from "next/link";
  * button centered in it, then the headline and the strapline beneath.
  *
  * The panel is taller in proportion on a phone than on a desktop, because
- * 30vh of a tall narrow screen is a deeper block than 30vh of a wide one.
- * 44vh at desktop keeps it reading as an image rather than a band, while
+ * 24vh of a tall narrow screen is a deeper block than 24vh of a wide one.
+ * 34vh at desktop keeps it reading as an image rather than a band, while
  * leaving the headline beneath it visible without scrolling.
+ *
+ * Those were 30vh and 44vh before the header moved on top of the panel.
+ * Merged, the picture carried the bar's height as well as its own and
+ * the whole thing had grown into a screenful; this brings the part a
+ * visitor actually sees back to roughly what it used to be.
  *
  * Drop a file at one of these paths in /public and it is used automatically.
  * Video wins over image; with neither, the panel renders as a warm dark
@@ -39,7 +44,7 @@ export function Hero() {
           floats on it rather than sitting in a white strip above it.
           The same amount is added back to the panel's height, so the
           visible picture is the size it always was. */}
-      <div className="relative -mt-24 h-[calc(30vh+6rem)] min-h-[296px] w-full overflow-hidden bg-ink sm:-mt-[7.5rem] sm:h-[calc(30vh+7.5rem)] sm:min-h-[320px] md:h-[calc(44vh+7.5rem)] md:min-h-[440px]">
+      <div className="relative -mt-24 h-[calc(24vh+6rem)] min-h-[256px] w-full overflow-hidden bg-ink sm:-mt-[7.5rem] sm:h-[calc(24vh+7.5rem)] sm:min-h-[280px] md:h-[calc(34vh+7.5rem)] md:min-h-[370px]">
         {HERO_VIDEO ? (
           <video
             className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
