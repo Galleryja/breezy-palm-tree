@@ -167,15 +167,17 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* The jar open, shot from above. Square out of a 4:5
-              original, which trims the empty grey off the top and
-              bottom and leaves the jar whole, with its shadow. A 4:3
-              crop was the first try and cut the rim on three sides,
-              which read as a mistake rather than as a close-up. */}
+          {/* The jar open on the counter, shot from above. Its own
+              square crop out of the 16:9 original: the frame is square
+              here, and cropping in the file rather than letting
+              object-cover do it keeps the whole jar and its shadow,
+              which a square window onto a 4:5 or 16:9 file would clip.
+              This is the same photograph as Floral's second gallery
+              shot, from the same original. */}
           <div className="overflow-hidden rounded-2xl border border-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/products/whipped-texture.jpg"
+              src="/products/open-jar-square.jpg"
               alt="An open jar of whipped tallow balm, seen from above."
               className="aspect-square w-full object-cover object-center"
             />
