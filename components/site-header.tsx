@@ -145,26 +145,18 @@ export function SiteHeader() {
           global. */}
       <div className="wrap flex h-24 items-center justify-between gap-3 sm:h-[7.5rem] sm:gap-6">
         <Link href="/" aria-label="Six, home">
-          {/* The mark sits on a white plaque at every width and on every
-              page. Over the hero photograph the plaque is what makes it
-              readable; on the white bar it is white on white and
-              invisible, which is the point — the logo does not move or
-              change size between the homepage and the rest of the site.
-
-              The shadow is only there over the photograph. On the white
-              bar it would be the one thing giving the plaque an
-              outline, and the plaque would read as a card someone
-              forgot to remove. */}
-          <span
-            className={`inline-flex rounded-3xl bg-header px-5 py-3.5 text-ink sm:rounded-[2rem] sm:px-10 sm:py-5 ${
-              onPhoto ? "shadow-sm shadow-ink/10" : ""
+          {/* The mark sits straight on whatever is behind it. Over the
+              hero photograph that means reversing it to white — the
+              hero's own scrim is what keeps it legible, the same thing
+              that carries the button in the middle of the picture —
+              and ink everywhere else. The colour crosses over with the
+              bar, on the same transition. */}
+          <Wordmark
+            className={`h-12 w-auto transition-colors duration-300 motion-safe:animate-mark-float sm:h-16 ${
+              onPhoto ? "text-white" : "text-ink"
             }`}
-          >
-            <Wordmark
-              className="h-12 w-auto motion-safe:animate-mark-float sm:h-16"
-              title="Six"
-            />
-          </span>
+            title="Six"
+          />
         </Link>
 
         <div ref={wrap} className="relative">
