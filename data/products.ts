@@ -31,6 +31,23 @@ export type Product = {
   size: string;
   /** Two or three sentences for the product page. */
   description: string;
+  /**
+   * The selling paragraph, above the buy button.
+   *
+   * It leads on what the balm does to skin and closes on what it
+   * smells like, which is the order a visitor who has not decided yet
+   * reads in. The scent paragraph in The Blend panel below says the
+   * same thing the other way round, at length, for a visitor who has
+   * decided and wants the detail.
+   *
+   * Optional. Where it is missing nothing is rendered and the page
+   * runs from the price straight into the base points, as every
+   * product did before.
+   *
+   * Cosmetic claims only: how skin feels and looks. Nothing here may
+   * say the balm treats, heals or changes a condition.
+   */
+  blurb?: string;
   /** The oils in the blend, and what each one does. */
   notes: { name: string; note: string }[];
   /** Full ingredient list, as it would appear on the label. */
@@ -176,7 +193,13 @@ const ROLLER_BASE_NOTES = [
 export const PRODUCTS: Product[] = [
   {
     slug: "floral-balm",
-    photos: ["/products/floral-balm-1.jpg", TEXTURE_PHOTO],
+    /* The second shot is Floral's own open jar rather than the shared
+       whipped-texture photo: same subject, but it is this jar, lit
+       from the left with the shadow leading into it. Cropped to 4:5
+       from a 16:9 original, centred on the jar, because the gallery
+       is 4:5 and object-cover would otherwise have taken the sides
+       off it. Suede and Balanced still use TEXTURE_PHOTO. */
+    photos: ["/products/floral-balm-1.jpg", "/products/floral-balm-2.jpg"],
     order: 1,
     format: "balm",
     name: "Floral",
@@ -185,6 +208,8 @@ export const PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
+    blurb:
+      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base \u2014 properly floral, and never dessert.",
     notes: [
       {
         name: "Organic jasmine absolute",
@@ -209,7 +234,10 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "suede-balm",
-    photos: ["/products/suede-balm-1.jpg", TEXTURE_PHOTO],
+    /* Suede's own open jar, same as Floral: cropped to 4:5 from a 16:9
+       original, centred on the jar. Balanced is the last one still on
+       TEXTURE_PHOTO. */
+    photos: ["/products/suede-balm-1.jpg", "/products/suede-balm-2.jpg"],
     order: 2,
     format: "balm",
     name: "Suede",

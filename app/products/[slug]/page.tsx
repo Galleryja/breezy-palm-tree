@@ -150,6 +150,20 @@ export default async function ProductPage({ params }: PageProps) {
           </h1>
           <p className="mt-3 text-base text-ink-soft">{product.tagline}</p>
 
+          {/* The selling paragraph, between the tagline and the price:
+              what the balm does to skin, then what it smells like. It
+              sits above the button because a visitor who has not
+              decided yet should not have to open a panel to find the
+              case for buying.
+
+              Only some products carry one. Where blurb is missing
+              nothing renders and the page reads as it did before. */}
+          {product.blurb ? (
+            <p className="mt-5 display-soft text-base leading-relaxed text-ink-soft">
+              {product.blurb}
+            </p>
+          ) : null}
+
           <p className="mt-6 label text-2xl tabular-nums text-ink">
             {formatPrice(product.priceCents)}
           </p>
@@ -172,10 +186,6 @@ export default async function ProductPage({ params }: PageProps) {
               .
             </p>
           ) : null}
-
-          <p className="mt-8 display-soft text-lg leading-relaxed text-ink-soft">
-            {product.description}
-          </p>
 
           {/* What the base does, kept out in the open under the description
               rather than folded into The Base below. It is the case for the
@@ -222,6 +232,20 @@ export default async function ProductPage({ params }: PageProps) {
 
             {product.notes.length > 0 ? (
               <Panel title="The Blend">
+                {/* The description, which used to sit above the buy
+                    button, now opens this panel: what the blend smells
+                    like and who it is for, before the oils that make
+                    it. It is the first thing read when the panel
+                    opens, and it is set a step larger than the notes
+                    below so it reads as the lead rather than as
+                    another entry.
+
+                    It still feeds the page's metadata and the
+                    schema.org Product block, unchanged — only where it
+                    is shown has moved. */}
+                <p className="display-soft mb-6 text-base leading-relaxed text-ink">
+                  {product.description}
+                </p>
                 <dl className="space-y-4">
                   {product.notes.map((n) => (
                     <div key={n.name} className="rule pt-4">
