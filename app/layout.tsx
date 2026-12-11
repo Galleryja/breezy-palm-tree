@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { UnifrakturMaguntia, Manrope, Inter } from "next/font/google";
+import {
+  UnifrakturMaguntia,
+  Manrope,
+  Inter,
+  Permanent_Marker,
+} from "next/font/google";
 import "./globals.css";
 
 /**
@@ -33,6 +38,25 @@ const blackletter = UnifrakturMaguntia({
  */
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+
+/**
+ * The footer's navigation face.
+ *
+ * Permanent Marker, a felt-tip hand, carries the Shop, Company and
+ * Policies columns at the foot of every page. It is a display face and
+ * is used nowhere else: the wordmark block beside it stays in the
+ * brand's own faces, and nothing above the footer changes.
+ *
+ * One weight only (400), which is the whole family — a bold or a medium
+ * would silently fall back to a synthesised face, so the headings in
+ * these columns carry their weight through size, not font-weight.
+ */
+const marker = Permanent_Marker({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marker-face",
+  display: "swap",
+});
 import { CartProvider } from "@/components/cart-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -63,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${blackletter.variable} ${manrope.variable} ${inter.variable}`}
+      className={`${blackletter.variable} ${manrope.variable} ${inter.variable} ${marker.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <CartProvider>

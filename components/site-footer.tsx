@@ -11,7 +11,18 @@ export function SiteFooter() {
           columns, above the copyright; as a column beside Company they
           sit with the other navigation instead of reading as fine
           print, and the band between the columns and the copyright
-          goes away with them. */}
+          goes away with them.
+
+          The three navigation columns are set in Permanent Marker, a
+          felt-tip hand. The wordmark block is not: the mark and its
+          line keep the brand's own faces, so the hand reads as a note
+          written beside them rather than as the house type. The
+          copyright row below stays in Inter for the same reason.
+
+          Permanent Marker runs small for its point size and has no
+          bold, so each column steps up to 15px for the links and 17px
+          for the heading, where the grid gave 14px flat in Manrope and
+          Inter. */}
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 sm:grid-cols-4">
         <div className="col-span-2 sm:col-span-1">
           <Wordmark className="mark-bold h-12 w-auto text-ink" title="Six" />
@@ -20,8 +31,8 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="text-sm">
-          <p className="mb-3 font-medium text-ink">Shop</p>
+        <div className="font-marker text-[15px]">
+          <p className="mb-3 text-[17px] text-ink">Shop</p>
           <ul className="space-y-2 text-ink-soft">
             <li>
               <Link href="/products" className="hover:text-ink">
@@ -36,8 +47,8 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div className="text-sm">
-          <p className="mb-3 font-medium text-ink">Company</p>
+        <div className="font-marker text-[15px]">
+          <p className="mb-3 text-[17px] text-ink">Company</p>
           <ul className="space-y-2 text-ink-soft">
             <li>
               <Link href="/about" className="hover:text-ink">
@@ -52,8 +63,8 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div className="text-sm">
-          <p className="mb-3 font-medium text-ink">Policies</p>
+        <div className="font-marker text-[15px]">
+          <p className="mb-3 text-[17px] text-ink">Policies</p>
           {/* Shipping, Returns, Privacy and Terms, in the order
               data/policies.ts lists them, so the footer and the
               /policies pages never disagree about it. */}
