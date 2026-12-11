@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useCart } from "@/components/cart-provider";
-import { Wordmark } from "@/components/wordmark";
+import { WordmarkLockup } from "@/components/wordmark-lockup";
 
 // "All Products" is the products page itself; the other two jump to the
 // two sections already on it, which is why they are anchors rather than
@@ -177,7 +177,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-header/85 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-20 sm:gap-6">
         <Link href="/" aria-label="Six, home" className="text-ink">
-          <Wordmark className="h-10 w-auto sm:h-16" title="Six" />
+          {/* The mark is a touch smaller than it was, h-10/h-16 down to
+              h-9/h-14, to leave room for TALLOW under it inside the
+              same 64/80px bar. */}
+          <WordmarkLockup markClassName="h-9 w-auto sm:h-14" />
         </Link>
 
         <nav className="flex items-center gap-5 text-sm sm:gap-6">
