@@ -17,32 +17,47 @@
 
 @theme {
   /* Off-white ground against a white header bar, with the blue accent
-     kept. The warmth is in the paper and the ink, not in the accent —
-     that stays Nordic blue, which is what stops the page drifting
-     toward beige. Every pairing below clears WCAG AA (4.5:1); the
-     tightest is ink-faint on paper-deep at 4.99:1.
+     kept. Every pairing below clears WCAG AA (4.5:1); the tightest is
+     ink-faint on paper-deep at 5.29:1.
 
-     The three surface tones were pulled back off cream: the gap
-     between their red and blue channels is roughly a third narrower
-     than it was (paper 7 -> 4, paper-deep 16 -> 10, line 19 -> 13),
-     at the same lightness. Still warm, just not buttery. Nothing moved
-     far enough to change a contrast ratio by more than a hundredth,
-     and every one moved up, not down. */
-  --color-paper: #faf8f6;
-  --color-paper-deep: #f0ebe6;
-  --color-ink: #1b1815;
-  --color-ink-soft: #524a41;
+     The palette is now cool. It was warm — cream paper over brown-grey
+     ink — and was pulled part of the way off cream once before; this
+     takes the warmth out altogether and crosses to the other side.
+
+     The measure is the gap between a colour's red and blue channels,
+     positive for warm and negative for cool:
+
+         paper       +4  ->  -2
+         paper-deep  +10 ->  -6
+         line        +13 -> -10
+         ink         +6  ->  -5
+         ink-soft    +17 -> -14
+         ink-faint   +19 -> -16
+
+     The inks moved with the paper on purpose. Brown-grey text on a
+     cool sheet does not read as neutral, it reads as a stain, and
+     ink-soft at +17 was the warmest thing in the system after the
+     line.
+
+     Lightness is held, so every ratio either held or improved: the
+     tightest pairing went 4.99 -> 5.29, and nothing went down. The
+     accent is untouched — it was already the cool note in a warm
+     palette and is now simply at home. */
+  --color-paper: #f8f9fa;
+  --color-paper-deep: #eceff2;
+  --color-ink: #16181b;
+  --color-ink-soft: #41484f;
   /* Do not lighten: this is the darkest value that still passes AA on
      paper-deep, which is the tightest pairing in the system. */
-  --color-ink-faint: #6b6358;
-  --color-line: #e6e0d9;
+  --color-ink-faint: #5b636b;
+  --color-line: #dde2e7;
 
   /* The bar colour, used by both the header and the footer, so the page
-     opens and closes on the same surface. White, which now reads as a
-     cool step away from the warm paper rather than a lighter shade of
-     it — the contrast is 1.10:1, so the bottom border still does most of
-     the work of marking the edge. Everything on it clears AA: wordmark
-     and headings 17.9:1, nav 8.8:1, the footer's small print 5.9:1. */
+     opens and closes on the same surface. White, a shade lighter than
+     the paper and no longer a different temperature from it — the
+     contrast is 1.10:1, so the bottom border still does most of the
+     work of marking the edge. Everything on it clears AA: wordmark and
+     headings 17.8:1, nav 9.3:1, the footer's small print 6.1:1. */
   --color-header: #ffffff;
 
   --color-accent: #35597a;
