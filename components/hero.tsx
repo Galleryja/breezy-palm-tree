@@ -92,11 +92,19 @@ export function Hero() {
 
         {/* The padding matches the header height, so the button is
             centred in the picture a visitor can actually see rather
-            than in the panel, which now runs up behind the bar. */}
+            than in the panel, which now runs up behind the bar.
+
+            The label is Permanent Marker, the same hand as the
+            strapline and the footer. It replaces the .label utility
+            rather than sitting on top of it: that utility asks for
+            Manrope 700, and this family has only one weight, so the
+            browser would have synthesised a bold. One step up in size
+            (15px, 16px from md, against the 14px it had) covers the
+            weight the bold was carrying. */}
         <div className="absolute inset-0 flex items-center justify-center pt-24 sm:pt-[7.5rem]">
           <Link
             href="/products"
-            className="label rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-sm text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:hover:bg-white md:hover:text-ink"
+            className="font-marker rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-[15px] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:text-base md:hover:bg-white md:hover:text-ink"
           >
             Shop the range
           </Link>
@@ -172,8 +180,14 @@ export function Hero() {
           <div className="mt-3 lg:col-span-4 lg:col-start-9 lg:mt-0">
             {/* Client-written. One paragraph rather than two hard
                 lines, so it reflows inside whatever width the column
-                gives. */}
-            <p className="text-lg leading-relaxed text-ink-soft">
+                gives.
+
+                It is set in Permanent Marker, the same felt-tip hand
+                as the footer's columns, at the 18px it had in Inter.
+                The headline above it and the "Why tallow?" link below
+                it keep the brand's faces: the hand carries the one
+                sentence, not the block. */}
+            <p className="font-marker text-lg leading-relaxed text-ink-soft">
               Natural ingredients, chosen for what they do. No fillers, no
               synthetic bulk.
             </p>
