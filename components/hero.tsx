@@ -99,7 +99,11 @@ export function Hero() {
         />
       </div>
 
-      <div className="wrap pb-6 pt-10 md:pb-8 md:pt-16">
+      {/* Tight to the picture on purpose: pt-4/pt-6 where this was
+          pt-10/pt-16. The headline is the caption to the photograph
+          above it rather than the start of a separate block, and 64px
+          of paper between the two read as a gap to be closed. */}
+      <div className="wrap pb-6 pt-4 md:pb-8 md:pt-6">
         {/* The headline runs the full width on its own row and the
             strapline sits under it in the right-hand five columns, so
             the asymmetry survives. It used to be the other way round
