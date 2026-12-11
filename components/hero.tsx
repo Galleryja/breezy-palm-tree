@@ -5,14 +5,21 @@ import Link from "next/link";
  * button centered in it, then the headline and the strapline beneath.
  *
  * The panel is taller in proportion on a phone than on a desktop, because
- * 24vh of a tall narrow screen is a deeper block than 24vh of a wide one.
- * 34vh at desktop keeps it reading as an image rather than a band, while
+ * 20vh of a tall narrow screen is a deeper block than 20vh of a wide one.
+ * 29vh at desktop keeps it reading as an image rather than a band, while
  * leaving the headline beneath it visible without scrolling.
  *
- * Those were 30vh and 44vh before the header moved on top of the panel.
- * Merged, the picture carried the bar's height as well as its own and
- * the whole thing had grown into a screenful; this brings the part a
- * visitor actually sees back to roughly what it used to be.
+ * Those were 30vh and 44vh before the header moved on top of the panel,
+ * then 24vh and 34vh once it had. Merged, the picture carried the bar's
+ * height as well as its own and the whole thing had grown into a
+ * screenful; the first cut brought the part a visitor actually sees back
+ * to roughly what it used to be, and this one takes about another sixth
+ * off it.
+ *
+ * The crop comes off the bottom rather than both edges. The media is
+ * anchored at 15% down, so shortening the panel holds the sky and the
+ * ridge line where they are and loses the foot of the frame, which is
+ * the water — the least of the picture.
  *
  * Drop a file at one of these paths in /public and it is used automatically.
  * Video wins over image; with neither, the panel renders as a warm dark
@@ -43,8 +50,14 @@ export function Hero() {
           picture starts at the very top of the window and the header
           floats on it rather than sitting in a white strip above it.
           The same amount is added back to the panel's height, so the
-          visible picture is the size it always was. */}
-      <div className="relative -mt-24 h-[calc(24vh+6rem)] min-h-[256px] w-full overflow-hidden bg-ink sm:-mt-[7.5rem] sm:h-[calc(24vh+7.5rem)] sm:min-h-[280px] md:h-[calc(34vh+7.5rem)] md:min-h-[370px]">
+          vh figure describes the picture a visitor sees rather than the
+          panel, half of which is behind the bar.
+
+          The floors matter as much as the vh: a short landscape window
+          falls back to min-h, and these are set so the visible strip
+          below the bar never drops under about 136px on a phone or
+          212px on a desktop. */}
+      <div className="relative -mt-24 h-[calc(20vh+6rem)] min-h-[232px] w-full overflow-hidden bg-ink sm:-mt-[7.5rem] sm:h-[calc(20vh+7.5rem)] sm:min-h-[256px] md:h-[calc(29vh+7.5rem)] md:min-h-[332px]">
         {HERO_VIDEO ? (
           <video
             className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
