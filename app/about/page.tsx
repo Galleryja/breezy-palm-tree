@@ -90,11 +90,19 @@ export default function AboutPage() {
           <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
             Why Tallow
           </h2>
+          {/* The one phrase that says what the brand stands for is set in
+              Permanent Marker, the felt-tip hand of the hero strapline and
+              the footer, at the paragraph's own size. The rest of the
+              paragraph stays in Inter, so the hand picks out the phrase
+              rather than taking over the block. */}
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
             People are tired of cheap, mass-produced bases and chemically
-            derived fragrance. They&apos;re choosing natural ingredients that
-            benefit skin not mask it. Tallow has been used for centuries and is
-            making a comeback. Here is what it actually does.
+            derived fragrance. They&apos;re choosing natural{" "}
+            <span className="font-marker">
+              ingredients that benefit skin not mask it
+            </span>
+            . Tallow has been used for centuries and is making a comeback.
+            Here is what it actually does.
           </p>
         </div>
 
