@@ -151,8 +151,7 @@ export default function AboutPage() {
               >
                 ingredients page
               </Link>{" "}
-              — what it is, what it does, and what is actually documented
-              about it.
+              — what it is and what it does.
             </p>
           </div>
 
