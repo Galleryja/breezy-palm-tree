@@ -48,7 +48,7 @@ export default function AboutPage() {
 
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
               <p>
-                We would rather get a few ingredients in a proportion we can
+                We would rather get a few ingredients in proportions we can
                 stand behind &mdash; and see the benefit of &mdash; than
                 stack a dozen actives at rates nobody publishes.
               </p>
