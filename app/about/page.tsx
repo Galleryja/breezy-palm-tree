@@ -61,9 +61,15 @@ export default function AboutPage() {
                   grey. Two short declaratives after two long arguments
                   are a close, not a third round of reasoning, and in the
                   same grey they read as a fragment someone forgot to
-                  finish. The weight marks them as the last word. */}
+                  finish. The weight marks them as the last word.
+
+                  The first of the two is set in Permanent Marker, the
+                  felt-tip hand of the hero strapline and Why Tallow's
+                  key phrase, at the paragraph's own size; the second
+                  stays in Inter. */}
               <p className="text-ink">
-                Healthy and 100% natural. Skincare made for the everyday.
+                <span className="font-marker">Healthy and 100% natural.</span>{" "}
+                Skincare made for the everyday.
               </p>
             </div>
           </div>
