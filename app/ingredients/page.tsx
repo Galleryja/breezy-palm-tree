@@ -172,9 +172,8 @@ export default function IngredientsPage() {
           </h1>
 
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Every material we use, what it is made of, and what is documented
-            about it. Some of these have centuries of traditional use behind
-            them; many have been studied in laboratories.
+            Every ingredient we use: what it is and what it does. Some have
+            been used for centuries. Many have been studied in the lab.
           </p>
 
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
