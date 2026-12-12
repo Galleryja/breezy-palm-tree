@@ -64,7 +64,7 @@ export function SiteFooter() {
         </div>
 
         <div className="font-marker text-[15px]">
-          <p className="mb-3 text-[17px] text-ink">Policies</p>
+          <p className="mb-3 text-[17px] text-ink">Method</p>
           {/* Shipping, Returns, Privacy and Terms, in the order
               data/policies.ts lists them, so the footer and the
               /policies pages never disagree about it. */}
