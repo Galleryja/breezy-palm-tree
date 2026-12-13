@@ -48,7 +48,7 @@ export default function AboutPage() {
 
             <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
               <p>
-                We would rather get a few ingredients in a proportion we can
+                We would rather get a few ingredients in proportions we can
                 stand behind &mdash; and see the benefit of &mdash; than
                 stack a dozen actives at rates nobody publishes.
               </p>
@@ -61,9 +61,15 @@ export default function AboutPage() {
                   grey. Two short declaratives after two long arguments
                   are a close, not a third round of reasoning, and in the
                   same grey they read as a fragment someone forgot to
-                  finish. The weight marks them as the last word. */}
+                  finish. The weight marks them as the last word.
+
+                  The first of the two is set in Permanent Marker, the
+                  felt-tip hand of the hero strapline and Why Tallow's
+                  key phrase, at the paragraph's own size; the second
+                  stays in Inter. */}
               <p className="text-ink">
-                Healthy and 100% natural. Skincare made for the everyday.
+                <span className="font-marker">Healthy and 100% natural.</span>{" "}
+                Skincare made for the everyday.
               </p>
             </div>
           </div>
@@ -90,11 +96,19 @@ export default function AboutPage() {
           <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
             Why Tallow
           </h2>
+          {/* The one phrase that says what the brand stands for is set in
+              Permanent Marker, the felt-tip hand of the hero strapline and
+              the footer, at the paragraph's own size. The rest of the
+              paragraph stays in Inter, so the hand picks out the phrase
+              rather than taking over the block. */}
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
             People are tired of cheap, mass-produced bases and chemically
-            derived fragrance. They&apos;re choosing natural ingredients that
-            benefit skin not mask it. Tallow has been used for centuries and is
-            making a comeback. Here is what it actually does.
+            derived fragrance. They&apos;re choosing natural{" "}
+            <span className="font-marker">
+              ingredients that benefit skin not mask it
+            </span>
+            . Tallow has been used for centuries and is making a comeback.
+            Here is what it actually does.
           </p>
         </div>
 
@@ -137,8 +151,7 @@ export default function AboutPage() {
               >
                 ingredients page
               </Link>{" "}
-              — what it is, what it does, and what is actually documented
-              about it.
+              — what it is and what it does.
             </p>
           </div>
 
