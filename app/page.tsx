@@ -100,7 +100,7 @@ export default function HomePage() {
               body: "Natural ingredients that do real work. Skin left soft, nourished and visibly smoother, with the barrier better off than it started.",
             },
             {
-              title: "100% Natural, No Fillers",
+              title: "100% Natural",
               body: "Grass-fed tallow. Organic botanicals. That is the whole list.",
             },
             {
