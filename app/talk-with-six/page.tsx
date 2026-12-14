@@ -105,9 +105,17 @@ const CLEAN = {
   image: "/products/balanced-balm-1.png",
 };
 
-/** A frosted box over the photo behind In the Works and Get Your Take. */
+/**
+ * A frosted box over the photo behind In the Works and Get Your Take.
+ *
+ * Half white, over a strong blur that also brightens the photo behind
+ * it (backdrop-brightness-150). Inside, ink-soft is pointed at ink, so
+ * every line of text is the darkest ink: at the darkest spot behind
+ * either box (the trees, the dark surfboard) that still measures above
+ * 5:1. Grey text, or white below 50%, measured under 4.5:1 there.
+ */
 const GLASS =
-  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-black/10 backdrop-blur-md sm:p-8";
+  "flex scroll-mt-28 flex-col rounded-2xl border border-white/50 bg-white/50 p-6 shadow-xl shadow-black/10 backdrop-blur-xl backdrop-brightness-150 sm:p-8 [--color-ink-soft:var(--color-ink)]";
 
 const START_HERE = [
   {
@@ -180,10 +188,10 @@ export default function TalkWithSixPage() {
             one photograph, side by side from lg and stacked below it.
 
             The photo is decoration (alt=""), so a screen reader goes
-            straight to the two sections. The boxes are white at 80%
-            with a blur behind them: the photo shows through as colour
-            and shape while the text stays readable on every part of it.
-            Both boxes stretch to the taller one, so they always match. */}
+            straight to the two sections. The boxes are frosted glass
+            (GLASS, above): the photo shows through as colour and shape
+            while the text stays readable on every part of it. Both
+            boxes stretch to the taller one, so they always match. */}
         <div className="relative mt-16 overflow-hidden rounded-3xl bg-ink-soft">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -215,7 +223,7 @@ export default function TalkWithSixPage() {
                   className="h-24 w-24 shrink-0 rounded-xl object-cover"
                 />
                 <div>
-                  <p className="label text-xs uppercase tracking-[0.22em] text-accent">
+                  <p className="label text-xs uppercase tracking-[0.22em] text-ink">
                     Coming soon
                   </p>
                   <h3 className="mt-1.5 display text-2xl text-ink">
