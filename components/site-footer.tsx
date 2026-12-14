@@ -60,6 +60,11 @@ export function SiteFooter() {
                 Ingredients
               </Link>
             </li>
+            <li>
+              <Link href="/talk-with-six" className="hover:text-ink">
+                Talk with Six
+              </Link>
+            </li>
           </ul>
         </div>
 
