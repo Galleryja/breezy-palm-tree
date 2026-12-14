@@ -130,9 +130,9 @@ export default function NextBatchPage() {
             </p>
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
               Everything we make is made in small batches in Cave Creek,
-              Arizona, so there is room to listen. Here is what&apos;s on the
-              horizon, quick questions about your skin, and the answers people
-              ask us for most.
+              Arizona. We have flexibility and a welcoming ear. Here is
+              what&apos;s on the horizon, quick questions about your skin, and
+              the answers to the questions we get the most.
             </p>
 
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
