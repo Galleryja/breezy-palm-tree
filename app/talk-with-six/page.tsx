@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { NextBatchQuestions } from "@/components/next-batch-forms";
+import { TalkQuestions } from "@/components/talk-with-six-forms";
 import { ProductArt } from "@/components/product-art";
 import { CONTACT_EMAIL } from "@/data/policies";
 import { getUpcoming } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "The Next Batch",
+  title: "Talk with Six",
   description:
     "Help decide what Six makes next: what is in the works, three quick questions about your skin, and the answers people ask us for most.",
 };
@@ -107,7 +107,7 @@ const START_HERE = [
   },
 ];
 
-export default function NextBatchPage() {
+export default function TalkWithSixPage() {
   const balanced = getUpcoming("balanced-balm");
 
   return (
@@ -123,7 +123,7 @@ export default function NextBatchPage() {
               Six
             </p>
             <h1 className="mt-4 display text-4xl leading-tight text-ink">
-              The Next Batch
+              Talk with Six
             </h1>
             <p className="font-marker mt-5 text-xl leading-relaxed text-ink">
               Help decide what we make next.
@@ -199,7 +199,7 @@ export default function NextBatchPage() {
             straight to us.
           </p>
           <div className="measure">
-            <NextBatchQuestions email={CONTACT_EMAIL} />
+            <TalkQuestions email={CONTACT_EMAIL} />
           </div>
         </Section>
 

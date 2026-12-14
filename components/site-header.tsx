@@ -240,6 +240,11 @@ export function SiteHeader() {
                   active={pathname.startsWith("/about")}
                 />
                 <Item
+                  href="/talk-with-six"
+                  label="Talk with Six"
+                  active={pathname.startsWith("/talk-with-six")}
+                />
+                <Item
                   href="/cart"
                   label="Bag"
                   active={pathname.startsWith("/cart")}

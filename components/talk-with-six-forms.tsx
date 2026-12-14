@@ -3,7 +3,7 @@
 import type { FormEvent } from "react";
 
 /**
- * The Chime In to the Boardroom form on /next-batch.
+ * The Chime In to the Boardroom form on /talk-with-six.
  *
  * It does not post anywhere. The site has no form handler, so it builds
  * an email to the shop with the answers filled in and opens it in the
@@ -71,7 +71,7 @@ function Choice({
 const field =
   "mt-2 block w-full rounded-xl border border-line bg-header px-4 py-3 text-base text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none";
 
-export function NextBatchQuestions({ email }: { email: string }) {
+export function TalkQuestions({ email }: { email: string }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -85,7 +85,7 @@ export function NextBatchQuestions({ email }: { email: string }) {
     ];
     const reply = get("reply");
     if (reply) lines.push("", `Reply to: ${reply}`);
-    openEmail(email, "The Next Batch: my answers", lines.join("\n"));
+    openEmail(email, "Talk with Six: my answers", lines.join("\n"));
   }
 
   return (

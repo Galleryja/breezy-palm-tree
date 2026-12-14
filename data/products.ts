@@ -499,7 +499,7 @@ export function getProduct(slug: string): Product | undefined {
 
 /**
  * A product that is still unlisted, for the one place that is meant to
- * talk about it before it is on sale: In the Works on /next-batch.
+ * talk about it before it is on sale: In the Works on /talk-with-six.
  *
  * Returns undefined once the product is listed, so that section drops
  * out by itself the day it goes on sale instead of saying "coming soon"
