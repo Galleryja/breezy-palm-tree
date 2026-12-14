@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TalkQuestions } from "@/components/talk-with-six-forms";
-import { ProductArt } from "@/components/product-art";
 import { CONTACT_EMAIL } from "@/data/policies";
-import { getUpcoming } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Talk with Six",
@@ -89,6 +87,20 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
 ];
 
+/**
+ * In the Works: Clean, the balm with no added scent. It has no product
+ * entry in data/products.ts yet, so its words live here, taken from the
+ * FAQ above. The picture is the plain jar drawing, which names no scent.
+ * When Clean goes on sale, delete this and the In the Works section.
+ */
+const CLEAN = {
+  name: "Clean",
+  tagline: "Whipped tallow, nothing added",
+  blurb:
+    "Our tallow balm made with no added scent at all, for skin that reacts to everything.",
+  image: "/products/balanced-balm-1.png",
+};
+
 const START_HERE = [
   {
     href: "/about",
@@ -108,8 +120,6 @@ const START_HERE = [
 ];
 
 export default function TalkWithSixPage() {
-  const balanced = getUpcoming("balanced-balm");
-
   return (
     <div className="wrap py-16">
       <article>
@@ -158,40 +168,43 @@ export default function TalkWithSixPage() {
           </figure>
         </header>
 
-        {balanced ? (
-          <Section id="in-the-works" title="In the Works">
-            <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div className="overflow-hidden rounded-2xl border border-line">
-                <ProductArt product={balanced} className="block w-full" />
-              </div>
-              <div className="measure">
-                <p className="label text-xs uppercase tracking-[0.22em] text-accent">
-                  Coming soon
-                </p>
-                <h3 className="mt-3 display text-3xl text-ink">
-                  {balanced.name}
-                </h3>
-                <p className="mt-1 display-soft text-lg text-ink-soft">
-                  {balanced.tagline}
-                </p>
-                <p className="mt-5 text-base leading-relaxed text-ink-soft">
-                  {balanced.blurb}
-                </p>
-                <p className="mt-4 text-sm text-ink-faint">
-                  Coming as a whipped balm and a roller.
-                </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                    `Tell me when ${balanced.name} is ready`,
-                  )}`}
-                  className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
-                >
-                  Tell Me When It&apos;s Ready
-                </a>
-              </div>
+        <Section id="in-the-works" title="In the Works">
+          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div className="overflow-hidden rounded-2xl border border-line">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={CLEAN.image}
+                alt="A jar of Six whipped tallow"
+                loading="lazy"
+                className="block aspect-[4/5] w-full object-cover"
+              />
             </div>
-          </Section>
-        ) : null}
+            <div className="measure">
+              <p className="label text-xs uppercase tracking-[0.22em] text-accent">
+                Coming soon
+              </p>
+              <h3 className="mt-3 display text-3xl text-ink">{CLEAN.name}</h3>
+              <p className="mt-1 display-soft text-lg text-ink-soft">
+                {CLEAN.tagline}
+              </p>
+              <p className="mt-5 text-base leading-relaxed text-ink-soft">
+                {CLEAN.blurb}
+              </p>
+              <p className="mt-4 text-sm text-ink-soft">
+                <span className="font-medium text-ink">In the making:</span>{" "}
+                pouring and testing.
+              </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                  `Tell me when ${CLEAN.name} is ready`,
+                )}`}
+                className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+              >
+                Tell Me When It&apos;s Ready
+              </a>
+            </div>
+          </div>
+        </Section>
 
         <Section id="have-your-say" title="Chime In to the Boardroom">
           <p className="measure mt-6 text-base leading-relaxed text-ink-soft">
