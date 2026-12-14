@@ -77,8 +77,8 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     q: "What if it arrives warm or melted?",
     a: (
       <>
-        Our balms are made from real fats with no petroleum hardeners, so
-        heat in transit can soften them. First, move the jar somewhere cool
+        Our balms are made with no harsh additives. Heat can soften them.
+        First, move the jar somewhere cool
         and keep it upright with the lid on. A soft jar usually firms up
         within a few hours. Warmth changes the texture, not the quality. If
         it arrived fully melted, deflated or grainy, email us at <Email />{" "}
