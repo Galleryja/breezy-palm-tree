@@ -90,7 +90,7 @@ export const POLICIES: Policy[] = [
       { kind: "h2", text: "Warm weather" },
       {
         kind: "p",
-        text: "A whipped tallow balm is a solid fat with nothing in it to stop it melting, so softening in transit is expected. In a hot delivery truck it can soften or melt, and if it does it will set again in a different shape. The balm is unharmed and works exactly as it did — it just will not look whipped any more. To bring it back, cool the closed jar in the fridge for 30 minutes, then let it sit at room temperature overnight. If a jar arrives liquid and you would rather not have it, tell us and we will sort it out.",
+        text: "A whipped balm is clean, no additives to stop it from melting, so softening in transit might happen. In a hot delivery truck, it can melt and if it does it will set again in a different shape. The balm is unharmed and works exactly as it did — it just will not look whipped any more. To bring back that airy, whipped texture, chill the melted balm until it turns opaque and semi-solid, then whip it with a mixer until it forms stiff peaks. If you don't want to whip it — enjoy it as a salve!",
       },
       { kind: "h2", text: "If something goes wrong" },
       {
