@@ -42,6 +42,10 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     a: "We get it. But tallow is one of the oldest skincare ingredients there is, used for generations before modern lotions came along. Ours is grass-fed beef tallow, rendered from high-quality suet and carefully purified until it's clean, smooth and nearly scentless. Then we whip it light with mango butter, jojoba and squalane. In the jar, it looks and feels like a soft, cloud-like cream. It also puts to use a part of the animal that would otherwise go to waste. Try it once. You'll understand.",
   },
   {
+    q: "Something other than tallow?",
+    a: "Yes, we're formulating a plant-based whipped balm for those who are tallow averse.",
+  },
+  {
     q: "How do I use it?",
     a: "A little goes a long way. Scoop a small amount, warm it between your fingertips and press it gently into your skin. It works best on clean, slightly damp skin. Use it on your face, hands, elbows, heels, anywhere that feels dry. We use it at all hours and after every activity. Massage it in and let your skin soak it up.",
   },
