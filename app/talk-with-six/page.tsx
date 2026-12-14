@@ -105,6 +105,10 @@ const CLEAN = {
   image: "/products/balanced-balm-1.png",
 };
 
+/** A frosted box over the photo behind In the Works and Get Your Take. */
+const GLASS =
+  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-black/10 backdrop-blur-md sm:p-8";
+
 const START_HERE = [
   {
     href: "/about",
@@ -172,25 +176,56 @@ export default function TalkWithSixPage() {
           </figure>
         </header>
 
-        <Section id="in-the-works" title="In the Works">
-          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-            <div className="overflow-hidden rounded-2xl border border-line">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={CLEAN.image}
-                alt="A jar of Six whipped tallow"
-                loading="lazy"
-                className="block aspect-[4/5] w-full object-cover"
-              />
-            </div>
-            <div className="measure">
-              <p className="label text-xs uppercase tracking-[0.22em] text-accent">
-                Coming soon
-              </p>
-              <h3 className="mt-3 display text-3xl text-ink">{CLEAN.name}</h3>
-              <p className="mt-1 display-soft text-lg text-ink-soft">
-                {CLEAN.tagline}
-              </p>
+        {/* In the Works and Get Your Take: two frosted-glass boxes over
+            one photograph, side by side from lg and stacked below it.
+
+            The photo is decoration (alt=""), so a screen reader goes
+            straight to the two sections. The boxes are white at 80%
+            with a blur behind them: the photo shows through as colour
+            and shape while the text stays readable on every part of it.
+            Both boxes stretch to the taller one, so they always match. */}
+        <div className="relative mt-16 overflow-hidden rounded-3xl bg-ink-soft">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/talk/surf-1600.jpg"
+            srcSet="/talk/surf-1000.jpg 1000w, /talk/surf-1600.jpg 1600w"
+            sizes="(min-width: 68rem) 66rem, 100vw"
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="relative grid gap-5 p-4 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:p-14">
+            <section
+              id="in-the-works"
+              aria-labelledby="in-the-works-title"
+              className={GLASS}
+            >
+              <h2
+                id="in-the-works-title"
+                className="display text-3xl leading-tight text-ink"
+              >
+                In the Works
+              </h2>
+              <div className="mt-6 flex items-center gap-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={CLEAN.image}
+                  alt="A jar of Six whipped tallow"
+                  loading="lazy"
+                  className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                />
+                <div>
+                  <p className="label text-xs uppercase tracking-[0.22em] text-accent">
+                    Coming soon
+                  </p>
+                  <h3 className="mt-1.5 display text-2xl text-ink">
+                    {CLEAN.name}
+                  </h3>
+                  <p className="mt-0.5 display-soft text-base text-ink-soft">
+                    {CLEAN.tagline}
+                  </p>
+                </div>
+              </div>
               <p className="mt-5 text-base leading-relaxed text-ink-soft">
                 {CLEAN.blurb}
               </p>
@@ -198,27 +233,40 @@ export default function TalkWithSixPage() {
                 <span className="font-medium text-ink">In the making:</span>{" "}
                 pouring and testing.
               </p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  `Tell me when ${CLEAN.name} is ready`,
-                )}`}
-                className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
-              >
-                Tell Me When It&apos;s Ready
-              </a>
-            </div>
-          </div>
-        </Section>
+              <div className="mt-auto pt-6">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    `Tell me when ${CLEAN.name} is ready`,
+                  )}`}
+                  className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+                >
+                  Tell Me When It&apos;s Ready
+                </a>
+              </div>
+            </section>
 
-        <Section id="have-your-say" title="Get Your Take">
-          <p className="measure mt-6 text-base leading-relaxed text-ink-soft">
-            Three quick questions. Skip any you like. Your answers come
-            straight to us.
-          </p>
-          <div className="measure">
-            <TalkQuestions email={CONTACT_EMAIL} />
+            <section
+              id="have-your-say"
+              aria-labelledby="have-your-say-title"
+              className={GLASS}
+            >
+              <h2
+                id="have-your-say-title"
+                className="display text-3xl leading-tight text-ink"
+              >
+                Get Your Take
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                Three quick questions. Skip any you like. Your answers come
+                straight to us.
+              </p>
+              <TalkQuestions
+                email={CONTACT_EMAIL}
+                className="mt-4 flex flex-1 flex-col"
+              />
+            </section>
           </div>
-        </Section>
+        </div>
 
         <Section id="questions" title="Questions We Get">
           {/* Each question is its own tab: a white box with a round +
