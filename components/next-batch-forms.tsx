@@ -80,7 +80,7 @@ export function NextBatchQuestions({ email }: { email: string }) {
       `What my skin needs most: ${get("skin") || "(skipped)"}`,
       `The scent I reach for: ${get("scent") || "(skipped)"}`,
       "",
-      "What I wish you made:",
+      "What I'm hoping for:",
       get("wish") || "(skipped)",
     ];
     const reply = get("reply");
@@ -98,7 +98,7 @@ export function NextBatchQuestions({ email }: { email: string }) {
 
       <div>
         <label htmlFor="wish" className="font-medium text-ink">
-          What do you wish we made?
+          Tell us what you&apos;re hoping for!
         </label>
         <textarea
           id="wish"
