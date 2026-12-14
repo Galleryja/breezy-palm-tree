@@ -150,8 +150,7 @@ export default function NextBatchPage() {
 
           <figure className="rounded-2xl border border-line bg-header p-8 sm:p-10">
             <blockquote className="font-marker text-2xl leading-relaxed text-ink">
-              Tell us what your skin needs, and what you&apos;d change. A real
-              person reads every answer.
+              Tell us what your skin needs, and what you&apos;d change!
             </blockquote>
             <figcaption className="font-marker mt-6 text-lg text-accent">
               &mdash; SIX
