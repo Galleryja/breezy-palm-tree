@@ -3,7 +3,7 @@
 import type { FormEvent } from "react";
 
 /**
- * The Chime In to the Boardroom form on /talk-with-six.
+ * The Get Your Take form on /talk-with-six.
  *
  * It does not post anywhere. The site has no form handler, so it builds
  * an email to the shop with the answers filled in and opens it in the

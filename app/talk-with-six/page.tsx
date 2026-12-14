@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "in-the-works", label: "In the Works" },
-  { id: "have-your-say", label: "Chime In to the Boardroom" },
+  { id: "have-your-say", label: "Get Your Take" },
   { id: "questions", label: "Questions" },
   { id: "start-here", label: "Start Here" },
 ];
@@ -206,7 +206,7 @@ export default function TalkWithSixPage() {
           </div>
         </Section>
 
-        <Section id="have-your-say" title="Chime In to the Boardroom">
+        <Section id="have-your-say" title="Get Your Take">
           <p className="measure mt-6 text-base leading-relaxed text-ink-soft">
             Three quick questions. Skip any you like. Your answers come
             straight to us.
