@@ -497,6 +497,19 @@ export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
 
+/**
+ * A product that is still unlisted, for the one place that is meant to
+ * talk about it before it is on sale: In the Works on /next-batch.
+ *
+ * Returns undefined once the product is listed, so that section drops
+ * out by itself the day it goes on sale instead of saying "coming soon"
+ * about something a visitor can already buy. It can never be used to
+ * sell anything: the cart and checkout still go through getProduct.
+ */
+export function getUpcoming(slug: string): Product | undefined {
+  return ALL_PRODUCTS.find((p) => p.slug === slug && p.unlisted);
+}
+
 export function productsByFormat(format: Format): Product[] {
   return PRODUCTS.filter((p) => p.format === format);
 }

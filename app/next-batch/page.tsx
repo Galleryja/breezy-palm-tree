@@ -1,0 +1,312 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { NextBatchQuestions } from "@/components/next-batch-forms";
+import { ProductArt } from "@/components/product-art";
+import { CONTACT_EMAIL } from "@/data/policies";
+import { getUpcoming } from "@/data/products";
+
+export const metadata: Metadata = {
+  title: "The Next Batch",
+  description:
+    "Help decide what Six makes next: what is in the works, three quick questions about your skin, and the answers people ask us for most.",
+};
+
+const SECTIONS = [
+  { id: "in-the-works", label: "In the Works" },
+  { id: "have-your-say", label: "Have Your Say" },
+  { id: "questions", label: "Questions" },
+  { id: "start-here", label: "Start Here" },
+];
+
+/**
+ * The FAQ's address, as the client wrote it. The rest of the site, and
+ * this page's two forms, use CONTACT_EMAIL (hello@sixskincareproducts.com)
+ * instead: settle on one before this goes live.
+ */
+const FAQ_EMAIL = "sixskincareproducts@gmail.com";
+
+function Email() {
+  return (
+    <a
+      href={`mailto:${FAQ_EMAIL}`}
+      className="text-ink underline underline-offset-4"
+    >
+      {FAQ_EMAIL}
+    </a>
+  );
+}
+
+/** Client-written, word for word. */
+const QUESTIONS: { q: string; a: ReactNode }[] = [
+  {
+    q: "Isn't tallow gross?",
+    a: "We get it. But tallow is one of the oldest skincare ingredients there is, used for generations before modern lotions came along. Ours is grass-fed beef tallow, rendered from high-quality suet and carefully purified until it's clean, smooth and nearly scentless. Then we whip it light with mango butter, jojoba and squalane. In the jar, it looks and feels like a soft, cloud-like cream. It also puts to use a part of the animal that would otherwise go to waste. Try it once. You'll understand.",
+  },
+  {
+    q: "How do I use it?",
+    a: "A little goes a long way. Scoop a small amount, warm it between your fingertips and press it gently into your skin. It works best on clean, slightly damp skin. Use it on your face, hands, elbows, heels, anywhere that feels dry. We use it at all hours and after every activity. Massage it in and let your skin soak it up.",
+  },
+  {
+    q: "Will it clog my pores?",
+    a: "Tallow is bio-compatible: a rich moisturizer packed with fatty acids similar to those found naturally in your skin, plus trace amounts of vitamins A, D, E and K. It melts in and works with your skin instead of sitting on top. Most people find it comfortable every day. If your skin is oily or breakout-prone, start with a small amount and see how it responds over a week or two.",
+  },
+  {
+    q: "What if I don't like the scent?",
+    a: (
+      <>
+        Scent is personal, and we get it. Each blend is soft by design.
+        It&apos;s strongest in the jar and settles into a quiet, skin-close
+        scent once it warms on you, so give it a day or two before you
+        decide. If it&apos;s still not for you, try Clean, our tallow balm
+        made with no added scent at all. It&apos;s coming soon. And if
+        you&apos;re still unsure, reach out at{" "}
+        <Email />. We&apos;ll make it right.
+      </>
+    ),
+  },
+  {
+    q: "Are essential oils safe?",
+    a: "We take this seriously. Every oil we use is chosen for its gentle scent and its natural properties, inspired by fine perfumery and the nature we live in. We leave out oils commonly linked to skin irritation or sun sensitivity, and we keep our blends low: 1% or less in our balms and 1–2% in our rollers. You won't find synthetic fragrance in anything we make, so there are no phthalates and nothing we can't name on our label. As with any skincare, patch test before first use.",
+  },
+  {
+    q: "Is it okay for sensitive skin?",
+    a: "Yes. Our scented balms are made with sensitive skin in mind, with short, 100% natural ingredient lists. If your skin reacts to everything, try Clean when it arrives: whipped tallow with nothing added. As always, patch test before first use.",
+  },
+  {
+    q: "What if it arrives warm or melted?",
+    a: (
+      <>
+        Our balms are made from real fats with no petroleum hardeners, so
+        heat in transit can soften them. First, move the jar somewhere cool
+        and keep it upright with the lid on. A soft jar usually firms up
+        within a few hours. Warmth changes the texture, not the quality. If
+        it arrived fully melted, deflated or grainy, email us at <Email />{" "}
+        with your order number and a photo, and we&apos;ll replace it. To
+        keep it at its best, store it with the lid on and out of direct sun.
+      </>
+    ),
+  },
+];
+
+const START_HERE = [
+  {
+    href: "/about",
+    title: "Why Tallow",
+    body: "What it does for skin, and why the list stays short.",
+  },
+  {
+    href: "/ingredients",
+    title: "What's In It",
+    body: "Every ingredient we use: what it is and what it does.",
+  },
+  {
+    href: "/products",
+    title: "The Range",
+    body: "Every blend, as a whipped balm or a roller.",
+  },
+];
+
+export default function NextBatchPage() {
+  const balanced = getUpcoming("balanced-balm");
+
+  return (
+    <div className="wrap py-16">
+      <article>
+        {/* Text left, the maker's note right, from lg. The note is the
+            page's one long run of Permanent Marker: it is meant to read
+            as something written by a person, which is the whole promise
+            of the page. Everything else keeps Manrope and Inter. */}
+        <header className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div className="measure">
+            <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
+              Six
+            </p>
+            <h1 className="mt-4 display text-4xl leading-tight text-ink">
+              The Next Batch
+            </h1>
+            <p className="font-marker mt-5 text-xl leading-relaxed text-ink">
+              Help decide what we make next.
+            </p>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              Everything we make is made in small batches in Cave Creek,
+              Arizona, so there is room to listen. Here is what&apos;s on the
+              horizon, quick questions about your skin, and the answers people
+              ask us for most.
+            </p>
+
+            <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+              {SECTIONS.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-header px-4 label text-xs uppercase tracking-[0.14em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <figure className="rounded-2xl border border-line bg-header p-8 sm:p-10">
+            <blockquote className="font-marker text-2xl leading-relaxed text-ink">
+              Tell us what your skin needs, and what you&apos;d change. A real
+              person reads every answer.
+            </blockquote>
+            <figcaption className="font-marker mt-6 text-lg text-accent">
+              &mdash; SIX
+            </figcaption>
+          </figure>
+        </header>
+
+        {balanced ? (
+          <Section id="in-the-works" title="In the Works">
+            <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+              <div className="overflow-hidden rounded-2xl border border-line">
+                <ProductArt product={balanced} className="block w-full" />
+              </div>
+              <div className="measure">
+                <p className="label text-xs uppercase tracking-[0.22em] text-accent">
+                  Coming soon
+                </p>
+                <h3 className="mt-3 display text-3xl text-ink">
+                  {balanced.name}
+                </h3>
+                <p className="mt-1 display-soft text-lg text-ink-soft">
+                  {balanced.tagline}
+                </p>
+                <p className="mt-5 text-base leading-relaxed text-ink-soft">
+                  {balanced.blurb}
+                </p>
+                <p className="mt-4 text-sm text-ink-faint">
+                  Coming as a whipped balm and a roller.
+                </p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    `Tell me when ${balanced.name} is ready`,
+                  )}`}
+                  className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+                >
+                  Tell Me When It&apos;s Ready
+                </a>
+              </div>
+            </div>
+          </Section>
+        ) : null}
+
+        <Section id="have-your-say" title="Have Your Say">
+          <p className="measure mt-6 text-base leading-relaxed text-ink-soft">
+            Three quick questions. Skip any you like. Your answers come
+            straight to us.
+          </p>
+          <div className="measure">
+            <NextBatchQuestions email={CONTACT_EMAIL} />
+          </div>
+        </Section>
+
+        <Section id="questions" title="Questions We Get">
+          {/* Each question is its own tab: a white box with a round +
+              that fills dark and turns to a − when the answer is open.
+              They share name="faq", so opening one closes whichever was
+              open; a browser without that support simply lets several
+              stay open, which does no harm. */}
+          <div className="measure mt-8 space-y-3">
+            {QUESTIONS.map((item) => (
+              <details
+                key={item.q}
+                name="faq"
+                className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
+              >
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                  <h3 className="display text-lg text-ink">{item.q}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M5 12h14" />
+                      <path
+                        d="M12 5v14"
+                        className="transition-opacity group-open:opacity-0"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="px-5 pb-5 text-base leading-relaxed text-ink-soft">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+          {/* Client-written close, signed in the same felt-tip hand as
+              the note at the top of the page. */}
+          <div className="measure mt-8">
+            <p className="text-base leading-relaxed text-ink-soft">
+              Questions we didn&apos;t answer? Write to us at <Email />. A real
+              person reads every message.
+            </p>
+            <p className="font-marker mt-4 text-lg text-accent">&mdash; SIX</p>
+          </div>
+        </Section>
+
+        <Section id="start-here" title="New Here? Start Here">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+            {START_HERE.map((card, n) => (
+              <li key={card.href}>
+                <Link
+                  href={card.href}
+                  className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-6 transition-colors hover:border-ink"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="label text-sm tabular-nums text-accent"
+                  >
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mt-5 font-medium leading-snug text-ink">
+                    {card.title} &rarr;
+                  </span>
+                  <span className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                    {card.body}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+      </article>
+    </div>
+  );
+}
+
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
+      <div className="measure">
+        <h2
+          id={`${id}-title`}
+          className="rule mt-16 pt-12 display text-4xl leading-tight text-ink"
+        >
+          {title}
+        </h2>
+      </div>
+      {children}
+    </section>
+  );
+}
