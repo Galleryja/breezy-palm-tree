@@ -65,6 +65,11 @@ export function SiteFooter() {
                 Talk with Six
               </Link>
             </li>
+            <li>
+              <Link href="/contact" className="hover:text-ink">
+                Contact Us
+              </Link>
+            </li>
           </ul>
         </div>
 

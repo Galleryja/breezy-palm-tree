@@ -36,7 +36,7 @@ export const DELIVERY_MAX_DAYS = 7;
 export const DELIVERY_ESTIMATE = `${DELIVERY_MIN_DAYS} to ${DELIVERY_MAX_DAYS} business days`;
 export const RETURN_WINDOW_DAYS = 30;
 
-export const CONTACT_EMAIL = "hello@sixskincareproducts.com";
+export const CONTACT_EMAIL = "sixskincareproducts@gmail.com";
 export const BUSINESS_NAME = "Six Skincare Products LLC";
 export const BUSINESS_LOCATION = "Cave Creek, Arizona";
 
