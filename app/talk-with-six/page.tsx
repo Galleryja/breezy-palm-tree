@@ -168,14 +168,18 @@ export default function TalkWithSixPage() {
             <h1 className="mt-4 display text-4xl leading-tight text-ink">
               Talk with Six
             </h1>
-            <p className="font-marker mt-5 text-xl leading-relaxed text-ink">
-              Help decide what we make next.
-            </p>
-            {/* Two paragraphs rather than one: the first is what we
-                are, the second is why Six exists. Run together they
-                make a block long enough that the eye loses its place,
-                and the chips below still say what is on the page. */}
-            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+            {/* The strapline that sat here is gone; the felt-tip hand it
+                was set in moves onto the paragraph below, which now opens
+                the page. Two paragraphs rather than one: the first is
+                what we are, the second is why Six exists. Run together
+                they make a block long enough that the eye loses its
+                place, and the chips below still say what is on the page.
+
+                Marker is a single-weight face with heavy strokes, so it
+                carries these two short sentences at the paragraph's own
+                size and in full ink, and the story under it stays in the
+                body face where a longer read belongs. */}
+            <p className="font-marker mt-5 text-base leading-relaxed text-ink">
               Everything we make is made in small batches in Cave Creek,
               Arizona. We have flexibility and a welcoming ear.
             </p>
@@ -240,11 +244,19 @@ export default function TalkWithSixPage() {
           surf-1600.jpg are no longer referenced by anything.
 
           The cap comes back inside it, so the water is full width while
-          the reading column is not. pb-16 is inside the water, not under
-          it, so the page ends in water rather than on paper. */}
-      <div className="relative mt-16 overflow-hidden">
+          the reading column is not.
+
+          pb-24 and -mb-24 are a pair, and they are what carries the
+          water the last stretch to the footer. The footer is a global
+          component with mt-24 on it, which left 96px of bare paper
+          between the end of the water and the footer's rule. The
+          padding grows the water by exactly that 96px and the negative
+          margin takes the same 96px back off the page's height, so the
+          footer does not move and the water now runs to meet it. If the
+          footer's top margin ever changes, these two change with it. */}
+      <div className="relative mt-16 -mb-24 overflow-hidden pb-24">
         <OceanBackdrop />
-        <div className="wrap relative pb-16">
+        <div className="wrap relative">
           {/* On the Horizon and Quick Skin Quiz, side by side from lg
               and stacked below it. Both stretch to the taller one, so
               they always match. The padding is vertical only now: the
