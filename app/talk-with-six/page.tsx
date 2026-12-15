@@ -188,14 +188,27 @@ export default function TalkWithSixPage() {
             </nav>
           </div>
 
-          <figure className="rounded-2xl border border-line bg-header p-8 sm:p-10">
-            <blockquote className="font-marker text-2xl leading-relaxed text-ink">
-              Tell us what your skin needs, and what you&apos;d change!
-            </blockquote>
-            <figcaption className="font-marker mt-6 text-lg text-accent">
-              &mdash; SIX
-            </figcaption>
-          </figure>
+          {/* The whole bubble is the link, not a word inside it: the
+              quote is the invitation, so the invitation is what you
+              press. It jumps to the Quick Skin Quiz, which carries
+              scroll-mt-28 so the sticky header does not land on its
+              heading. The border and the dash darken on hover and on
+              focus so the card reads as pressable, and the aria-label
+              names the destination, which the quote alone does not. */}
+          <a
+            href="#have-your-say"
+            aria-label="Tell us what your skin needs — take the quick skin quiz"
+            className="group block rounded-2xl border border-line bg-header p-8 transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-10"
+          >
+            <figure>
+              <blockquote className="font-marker text-2xl leading-relaxed text-ink">
+                Tell us what your skin needs, and what you&apos;d change!
+              </blockquote>
+              <figcaption className="font-marker mt-6 text-lg text-accent transition-colors group-hover:text-ink">
+                &mdash; SIX
+              </figcaption>
+            </figure>
+          </a>
         </header>
 
         {/* On the Horizon and Quick Skin Quiz, side by side from lg and
