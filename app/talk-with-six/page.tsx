@@ -3,6 +3,7 @@ import { OceanBackdrop } from "@/components/ocean-backdrop";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TalkQuestions } from "@/components/talk-with-six-forms";
+import { Wordmark } from "@/components/wordmark";
 import { CONTACT_EMAIL } from "@/data/policies";
 
 export const metadata: Metadata = {
@@ -19,11 +20,13 @@ const SECTIONS = [
 ];
 
 /**
- * The FAQ's address, as the client wrote it. The rest of the site, and
- * this page's two forms, use CONTACT_EMAIL (hello@sixskincareproducts.com)
- * instead: settle on one before this goes live.
+ * One address for the whole site now. This used to be the FAQ's own,
+ * because CONTACT_EMAIL was hello@sixskincareproducts.com, which was
+ * never created: everything sent there bounced. CONTACT_EMAIL is this
+ * address now, so the alias stays only to keep the FAQ reading as the
+ * client wrote it.
  */
-const FAQ_EMAIL = "sixskincareproducts@gmail.com";
+const FAQ_EMAIL = CONTACT_EMAIL;
 
 /**
  * The address stays in the body face even where the sentence around it
@@ -193,14 +196,6 @@ export default function TalkWithSixPage() {
               Everything we make is made in small batches in Cave Creek,
               Arizona. We have flexibility and a welcoming ear.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              I grew up in the PNW. Then moved to Hawaii. I found my skin
-              preferred natural hydration. We moved to Cave Creek, AZ with our
-              six children. We wanted that ease back: something we could use
-              every day that left skin hydrated rather than coated and filled
-              with additives just piling up. We, like you, care about what goes
-              on our bodies! So, we made our balm &mdash; and use it daily.
-            </p>
 
             <nav
               aria-label="On this page"
@@ -264,14 +259,14 @@ export default function TalkWithSixPage() {
           margin takes the same 96px back off the page's height, so the
           footer does not move and the water now runs to meet it. If the
           footer's top margin ever changes, these two change with it. */}
-      <div className="relative mt-16 -mb-24 overflow-hidden pb-24">
+      <div className="relative mt-6 -mb-24 overflow-hidden pb-24">
         <OceanBackdrop />
         <div className="wrap relative">
           {/* On the Horizon and Quick Skin Quiz, side by side from lg
               and stacked below it. Both stretch to the taller one, so
               they always match. The padding is vertical only now: the
               horizontal inset is .wrap's. */}
-          <div className="grid gap-5 py-4 sm:gap-8 sm:py-10 lg:grid-cols-2 lg:py-14">
+          <div className="grid gap-5 py-4 sm:gap-8 sm:py-6 lg:grid-cols-2 lg:py-8">
             <section
               id="in-the-works"
               aria-labelledby="in-the-works-title"
@@ -311,14 +306,21 @@ export default function TalkWithSixPage() {
                 pouring and testing.
               </p>
               <div className="mt-auto pt-6">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                {/* Goes to /contact rather than straight into a
+                    mailto. A mailto drops the visitor into their own
+                    mail app with an empty window and no idea what we
+                    wanted; the page asks for an address, shows the
+                    subject it is about to send, and lets them add a
+                    line first. The subject rides along in the query
+                    string. */}
+                <Link
+                  href={`/contact?subject=${encodeURIComponent(
                     `Tell me when ${CLEAN.name} is ready`,
                   )}`}
                   className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
                 >
                   Tell Me When It&apos;s Ready
-                </a>
+                </Link>
               </div>
             </section>
 
@@ -343,6 +345,33 @@ export default function TalkWithSixPage() {
               />
             </section>
           </div>
+
+          {/* The story, under the two cards rather than in the header.
+              Headed by the mark itself: the wordmark is frozen vector
+              artwork traced from CloisterBlack.ttf, so this is the real
+              Cloister Black and cannot fall back to another face. Its
+              own aria-label gives the heading its accessible name, so a
+              screen reader reads this as a heading called Six.
+
+              On a frosted surface, like the sign-off below it: measured
+              against the water, prose at ink-soft does not clear AA, and
+              this is the longest read on the page. */}
+          <section
+            aria-labelledby="six-story-title"
+            className="measure mt-10 rounded-2xl border border-white/60 bg-white/68 px-6 py-7 backdrop-blur-xl sm:px-8 sm:py-9"
+          >
+            <h2 id="six-story-title">
+              <Wordmark className="mark-bold h-10 w-auto text-ink" />
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              I grew up in the PNW. Then moved to Hawaii. I found my skin
+              preferred natural hydration. We moved to Cave Creek, AZ with our
+              six children. We wanted that ease back: something we could use
+              every day that left skin hydrated rather than coated and filled
+              with additives just piling up. We, like you, care about what goes
+              on our bodies! So, we made our balm &mdash; and use it daily.
+            </p>
+          </section>
 
           <Section id="questions" title="Questions" compact>
             {/* Each question is its own tab: a white box with a round +
@@ -477,7 +506,7 @@ function Section({
       <div className="measure">
         <h2
           id={`${id}-title`}
-          className={`rule mt-16 pt-12 display leading-tight text-ink ${
+          className={`rule mt-10 pt-7 display leading-tight text-ink ${
             compact ? "text-xl" : "text-4xl"
           }`}
         >
