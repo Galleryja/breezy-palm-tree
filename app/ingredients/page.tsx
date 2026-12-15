@@ -185,14 +185,17 @@ export default function IngredientsPage() {
             the lab.
           </p>
 
-          {/* Called the workhorses, not the actives: "active" is a term
-              of art for an ingredient with a demonstrated effect at a
-              stated concentration, and these four are emollients and
-              occlusives. The old line named where they go (balms, not
-              rollers); each roller's own page lists its ingredients, so
-              this says what they do instead. */}
+          {/* Lipids, not actives: "active" is a term of art for an
+              ingredient with a demonstrated effect at a stated
+              concentration, and these four are emollients and
+              occlusives. Lipid is accurate for every one of them —
+              tallow and mango butter are triglycerides, jojoba is a
+              liquid wax ester and squalane is a hydrocarbon — which is
+              why this says lipids rather than complex: they are four
+              separate ingredients listed one by one, not a formulated
+              blend sold under a name. */}
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
-            The Workhorses
+            The High-Performance Lipids
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
             Four ingredients, each doing a job.
