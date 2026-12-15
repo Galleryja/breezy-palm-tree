@@ -236,7 +236,7 @@ const ALL_PRODUCTS: Product[] = [
     priceCents: 2800,
     size: ".88 oz (25 g)",
     description:
-      "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
+      "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the balms, and the one to pick if florals are what you came for.",
     blurb:
       "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base, never dessert \u2014 properly floral.",
     notes: [
@@ -274,9 +274,9 @@ const ALL_PRODUCTS: Product[] = [
     priceCents: 2800,
     size: ".88 oz (25 g)",
     description:
-      "Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. It is the most grounding thing in the range and the one that reads properly unisex. If florals feel cloying to you, start here.",
+      "Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. The myrrh sits under the frankincense rather than beside it, which is what keeps the resin from going sharp. The most grounding thing we make, and the one to pick if florals are not what you came for.",
     blurb:
-      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. It is the most grounding thing in the range and the one that reads properly unisex. If florals feel cloying to you, start here.",
+      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. If florals feel cloying to you, start here.",
     notes: [
       {
         name: "Organic frankincense oil",
