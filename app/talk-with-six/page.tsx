@@ -60,11 +60,10 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
       <>
         Scent is personal, and we get it. Each blend is soft by design.
         It&apos;s strongest in the jar and settles into a quiet, skin-close
-        scent once it warms on you, so give it a day or two before you
-        decide. If it&apos;s still not for you, try Clean, our tallow balm
-        made with no added scent at all. It&apos;s coming soon. And if
-        you&apos;re still unsure, reach out at{" "}
-        <Email />. We&apos;ll make it right.
+        scent once it warms on you, so give it a day or two before you decide.
+        If it&apos;s still not for you, try Clean, our tallow balm made with no
+        added scent at all. It&apos;s coming soon. And if you&apos;re still
+        unsure, reach out at <Email />. We&apos;ll make it right.
       </>
     ),
   },
@@ -80,13 +79,12 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     q: "What if it arrives warm or melted?",
     a: (
       <>
-        Our balms are made with no harsh additives. Heat can soften them.
-        First, move the jar somewhere cool
-        and keep it upright with the lid on. A soft jar usually firms up
-        within a few hours. Warmth changes the texture, not the quality. If
-        it arrived fully melted, deflated or grainy, email us at <Email />{" "}
-        with your order number and a photo, and we&apos;ll replace it. To
-        keep it at its best, store it with the lid on and out of direct sun.
+        Our balms are made with no harsh additives. Heat can soften them. First,
+        move the jar somewhere cool and keep it upright with the lid on. A soft
+        jar usually firms up within a few hours. Warmth changes the texture, not
+        the quality. If it arrived fully melted, deflated or grainy, email us at{" "}
+        <Email /> with your order number and a photo, and we&apos;ll replace it.
+        To keep it at its best, store it with the lid on and out of direct sun.
       </>
     ),
   },
@@ -150,9 +148,14 @@ const START_HERE = [
 ];
 
 export default function TalkWithSixPage() {
+  /* The page container is full width and no longer carries .wrap: the
+     water has to reach both edges, so the cap moves inward, onto the
+     header and onto the content sitting on the water. Nothing here uses
+     100vw, which would reach under a vertical scrollbar and put a
+     horizontal one on the page. */
   return (
-    <div className="wrap py-16">
-      <article>
+    <article className="pt-16">
+      <div className="wrap">
         {/* Text left, the maker's note right, from lg. The note is the
             page's one long run of Permanent Marker: it is meant to read
             as something written by a person, which is the whole promise
@@ -178,15 +181,17 @@ export default function TalkWithSixPage() {
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
               I grew up in the PNW. Then moved to Hawaii. I found my skin
-              preferred natural hydration. We moved to Cave Creek, AZ with
-              our six children. We wanted that ease back:
-              something we could use every day that left skin hydrated
-              rather than coated and filled with additives just piling up.
-              We, like you, care about what goes on our bodies! So, we made
-              our balm &mdash; and use it daily.
+              preferred natural hydration. We moved to Cave Creek, AZ with our
+              six children. We wanted that ease back: something we could use
+              every day that left skin hydrated rather than coated and filled
+              with additives just piling up. We, like you, care about what goes
+              on our bodies! So, we made our balm &mdash; and use it daily.
             </p>
 
-            <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+            <nav
+              aria-label="On this page"
+              className="mt-8 flex flex-wrap gap-2"
+            >
               {SECTIONS.map((s) => (
                 <a
                   key={s.id}
@@ -221,20 +226,30 @@ export default function TalkWithSixPage() {
             </figure>
           </a>
         </header>
+      </div>
 
-        {/* On the Horizon and Quick Skin Quiz, side by side from lg and
-            stacked below it. Both stretch to the taller one, so they
-            always match.
+      {/* Everything from here to the foot of the page sits on the water,
+          edge to edge: OceanBackdrop is absolute inset-0 inside this
+          relative, full-width block, so it spans the viewport across and
+          runs from the top of this block to the bottom of the page.
 
-            The panel behind them is OceanBackdrop: moving water drawn
-            in CSS, which replaced the surf photograph that used to sit
-            here. It weighs nothing, there is no image to request, and
-            it holds up at any size because it is drawn rather than
-            sampled. public/talk/surf-1000.jpg and surf-1600.jpg are no
-            longer referenced by anything. */}
-        <div className="relative mt-16 overflow-hidden rounded-3xl">
-          <OceanBackdrop />
-          <div className="relative grid gap-5 p-4 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:p-14">
+          It is moving water drawn in CSS, which replaced the surf
+          photograph that used to sit here. It weighs nothing, there is
+          no image to request, and it holds up at any size because it is
+          drawn rather than sampled. public/talk/surf-1000.jpg and
+          surf-1600.jpg are no longer referenced by anything.
+
+          The cap comes back inside it, so the water is full width while
+          the reading column is not. pb-16 is inside the water, not under
+          it, so the page ends in water rather than on paper. */}
+      <div className="relative mt-16 overflow-hidden">
+        <OceanBackdrop />
+        <div className="wrap relative pb-16">
+          {/* On the Horizon and Quick Skin Quiz, side by side from lg
+              and stacked below it. Both stretch to the taller one, so
+              they always match. The padding is vertical only now: the
+              horizontal inset is .wrap's. */}
+          <div className="grid gap-5 py-4 sm:gap-8 sm:py-10 lg:grid-cols-2 lg:py-14">
             <section
               id="in-the-works"
               aria-labelledby="in-the-works-title"
@@ -306,10 +321,9 @@ export default function TalkWithSixPage() {
               />
             </section>
           </div>
-        </div>
 
-        <Section id="questions" title="Questions" compact>
-          {/* Each question is its own tab: a white box with a round +
+          <Section id="questions" title="Questions" compact>
+            {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
               open; a browser without that support simply lets several
@@ -326,82 +340,90 @@ export default function TalkWithSixPage() {
               are short enough that half the page is still a comfortable
               line. items-start stops an open answer stretching the row
               its neighbour sits in. */}
-          <div className="mt-6 grid gap-2 md:grid-cols-2 md:items-start md:gap-x-4">
-            {QUESTIONS.map((item) => (
-              <details
-                key={item.q}
-                name="faq"
-                className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
-              >
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="font-marker text-[13px] leading-snug text-ink">
-                    {item.q}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-3 w-3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <path d="M5 12h14" />
-                      <path
-                        d="M12 5v14"
-                        className="transition-opacity group-open:opacity-0"
-                      />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="px-4 pb-3.5 text-xs leading-relaxed text-ink-soft">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
-          {/* Client-written close, signed in the same felt-tip hand as
-              the note at the top of the page. */}
-          <div className="measure mt-5">
-            <p className="text-xs leading-relaxed text-ink-soft">
-              Questions we didn&apos;t answer? Write to us at <Email />. We
-              like getting mail.
-            </p>
-            <p className="font-marker mt-3 text-sm text-accent">&mdash; SIX</p>
-          </div>
-        </Section>
-
-        <Section id="start-here" title="New Here? Start Here" compact>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {START_HERE.map((card, n) => (
-              <li key={card.href}>
-                <Link
-                  href={card.href}
-                  className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-ink"
+            <div className="mt-6 grid gap-2 md:grid-cols-2 md:items-start md:gap-x-4">
+              {QUESTIONS.map((item) => (
+                <details
+                  key={item.q}
+                  name="faq"
+                  className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="label text-xs tabular-nums text-accent"
-                  >
-                    {String(n + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mt-4 text-sm font-medium leading-snug text-ink">
-                    {card.title} &rarr;
-                  </span>
-                  <span className="mt-2 text-xs leading-relaxed text-ink-soft">
-                    {card.body}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-marker text-[13px] leading-snug text-ink">
+                      {item.q}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-3 w-3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      >
+                        <path d="M5 12h14" />
+                        <path
+                          d="M12 5v14"
+                          className="transition-opacity group-open:opacity-0"
+                        />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="px-4 pb-3.5 text-xs leading-relaxed text-ink-soft">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+            {/* Client-written close, signed in the same felt-tip hand as
+              the note at the top of the page. */}
+            {/* On the water this note is the only text left with nothing
+              under it. At ink-soft and accent it measured 3.14 and 2.52
+              against the darkest frame of the backdrop, both short of
+              AA's 4.5 for normal text. It takes the same frosted
+              surface as the cards above, which puts both back over the
+              line without changing either colour. */}
+          <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
+              <p className="text-xs leading-relaxed text-ink-soft">
+                Questions we didn&apos;t answer? Write to us at <Email />. We
+                like getting mail.
+              </p>
+              <p className="font-marker mt-3 text-sm text-accent">
+                &mdash; SIX
+              </p>
+            </div>
+          </Section>
 
-      </article>
-    </div>
+          <Section id="start-here" title="New Here? Start Here" compact>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              {START_HERE.map((card, n) => (
+                <li key={card.href}>
+                  <Link
+                    href={card.href}
+                    className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-ink"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="label text-xs tabular-nums text-accent"
+                    >
+                      {String(n + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mt-4 text-sm font-medium leading-snug text-ink">
+                      {card.title} &rarr;
+                    </span>
+                    <span className="mt-2 text-xs leading-relaxed text-ink-soft">
+                      {card.body}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      </div>
+    </article>
   );
 }
 
