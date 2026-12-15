@@ -25,11 +25,19 @@ const SECTIONS = [
  */
 const FAQ_EMAIL = "sixskincareproducts@gmail.com";
 
+/**
+ * The address stays in the body face even where the sentence around it
+ * is set in the felt-tip hand. It is the one string on the page someone
+ * may read character by character rather than click, and a marker face
+ * makes that harder: its o and 0, its l and I, are far closer than
+ * Inter's. font-sans is explicit because the paragraph that holds it
+ * sets font-marker, which the link would otherwise inherit.
+ */
 function Email() {
   return (
     <a
       href={`mailto:${FAQ_EMAIL}`}
-      className="text-ink underline underline-offset-4"
+      className="font-sans text-ink underline underline-offset-4"
     >
       {FAQ_EMAIL}
     </a>
@@ -398,7 +406,12 @@ export default function TalkWithSixPage() {
               surface as the cards above, which puts both back over the
               line without changing either colour. */}
           <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
-              <p className="text-sm leading-relaxed text-ink-soft">
+              {/* The felt-tip hand, so the note and the signature under
+                  it read as one thing written by a person. In full ink,
+                  not ink-soft: Permanent Marker has a single weight, so
+                  colour is the only emphasis it has, and the softer ink
+                  left it looking faded against the signature. */}
+              <p className="font-marker text-sm leading-relaxed text-ink">
                 Questions we didn&apos;t answer? Write to us at <Email />. We
                 like getting mail.
               </p>
