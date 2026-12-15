@@ -284,28 +284,28 @@ export default function TalkWithSixPage() {
           </div>
         </div>
 
-        <Section id="questions" title="Questions We Get">
+        <Section id="questions" title="Questions We Get" compact>
           {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
               open; a browser without that support simply lets several
               stay open, which does no harm. */}
-          <div className="measure mt-8 space-y-3">
+          <div className="measure mt-6 space-y-2">
             {QUESTIONS.map((item) => (
               <details
                 key={item.q}
                 name="faq"
                 className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
               >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="display text-lg text-ink">{item.q}</h3>
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                  <h3 className="display text-base text-ink">{item.q}</h3>
                   <span
                     aria-hidden="true"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-4 w-4"
+                      className="h-3.5 w-3.5"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -319,7 +319,7 @@ export default function TalkWithSixPage() {
                     </svg>
                   </span>
                 </summary>
-                <p className="px-5 pb-5 text-base leading-relaxed text-ink-soft">
+                <p className="px-4 pb-4 text-sm leading-relaxed text-ink-soft">
                   {item.a}
                 </p>
               </details>
@@ -327,12 +327,12 @@ export default function TalkWithSixPage() {
           </div>
           {/* Client-written close, signed in the same felt-tip hand as
               the note at the top of the page. */}
-          <div className="measure mt-8">
-            <p className="text-base leading-relaxed text-ink-soft">
+          <div className="measure mt-6">
+            <p className="text-sm leading-relaxed text-ink-soft">
               Questions we didn&apos;t answer? Write to us at <Email />. A real
               person reads every message.
             </p>
-            <p className="font-marker mt-4 text-lg text-accent">&mdash; SIX</p>
+            <p className="font-marker mt-3 text-base text-accent">&mdash; SIX</p>
           </div>
         </Section>
 
@@ -370,10 +370,18 @@ export default function TalkWithSixPage() {
 function Section({
   id,
   title,
+  compact = false,
   children,
 }: {
   id: string;
   title: string;
+  /**
+   * A smaller heading, for a section that is a long list rather than a
+   * statement. Questions We Get is eight rows and a sign-off; at the
+   * full 4xl the heading competed with the page's own h1 and made the
+   * list below it look longer than it is.
+   */
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -381,7 +389,9 @@ function Section({
       <div className="measure">
         <h2
           id={`${id}-title`}
-          className="rule mt-16 pt-12 display text-4xl leading-tight text-ink"
+          className={`rule mt-16 pt-12 display leading-tight text-ink ${
+            compact ? "text-2xl" : "text-4xl"
+          }`}
         >
           {title}
         </h2>
