@@ -130,6 +130,45 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Get Your Take on /talk-with-six (components/talk-with-six-forms.tsx):
+     each question slides in from the side it is coming from, its
+     answers rise in one after another, and a picked answer's tick pops.
+     Short and eased out, so the next question is readable at once.
+
+     All used behind motion-safe:, so with less motion asked for, the
+     questions simply swap in place. */
+  --animate-step-next: step-next 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-step-back: step-back 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-chip-in: chip-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+
+  @keyframes step-next {
+    from {
+      opacity: 0;
+      transform: translateX(1.5rem);
+    }
+  }
+
+  @keyframes step-back {
+    from {
+      opacity: 0;
+      transform: translateX(-1.5rem);
+    }
+  }
+
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+  }
 }
 
 @layer base {
