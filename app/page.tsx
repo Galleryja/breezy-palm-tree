@@ -16,8 +16,13 @@ export default function HomePage() {
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         {/* One name, the product's own: the section used to be "The
             Balms" and then "The Balms • Tallow", and is now what the
-            thing on the label is called. */}
-        <h2 className="display mb-5 text-3xl leading-tight text-ink md:text-4xl">
+            thing on the label is called.
+
+            Set to match Whipped Tallow Balm on /products: the same
+            face at 500 rather than 800, in ink-soft, and 3xl at every
+            width instead of growing to 4xl. The two pages name the
+            same thing, so they now say it in the same voice. */}
+        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
           The Tallow Balm
         </h2>
 
@@ -54,8 +59,9 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Matching The Tallow Balm above. */}
-        <h2 className="display mb-5 text-3xl leading-tight text-ink md:text-4xl">
+        {/* Matching The Tallow Balm above, and Perfume Roller on
+            /products, which is set the same way. */}
+        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
           The Perfume Roller
         </h2>
 
