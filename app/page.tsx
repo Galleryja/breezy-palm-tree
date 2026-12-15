@@ -18,7 +18,7 @@ export default function HomePage() {
             Balms" and then "The Balms • Tallow", and is now what the
             thing on the label is called.
 
-            Set to match Whipped Tallow Balm on /products: the same
+            Set to match The Tallow Balm on /products: the same
             face at 500 rather than 800, in ink-soft, and 3xl at every
             width instead of growing to 4xl. The two pages name the
             same thing, so they now say it in the same voice. */}
