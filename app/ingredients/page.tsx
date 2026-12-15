@@ -185,11 +185,17 @@ export default function IngredientsPage() {
             the lab.
           </p>
 
+          {/* Called the workhorses, not the actives: "active" is a term
+              of art for an ingredient with a demonstrated effect at a
+              stated concentration, and these four are emollients and
+              occlusives. The old line named where they go (balms, not
+              rollers); each roller's own page lists its ingredients, so
+              this says what they do instead. */}
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
-            The Base
+            The Workhorses
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            In every whipped tallow balm. The rollers are jojoba alone.
+            Four ingredients, each doing a job.
           </p>
         </div>
 
