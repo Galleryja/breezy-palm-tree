@@ -120,6 +120,37 @@
 
      Used behind motion-safe:, and the band pauses on hover so a phrase
      can be held still. */
+/* Ocean water: four layers, four speeds, none of them a multiple of
+     another, so the composite never visibly repeats. Long durations and
+     small distances — the point is that it moves without anyone
+     catching it moving. All of it is behind motion-safe at the point of
+     use. */
+  --animate-swell: swell 41s ease-in-out infinite alternate;
+  --animate-swell-slow: swell-slow 67s ease-in-out infinite alternate;
+  --animate-caustic: caustic 53s linear infinite;
+  --animate-glint: glint 29s ease-in-out infinite;
+
+  @keyframes swell {
+    from { transform: translate3d(-4%, -2%, 0) scale(1.05); }
+    to { transform: translate3d(4%, 3%, 0) scale(1.14); }
+  }
+
+  @keyframes swell-slow {
+    from { transform: translate3d(3%, 2%, 0) scale(1.12); }
+    to { transform: translate3d(-5%, -3%, 0) scale(1.02); }
+  }
+
+  /* A full pass of the tile, so the loop closes on itself exactly. */
+  @keyframes caustic {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes glint {
+    0%, 100% { opacity: 0.18; transform: translate3d(-12%, 0, 0) rotate(-8deg); }
+    50% { opacity: 0.5; transform: translate3d(12%, 0, 0) rotate(-8deg); }
+  }
+
   --animate-six-band: six-band 26s linear infinite;
 
   @keyframes six-band {

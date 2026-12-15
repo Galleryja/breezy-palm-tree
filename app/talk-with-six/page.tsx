@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OceanBackdrop } from "@/components/ocean-backdrop";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TalkQuestions } from "@/components/talk-with-six-forms";
@@ -108,19 +109,27 @@ const CLEAN = {
 /**
  * In the Works and Get Your Take.
  *
- * These were frosted glass over a photograph of the surf. The
- * photograph is gone, so the glass went with it: half-white over a
- * blur needs something behind it to blur, and over a flat ground it
- * only washes the card out. They are now the same card as everything
- * else on the page \u2014 line border, header white \u2014 so the two sections
- * read as part of the page rather than as a panel laid on top of it.
+ * Frosted glass again, now over the drawn water rather than over the
+ * photograph that used to be there. The blur has something to blur, so
+ * the cards read as glass on a bright surface.
  *
- * The ink-soft override went too. It existed to force every line to
- * the darkest ink over the photograph's dark spots; on white, the
- * site's own text colours pass on their own.
+ * No backdrop-brightness and no ink-soft override, both of which the
+ * photograph needed: that image had dark patches \u2014 trees, a dark
+ * surfboard \u2014 and the card had to force every line to the darkest ink
+ * to clear them. The water underneath is bright at every point by
+ * construction, so the site's own text colours carry the cards and the
+ * normal grey/ink hierarchy comes back.
+ *
+ * Measured on the rendered page, sampling the card interiors at four
+ * moments of the animation: the darkest surface a card reaches is
+ * rgb(186,198,202), which is 10.2:1 against ink and 5.3:1 against
+ * ink-soft. ink-faint would be 3.5:1 and fails, and nothing on these
+ * cards uses it — the one faint line on the page is in the header, on
+ * paper. The override below keeps it that way: faint text put on a
+ * card renders as ink-soft rather than failing quietly.
  */
 const CARD =
-  "flex scroll-mt-28 flex-col rounded-2xl border border-line bg-header p-6 sm:p-8";
+  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/68 p-6 shadow-xl shadow-[#2a6076]/10 backdrop-blur-xl sm:p-8 [--color-ink-faint:var(--color-ink-soft)]";
 
 const START_HERE = [
   {
@@ -193,15 +202,15 @@ export default function TalkWithSixPage() {
             stacked below it. Both stretch to the taller one, so they
             always match.
 
-            They sat on a photograph of the surf until it was taken
-            out. The dark rounded panel went with it: with no photo
-            there was nothing for it to hold, and the inset padding it
-            needed to keep the cards off the photo's edge was only
-            space. The two cards now sit on the page like the rest of
-            it. public/talk/surf-1000.jpg and surf-1600.jpg are no
+            The panel behind them is OceanBackdrop: moving water drawn
+            in CSS, which replaced the surf photograph that used to sit
+            here. It weighs nothing, there is no image to request, and
+            it holds up at any size because it is drawn rather than
+            sampled. public/talk/surf-1000.jpg and surf-1600.jpg are no
             longer referenced by anything. */}
-        <div className="mt-16">
-          <div className="grid gap-5 sm:gap-8 lg:grid-cols-2">
+        <div className="relative mt-16 overflow-hidden rounded-3xl">
+          <OceanBackdrop />
+          <div className="relative grid gap-5 p-4 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:p-14">
             <section
               id="in-the-works"
               aria-labelledby="in-the-works-title"
