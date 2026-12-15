@@ -171,9 +171,18 @@ export default function IngredientsPage() {
             What&apos;s In It?
           </h1>
 
+          {/* The first sentence is set in Permanent Marker, the felt-tip
+              hand of the hero strapline, the About page's key phrases and
+              the footer, at the paragraph's own size. It is the sentence
+              that says what the page is for; the two after it are the
+              detail, and they stay in Inter so the hand picks out the
+              opening rather than taking the block. */}
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Every ingredient we use: what it is and what it does. Some have
-            been used for centuries. Many have been studied in the lab.
+            <span className="font-marker text-ink">
+              Every ingredient we use: what it is and what it does.
+            </span>{" "}
+            Some have been used for centuries. Many have been studied in
+            the lab.
           </p>
 
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
