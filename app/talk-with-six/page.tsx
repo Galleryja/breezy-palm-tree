@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   { id: "in-the-works", label: "On the Horizon" },
   { id: "have-your-say", label: "Quick Skin Quiz" },
-  { id: "questions", label: "Q's We Get" },
+  { id: "questions", label: "FAQ" },
   { id: "start-here", label: "Start Here" },
 ];
 
@@ -168,11 +168,21 @@ export default function TalkWithSixPage() {
             <p className="font-marker mt-5 text-xl leading-relaxed text-ink">
               Help decide what we make next.
             </p>
+            {/* Two paragraphs rather than one: the first is what we
+                are, the second is why Six exists. Run together they
+                make a block long enough that the eye loses its place,
+                and the chips below still say what is on the page. */}
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
               Everything we make is made in small batches in Cave Creek,
-              Arizona. We have flexibility and a welcoming ear. Here is (1)
-              what&apos;s on the horizon, (2) a quick skin quiz, and (3) answers
-              to the Q&apos;s we get often.
+              Arizona. We have flexibility and a welcoming ear.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              After growing up in the PNW and then living in Hawaii, I found
+              my skin preferred being naturally hydrated. When we moved with
+              our six children to Cave Creek, AZ, we needed that same feeling
+              of natural hydration. So, out of need for natural hydration
+              that works with skin and can be used daily without additives
+              building up - we began using Six!
             </p>
 
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
@@ -297,7 +307,7 @@ export default function TalkWithSixPage() {
           </div>
         </div>
 
-        <Section id="questions" title="Q&apos;s We Get Often" compact>
+        <Section id="questions" title="Questions" compact>
           {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
@@ -363,24 +373,24 @@ export default function TalkWithSixPage() {
           </div>
         </Section>
 
-        <Section id="start-here" title="New Here? Start Here">
-          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+        <Section id="start-here" title="New Here? Start Here" compact>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {START_HERE.map((card, n) => (
               <li key={card.href}>
                 <Link
                   href={card.href}
-                  className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-6 transition-colors hover:border-ink"
+                  className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-ink"
                 >
                   <span
                     aria-hidden="true"
-                    className="label text-sm tabular-nums text-accent"
+                    className="label text-xs tabular-nums text-accent"
                   >
                     {String(n + 1).padStart(2, "0")}
                   </span>
-                  <span className="mt-5 font-medium leading-snug text-ink">
+                  <span className="mt-4 text-sm font-medium leading-snug text-ink">
                     {card.title} &rarr;
                   </span>
-                  <span className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                  <span className="mt-2 text-xs leading-relaxed text-ink-soft">
                     {card.body}
                   </span>
                 </Link>
@@ -403,10 +413,11 @@ function Section({
   id: string;
   title: string;
   /**
-   * A smaller heading, for a section that is a long list rather than a
-   * statement. Q’s We Get Often is eight rows and a sign-off; at the
-   * full 4xl the heading competed with the page's own h1 and made the
-   * list below it look longer than it is.
+   * A smaller heading, for a section that is a list rather than a
+   * statement. Questions is eight rows and a sign-off, and New Here?
+   * Start Here is three cards; at the full 4xl either heading competed
+   * with the page's own h1 and made the list below it look longer than
+   * it is.
    */
   compact?: boolean;
   children: ReactNode;
