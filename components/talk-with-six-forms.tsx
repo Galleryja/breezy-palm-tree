@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /**
- * The Get Your Take form on /talk-with-six.
+ * The Quick Skin Quiz form on /talk-with-six.
  *
  * One question at a time in a small card: tap an answer and the next
  * question slides in, with a bar along the top that fills as you go.
@@ -217,7 +217,7 @@ export function TalkQuestions({
           entrance: from the right going forward, from the left going
           back. */}
       {/* flex-1 and the mt-auto on Skip: when the card is stretched to
-          match In the Works beside it, Skip sits at the bottom of the
+          match On the Horizon beside it, Skip sits at the bottom of the
           card rather than floating in the middle. */}
       <div
         key={step}

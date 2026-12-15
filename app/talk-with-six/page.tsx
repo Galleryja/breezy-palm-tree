@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS = [
-  { id: "in-the-works", label: "In the Works" },
-  { id: "have-your-say", label: "Get Your Take" },
-  { id: "questions", label: "Questions" },
+  { id: "in-the-works", label: "On the Horizon" },
+  { id: "have-your-say", label: "Quick Skin Quiz" },
+  { id: "questions", label: "Q's We Get" },
   { id: "start-here", label: "Start Here" },
 ];
 
@@ -93,10 +93,10 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
 ];
 
 /**
- * In the Works: Clean, the balm with no added scent. It has no product
+ * On the Horizon: Clean, the balm with no added scent. It has no product
  * entry in data/products.ts yet, so its words live here, taken from the
  * FAQ above. The picture is the plain jar drawing, which names no scent.
- * When Clean goes on sale, delete this and the In the Works section.
+ * When Clean goes on sale, delete this and the On the Horizon section.
  */
 const CLEAN = {
   name: "Clean",
@@ -107,7 +107,7 @@ const CLEAN = {
 };
 
 /**
- * In the Works and Get Your Take.
+ * On the Horizon and Quick Skin Quiz.
  *
  * Frosted glass again, now over the drawn water rather than over the
  * photograph that used to be there. The blur has something to blur, so
@@ -170,9 +170,9 @@ export default function TalkWithSixPage() {
             </p>
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
               Everything we make is made in small batches in Cave Creek,
-              Arizona. We have flexibility and a welcoming ear. Here is
-              what&apos;s on the horizon, quick questions about your skin, and
-              the answers to the questions we get the most.
+              Arizona. We have flexibility and a welcoming ear. Here is (1)
+              what&apos;s on the horizon, (2) a quick skin quiz, and (3) answers
+              to the Q&apos;s we get often.
             </p>
 
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
@@ -198,7 +198,7 @@ export default function TalkWithSixPage() {
           </figure>
         </header>
 
-        {/* In the Works and Get Your Take, side by side from lg and
+        {/* On the Horizon and Quick Skin Quiz, side by side from lg and
             stacked below it. Both stretch to the taller one, so they
             always match.
 
@@ -220,7 +220,7 @@ export default function TalkWithSixPage() {
                 id="in-the-works-title"
                 className="display text-3xl leading-tight text-ink"
               >
-                In the Works
+                On the Horizon
               </h2>
               <div className="mt-6 flex items-center gap-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -270,7 +270,7 @@ export default function TalkWithSixPage() {
                 id="have-your-say-title"
                 className="display text-3xl leading-tight text-ink"
               >
-                Get Your Take
+                Quick Skin Quiz
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-soft">
                 Three quick questions. Skip any you like. Your answers come
@@ -284,28 +284,42 @@ export default function TalkWithSixPage() {
           </div>
         </div>
 
-        <Section id="questions" title="Questions We Get" compact>
+        <Section id="questions" title="Q&apos;s We Get Often" compact>
           {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
               open; a browser without that support simply lets several
-              stay open, which does no harm. */}
-          <div className="measure mt-6 space-y-2">
+              stay open, which does no harm.
+
+              Two columns from md, which halves the height of eight
+              rows. The questions are set in the felt-tip hand, which
+              suits a short phrase; the answers stay in the body face,
+              because a marker script loses its counters at this size
+              and these are lines people actually have to read.
+
+              The list comes off .measure to do it: the reading
+              measure is one column wide by definition, and the answers
+              are short enough that half the page is still a comfortable
+              line. items-start stops an open answer stretching the row
+              its neighbour sits in. */}
+          <div className="mt-6 grid gap-2 md:grid-cols-2 md:items-start md:gap-x-4">
             {QUESTIONS.map((item) => (
               <details
                 key={item.q}
                 name="faq"
                 className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
               >
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="display text-base text-ink">{item.q}</h3>
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-marker text-[13px] leading-snug text-ink">
+                    {item.q}
+                  </h3>
                   <span
                     aria-hidden="true"
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-paper"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5"
+                      className="h-3 w-3"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -319,7 +333,7 @@ export default function TalkWithSixPage() {
                     </svg>
                   </span>
                 </summary>
-                <p className="px-4 pb-4 text-sm leading-relaxed text-ink-soft">
+                <p className="px-4 pb-3.5 text-xs leading-relaxed text-ink-soft">
                   {item.a}
                 </p>
               </details>
@@ -327,12 +341,12 @@ export default function TalkWithSixPage() {
           </div>
           {/* Client-written close, signed in the same felt-tip hand as
               the note at the top of the page. */}
-          <div className="measure mt-6">
-            <p className="text-sm leading-relaxed text-ink-soft">
+          <div className="measure mt-5">
+            <p className="text-xs leading-relaxed text-ink-soft">
               Questions we didn&apos;t answer? Write to us at <Email />. A real
               person reads every message.
             </p>
-            <p className="font-marker mt-3 text-base text-accent">&mdash; SIX</p>
+            <p className="font-marker mt-3 text-sm text-accent">&mdash; SIX</p>
           </div>
         </Section>
 
@@ -377,7 +391,7 @@ function Section({
   title: string;
   /**
    * A smaller heading, for a section that is a long list rather than a
-   * statement. Questions We Get is eight rows and a sign-off; at the
+   * statement. Q’s We Get Often is eight rows and a sign-off; at the
    * full 4xl the heading competed with the page's own h1 and made the
    * list below it look longer than it is.
    */
@@ -390,7 +404,7 @@ function Section({
         <h2
           id={`${id}-title`}
           className={`rule mt-16 pt-12 display leading-tight text-ink ${
-            compact ? "text-2xl" : "text-4xl"
+            compact ? "text-xl" : "text-4xl"
           }`}
         >
           {title}

@@ -162,7 +162,7 @@
     }
   }
 
-  /* Get Your Take on /talk-with-six (components/talk-with-six-forms.tsx):
+  /* Quick Skin Quiz on /talk-with-six (components/talk-with-six-forms.tsx):
      each question slides in from the side it is coming from, its
      answers rise in one after another, and a picked answer's tick pops.
      Short and eased out, so the next question is readable at once.
