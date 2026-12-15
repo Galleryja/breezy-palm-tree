@@ -359,8 +359,8 @@ export default function TalkWithSixPage() {
                   name="faq"
                   className="group rounded-xl border border-line bg-header transition-colors hover:border-ink-faint open:border-ink-faint"
                 >
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                    <h3 className="font-marker text-[13px] leading-snug text-ink">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-marker text-[15px] leading-snug text-ink">
                       {item.q}
                     </h3>
                     <span
@@ -383,7 +383,7 @@ export default function TalkWithSixPage() {
                       </svg>
                     </span>
                   </summary>
-                  <p className="px-4 pb-3.5 text-xs leading-relaxed text-ink-soft">
+                  <p className="px-4 pb-4 text-sm leading-relaxed text-ink-soft">
                     {item.a}
                   </p>
                 </details>
@@ -398,7 +398,7 @@ export default function TalkWithSixPage() {
               surface as the cards above, which puts both back over the
               line without changing either colour. */}
           <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
-              <p className="text-xs leading-relaxed text-ink-soft">
+              <p className="text-sm leading-relaxed text-ink-soft">
                 Questions we didn&apos;t answer? Write to us at <Email />. We
                 like getting mail.
               </p>

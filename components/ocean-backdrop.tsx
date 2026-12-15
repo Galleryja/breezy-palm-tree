@@ -40,7 +40,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(162deg, #f1f7fa 0%, #d6e9ef 20%, #abd0dc 42%, #8abecf 58%, #a9cfdb 76%, #e7f2f6 100%)",
+            "linear-gradient(162deg, #f3f6fb 0%, #dde7f3 20%, #b4c9e2 42%, #93b1d3 58%, #b0c6df 76%, #eaf1f8 100%)",
         }}
       />
 
@@ -58,7 +58,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute -inset-1/3 opacity-60 motion-safe:animate-swell-slow"
         style={{
           background:
-            "radial-gradient(58% 50% at 76% 70%, rgba(74,139,163,0.38) 0%, rgba(74,139,163,0) 70%)",
+            "radial-gradient(58% 50% at 76% 70%, rgba(86,122,168,0.34) 0%, rgba(86,122,168,0) 70%)",
         }}
       />
 
@@ -71,7 +71,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute inset-x-0 -top-full h-[300%] opacity-25 mix-blend-soft-light motion-safe:animate-roll"
         style={{
           background:
-            "repeating-linear-gradient(172deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0.42) 48px, rgba(255,255,255,0.10) 104px, rgba(42,88,110,0.09) 150px, rgba(255,255,255,0) 210px)",
+            "repeating-linear-gradient(172deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0.42) 48px, rgba(255,255,255,0.10) 104px, rgba(52,78,120,0.09) 150px, rgba(255,255,255,0) 210px)",
         }}
       />
 
@@ -152,7 +152,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgba(130,150,164,0.22) 0%, rgba(130,150,164,0) 48%)",
+            "linear-gradient(to top, rgba(132,145,172,0.22) 0%, rgba(132,145,172,0) 48%)",
         }}
       />
     </div>
