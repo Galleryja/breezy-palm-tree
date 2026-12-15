@@ -125,10 +125,35 @@
      small distances — the point is that it moves without anyone
      catching it moving. All of it is behind motion-safe at the point of
      use. */
+  /* OceanBackdrop.
+     --------------
+     Every one of these has to close on itself or the loop shows as a
+     line crossing the water. Two ways are used, and nothing else:
+
+       alternate        plays forward then backward, so it cannot seam.
+       symmetric keys   0% and 100% identical.
+       integer period   a travelling repeating-gradient may only be
+                        moved by a whole number of its own periods.
+
+     That last one is what the first version got wrong. Its caustic
+     layer moved -50% of a 200%-wide element, which is one viewport
+     width: 1242px along a 104deg axis at a 1280px viewport, or 8.28 of
+     its 150px periods. The pattern snapped back by a third of a stripe
+     every cycle, and because the distance came from the viewport it was
+     never seamless at any width. The distances below are in pixels and
+     computed from the angle: a horizontal move shifts the pattern along
+     the gradient axis by dx*sin(angle), so one period along x is
+     period/sin(angle). 150px at 104deg is 154.592px, and the layer
+     travels six of them. */
   --animate-swell: swell 41s ease-in-out infinite alternate;
   --animate-swell-slow: swell-slow 67s ease-in-out infinite alternate;
-  --animate-caustic: caustic 53s linear infinite;
+  --animate-caustic: caustic 38s linear infinite;
   --animate-glint: glint 29s ease-in-out infinite;
+  --animate-roll: roll 21s linear infinite;
+  --animate-surf: surf 13s ease-in-out infinite;
+  --animate-surf-late: surf-late 19s ease-in-out infinite;
+  --animate-spray: spray 23s linear infinite;
+  --animate-spray-far: spray-far 31s linear infinite;
 
   @keyframes swell {
     from { transform: translate3d(-4%, -2%, 0) scale(1.05); }
@@ -140,10 +165,48 @@
     to { transform: translate3d(-5%, -3%, 0) scale(1.02); }
   }
 
-  /* A full pass of the tile, so the loop closes on itself exactly. */
+  /* Six periods of the 104deg caustic tile: 6 * 150/sin(104deg). */
   @keyframes caustic {
     from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(-927.552px, 0, 0); }
+  }
+
+  /* Swell lines rolling toward the foot of the page. Three periods of
+     the 172deg tile down the y axis: 3 * 210/cos(172deg). */
+  @keyframes roll {
+    from { transform: translate3d(0, -636.191px, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+
+  /* A crest gathering, breaking and running out. Opacity does the
+     breaking and scaleX the run; 0% and 100% match, so it never jumps.
+     The two crests differ in shape, timing and period, so they rarely
+     break together and the water does not read as a metronome. */
+  @keyframes surf {
+    0%, 100% { opacity: 0; transform: translate3d(-5%, 1.5%, 0) scaleX(0.78) scaleY(0.88); }
+    16% { opacity: 0.6; }
+    44% { opacity: 0.92; transform: translate3d(2%, 0, 0) scaleX(1.1) scaleY(1.06); }
+    72% { opacity: 0.22; transform: translate3d(5%, -1%, 0) scaleX(1.26) scaleY(0.96); }
+  }
+
+  @keyframes surf-late {
+    0%, 100% { opacity: 0; transform: translate3d(6%, -1%, 0) scaleX(0.84) scaleY(0.92); }
+    22% { opacity: 0.5; }
+    52% { opacity: 0.8; transform: translate3d(-2%, 0.5%, 0) scaleX(1.14) scaleY(1.04); }
+    80% { opacity: 0.18; transform: translate3d(-6%, 1.5%, 0) scaleX(1.3) scaleY(0.94); }
+  }
+
+  /* Spray drifting off the crests. Each field is a dot grid, so it may
+     only travel whole multiples of its own background-size: 27px and
+     41px respectively. */
+  @keyframes spray {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(81px, -54px, 0); }
+  }
+
+  @keyframes spray-far {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-82px, -41px, 0); }
   }
 
   @keyframes glint {
