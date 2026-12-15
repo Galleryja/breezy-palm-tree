@@ -177,12 +177,12 @@ export default function TalkWithSixPage() {
               Arizona. We have flexibility and a welcoming ear.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              After growing up in the PNW and then living in Hawaii, I found
-              my skin preferred being naturally hydrated. When we moved with
-              our six children to Cave Creek, AZ, we needed that same feeling
-              of natural hydration. So, out of need for natural hydration
-              that works with skin and can be used daily without additives
-              building up - we began using Six!
+              I grew up in the Pacific Northwest, then lived in Hawaii. I
+              found my skin preferred natural hydration. When we moved to
+              Cave Creek with our six children, we wanted that ease back:
+              something we could use every day that left skin hydrated
+              rather than coated and filled with additives just piling up.
+              We, like you, care about what goes on our bodies. So, we made our balm &mdash; and use it daily!
             </p>
 
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
