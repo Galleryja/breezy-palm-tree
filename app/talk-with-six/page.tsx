@@ -106,16 +106,21 @@ const CLEAN = {
 };
 
 /**
- * A frosted box over the photo behind In the Works and Get Your Take.
+ * In the Works and Get Your Take.
  *
- * Half white, over a strong blur that also brightens the photo behind
- * it (backdrop-brightness-150). Inside, ink-soft is pointed at ink, so
- * every line of text is the darkest ink: at the darkest spot behind
- * either box (the trees, the dark surfboard) that still measures above
- * 5:1. Grey text, or white below 50%, measured under 4.5:1 there.
+ * These were frosted glass over a photograph of the surf. The
+ * photograph is gone, so the glass went with it: half-white over a
+ * blur needs something behind it to blur, and over a flat ground it
+ * only washes the card out. They are now the same card as everything
+ * else on the page \u2014 line border, header white \u2014 so the two sections
+ * read as part of the page rather than as a panel laid on top of it.
+ *
+ * The ink-soft override went too. It existed to force every line to
+ * the darkest ink over the photograph's dark spots; on white, the
+ * site's own text colours pass on their own.
  */
-const GLASS =
-  "flex scroll-mt-28 flex-col rounded-2xl border border-white/50 bg-white/50 p-6 shadow-xl shadow-black/10 backdrop-blur-xl backdrop-brightness-150 sm:p-8 [--color-ink-soft:var(--color-ink)]";
+const CARD =
+  "flex scroll-mt-28 flex-col rounded-2xl border border-line bg-header p-6 sm:p-8";
 
 const START_HERE = [
   {
@@ -184,29 +189,23 @@ export default function TalkWithSixPage() {
           </figure>
         </header>
 
-        {/* In the Works and Get Your Take: two frosted-glass boxes over
-            one photograph, side by side from lg and stacked below it.
+        {/* In the Works and Get Your Take, side by side from lg and
+            stacked below it. Both stretch to the taller one, so they
+            always match.
 
-            The photo is decoration (alt=""), so a screen reader goes
-            straight to the two sections. The boxes are frosted glass
-            (GLASS, above): the photo shows through as colour and shape
-            while the text stays readable on every part of it. Both
-            boxes stretch to the taller one, so they always match. */}
-        <div className="relative mt-16 overflow-hidden rounded-3xl bg-ink-soft">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/talk/surf-1600.jpg"
-            srcSet="/talk/surf-1000.jpg 1000w, /talk/surf-1600.jpg 1600w"
-            sizes="(min-width: 68rem) 66rem, 100vw"
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="relative grid gap-5 p-4 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:p-14">
+            They sat on a photograph of the surf until it was taken
+            out. The dark rounded panel went with it: with no photo
+            there was nothing for it to hold, and the inset padding it
+            needed to keep the cards off the photo's edge was only
+            space. The two cards now sit on the page like the rest of
+            it. public/talk/surf-1000.jpg and surf-1600.jpg are no
+            longer referenced by anything. */}
+        <div className="mt-16">
+          <div className="grid gap-5 sm:gap-8 lg:grid-cols-2">
             <section
               id="in-the-works"
               aria-labelledby="in-the-works-title"
-              className={GLASS}
+              className={CARD}
             >
               <h2
                 id="in-the-works-title"
@@ -256,7 +255,7 @@ export default function TalkWithSixPage() {
             <section
               id="have-your-say"
               aria-labelledby="have-your-say-title"
-              className={GLASS}
+              className={CARD}
             >
               <h2
                 id="have-your-say-title"
