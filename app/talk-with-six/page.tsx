@@ -177,12 +177,13 @@ export default function TalkWithSixPage() {
               Arizona. We have flexibility and a welcoming ear.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              I grew up in the Pacific Northwest, then lived in Hawaii. I
-              found my skin preferred natural hydration. When we moved to
-              Cave Creek with our six children, we wanted that ease back:
+              I grew up in the PNW. Then moved to Hawaii. I found my skin
+              preferred natural hydration. We moved to Cave Creek, AZ with
+              our six children. We wanted that ease back:
               something we could use every day that left skin hydrated
               rather than coated and filled with additives just piling up.
-              We, like you, care about what goes on our bodies. So, we made our balm &mdash; and use it daily!
+              We, like you, care about what goes on our bodies! So, we made
+              our balm &mdash; and use it daily.
             </p>
 
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
@@ -366,8 +367,8 @@ export default function TalkWithSixPage() {
               the note at the top of the page. */}
           <div className="measure mt-5">
             <p className="text-xs leading-relaxed text-ink-soft">
-              Questions we didn&apos;t answer? Write to us at <Email />. A real
-              person reads every message.
+              Questions we didn&apos;t answer? Write to us at <Email />. We
+              like getting mail.
             </p>
             <p className="font-marker mt-3 text-sm text-accent">&mdash; SIX</p>
           </div>
