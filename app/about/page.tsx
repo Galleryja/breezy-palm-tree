@@ -52,16 +52,13 @@ export default function AboutPage() {
                 stand behind &mdash; and see the benefit of &mdash; than
                 stack a dozen actives at rates nobody publishes.
               </p>
-              <p>
-                Small batches, so every jar gets made properly. If we ever
-                add to it, it will be because something is genuinely missing
-                &mdash; not because we wanted something new to sell.
-              </p>
+              <p>Small batches, so every jar gets made properly.</p>
               {/* Full ink, where the two paragraphs above are the softer
-                  grey. Two short declaratives after two long arguments
-                  are a close, not a third round of reasoning, and in the
-                  same grey they read as a fragment someone forgot to
-                  finish. The weight marks them as the last word.
+                  grey. Two short declaratives after the argument and the
+                  line about batches are a close, not a third round of
+                  reasoning, and in the same grey they read as a fragment
+                  someone forgot to finish. The weight marks them as the
+                  last word.
 
                   The first of the two is set in Permanent Marker, the
                   felt-tip hand of the hero strapline and Why Tallow's
