@@ -40,7 +40,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(158deg, #e8f6fa 0%, #a5dcec 22%, #5fc0dc 46%, #3aa6cc 62%, #74cadf 80%, #d8f0f7 100%)",
+            "linear-gradient(162deg, #f1f7fa 0%, #d6e9ef 20%, #abd0dc 42%, #8abecf 58%, #a9cfdb 76%, #e7f2f6 100%)",
         }}
       />
 
@@ -48,17 +48,17 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
           inset negatively so no edge of the gradient ever enters the
           frame as the layer drifts. */}
       <div
-        className="absolute -inset-1/3 opacity-55 motion-safe:animate-swell"
+        className="absolute -inset-1/3 opacity-40 motion-safe:animate-swell"
         style={{
           background:
             "radial-gradient(44% 36% at 26% 30%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 60%)",
         }}
       />
       <div
-        className="absolute -inset-1/3 opacity-75 motion-safe:animate-swell-slow"
+        className="absolute -inset-1/3 opacity-60 motion-safe:animate-swell-slow"
         style={{
           background:
-            "radial-gradient(54% 46% at 76% 70%, rgba(32,138,176,0.70) 0%, rgba(32,138,176,0) 68%)",
+            "radial-gradient(58% 50% at 76% 70%, rgba(74,139,163,0.38) 0%, rgba(74,139,163,0) 70%)",
         }}
       />
 
@@ -68,17 +68,17 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
           Twice the height of the frame, travelling three whole periods
           of its own tile. */}
       <div
-        className="absolute inset-x-0 -top-full h-[300%] opacity-45 mix-blend-soft-light motion-safe:animate-roll"
+        className="absolute inset-x-0 -top-full h-[300%] opacity-25 mix-blend-soft-light motion-safe:animate-roll"
         style={{
           background:
-            "repeating-linear-gradient(172deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0.55) 48px, rgba(255,255,255,0.12) 104px, rgba(10,70,100,0.18) 150px, rgba(255,255,255,0) 210px)",
+            "repeating-linear-gradient(172deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0.42) 48px, rgba(255,255,255,0.10) 104px, rgba(42,88,110,0.09) 150px, rgba(255,255,255,0) 210px)",
         }}
       />
 
       {/* Caustics: the bright ribbons sunlight makes on shallow water.
           Six whole periods of a 104deg tile, so the loop closes. */}
       <div
-        className="absolute inset-y-0 -left-1/2 w-[200%] opacity-70 mix-blend-soft-light motion-safe:animate-caustic"
+        className="absolute inset-y-0 -left-1/2 w-[200%] opacity-32 mix-blend-soft-light motion-safe:animate-caustic"
         style={{
           background:
             "repeating-linear-gradient(104deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0.80) 22px, rgba(255,255,255,0) 64px, rgba(255,255,255,0.45) 96px, rgba(255,255,255,0) 150px)",
@@ -90,17 +90,17 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
           Blurred, because the edge of real foam is not a gradient stop,
           and screen-blended so they only ever lighten the water. */}
       <div
-        className="absolute inset-0 opacity-0 mix-blend-screen blur-[2px] motion-safe:animate-surf"
+        className="absolute inset-0 opacity-0 mix-blend-screen blur-[6px] motion-safe:animate-surf"
         style={{
           background:
-            "radial-gradient(62% 9% at 34% 58%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.42) 38%, rgba(255,255,255,0) 72%)",
+            "radial-gradient(92% 5% at 30% 72%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.26) 44%, rgba(255,255,255,0) 78%)",
         }}
       />
       <div
-        className="absolute inset-0 opacity-0 mix-blend-screen blur-[3px] motion-safe:animate-surf-late"
+        className="absolute inset-0 opacity-0 mix-blend-screen blur-[7px] motion-safe:animate-surf-late"
         style={{
           background:
-            "radial-gradient(54% 7% at 68% 31%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.34) 42%, rgba(255,255,255,0) 74%)",
+            "radial-gradient(86% 4% at 66% 22%, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.22) 46%, rgba(255,255,255,0) 80%)",
         }}
       />
 
@@ -111,7 +111,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
           field's own background-size, which is what keeps them
           seamless. */}
       <div
-        className="absolute -inset-1/4 opacity-40 mix-blend-screen blur-[0.4px] motion-safe:animate-spray"
+        className="absolute -inset-1/4 opacity-22 mix-blend-screen blur-[0.4px] motion-safe:animate-spray"
         style={{
           backgroundImage:
             "radial-gradient(circle, rgba(255,255,255,0.75) 0.7px, rgba(255,255,255,0) 1.7px)",
@@ -123,7 +123,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         }}
       />
       <div
-        className="absolute -inset-1/4 opacity-30 mix-blend-screen blur-[0.6px] motion-safe:animate-spray-far"
+        className="absolute -inset-1/4 opacity-16 mix-blend-screen blur-[0.6px] motion-safe:animate-spray-far"
         style={{
           backgroundImage:
             "radial-gradient(circle, rgba(255,255,255,0.6) 0.9px, rgba(255,255,255,0) 2.2px)",
@@ -140,7 +140,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
       <div
         className="absolute -inset-1/4 mix-blend-screen motion-safe:animate-glint"
         style={{
-          opacity: 0.22,
+          opacity: 0.14,
           background:
             "linear-gradient(82deg, rgba(255,255,255,0) 36%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 64%)",
         }}
@@ -152,7 +152,7 @@ export function OceanBackdrop({ className = "" }: { className?: string }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgba(120,143,160,0.34) 0%, rgba(120,143,160,0) 46%)",
+            "linear-gradient(to top, rgba(130,150,164,0.22) 0%, rgba(130,150,164,0) 48%)",
         }}
       />
     </div>

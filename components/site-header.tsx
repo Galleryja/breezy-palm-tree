@@ -102,11 +102,19 @@ export function SiteHeader() {
   /**
    * One row of the panel.
    *
+   * Set in the site's own label voice — Manrope 700, small, uppercase,
+   * tracked — which is what the product cards, the range chips and the
+   * section eyebrows already use. At body size in the body face the
+   * menu was the one piece of the site in nobody's handwriting, which
+   * is what made it read as unfinished.
+   *
+   * min-h-11 is the 44px tap target, so the rows keep their height
+   * while the type inside them gets smaller and the panel tightens.
+   *
    * An indented row sits under the row above it and is set in the
-   * softer ink, but at the same size: the indent and the colour carry
-   * the hierarchy on their own, and dropping the size as well made
-   * Tallow and Roller read as footnotes to Shop rather than as the two
-   * halves of it.
+   * softer ink: the indent and the colour carry the hierarchy on their
+   * own. justify-between puts anything passed as `after`, which is the
+   * bag count, at the right edge rather than trailing the label.
    */
   function Item({
     href,
@@ -127,11 +135,11 @@ export function SiteHeader() {
         role="menuitem"
         aria-current={active ? "page" : undefined}
         onClick={() => setOpen(false)}
-        className={`block py-2.5 pr-4 transition-colors hover:bg-paper-deep focus-visible:bg-paper-deep ${
-          indent ? "pl-9 text-ink-soft" : "pl-4 text-ink"
+        className={`label flex min-h-11 items-center justify-between gap-3 pr-4 text-[11px] uppercase tracking-[0.16em] transition-colors hover:bg-paper-deep focus-visible:bg-paper-deep ${
+          indent ? "pl-8 text-ink-soft" : "pl-4 text-ink"
         } ${active ? "underline underline-offset-4" : ""}`}
       >
-        {label}
+        <span>{label}</span>
         {after}
       </Link>
     );
@@ -221,7 +229,10 @@ export function SiteHeader() {
                 // Right-aligned: the button sits in the right-hand
                 // corner, and at 320px a left-aligned panel would run
                 // off the edge.
-                className="w-56 overflow-hidden rounded-2xl border border-line bg-header py-2 shadow-lg shadow-ink/10"
+                // w-52 rather than w-56: the labels are shorter set in
+                // the label face, and the old width left the right-hand
+                // half of every row empty.
+                className="w-52 overflow-hidden rounded-2xl border border-line bg-header py-1.5 shadow-xl shadow-ink/10"
               >
                 <Item
                   href="/products"
@@ -232,7 +243,7 @@ export function SiteHeader() {
                   <Item key={item.href} {...item} indent />
                 ))}
 
-                <div className="my-2 border-t border-line" />
+                <div className="my-1.5 border-t border-line" />
 
                 <Item
                   href="/about"
@@ -252,8 +263,8 @@ export function SiteHeader() {
                     // Render the count only after hydration, or server
                     // and client markup disagree and React logs a
                     // mismatch.
-                    <span className="label tabular-nums">
-                      {ready && count > 0 ? ` (${count})` : ""}
+                    <span className="tabular-nums text-ink-faint">
+                      {ready && count > 0 ? count : ""}
                     </span>
                   }
                 />
