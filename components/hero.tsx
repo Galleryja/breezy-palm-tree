@@ -184,9 +184,18 @@ export function Hero() {
 
                 It is set in Permanent Marker, the same felt-tip hand
                 as the footer's columns, at the 18px it had in Inter.
-                The headline above it and the "Why tallow?" link below
-                it keep the brand's faces: the hand carries the one
-                sentence, not the block. */}
+                The headline above it and the "Why Six?" link below it
+                keep the brand's faces: the hand carries the one
+                sentence, not the block.
+
+                The link read "Why tallow?" until the About page grew
+                past tallow. It goes to /about, which argues the whole
+                brand — the short list, the small batches, the
+                botanicals — and tallow is only the first section of
+                it. "Why Six?" is what the page actually answers. The
+                About page's own "Why Tallow" heading stays as it is:
+                that section really is about tallow, and it is paired
+                with "Why Botanicals" underneath. */}
             <p className="font-marker text-lg leading-relaxed text-ink-soft">
               Natural ingredients, chosen for what they do. No fillers, no
               synthetic bulk.
@@ -198,7 +207,7 @@ export function Hero() {
               href="/about"
               className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink lg:mt-3"
             >
-              <span className="underline underline-offset-4">Why tallow?</span>
+              <span className="underline underline-offset-4">Why Six?</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
