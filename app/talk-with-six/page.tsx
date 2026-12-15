@@ -183,11 +183,13 @@ export default function TalkWithSixPage() {
                 they make a block long enough that the eye loses its
                 place, and the chips below still say what is on the page.
 
-                Marker is a single-weight face with heavy strokes, so it
-                carries these two short sentences at the paragraph's own
-                size and in full ink, and the story under it stays in the
-                body face where a longer read belongs. */}
-            <p className="font-marker mt-5 text-base leading-relaxed text-ink">
+                Set bold in the body face rather than in the felt-tip
+                hand. Inter is loaded as a variable font with its whole
+                weight axis, so 700 here is a real weight and not a
+                synthesised one. The story under it stays at the regular
+                weight in the softer ink, which is what gives this line
+                the lead. */}
+            <p className="mt-5 text-base font-bold leading-relaxed text-ink">
               Everything we make is made in small batches in Cave Creek,
               Arizona. We have flexibility and a welcoming ear.
             </p>
