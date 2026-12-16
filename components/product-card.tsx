@@ -16,7 +16,11 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="label text-xs uppercase tracking-[0.18em] text-ink-faint">
           {formatLabel(product.format)}
         </p>
-        <h3 className="mt-1 display text-lg leading-snug text-ink">
+        {/* The blend's name in the brand's own blackletter, the same
+            face as the wordmark and as the jar's own label. Cloister
+            Black is drawn small on its body, so 24px here stands at
+            about the height the 18px Manrope did. */}
+        <h3 className="font-cloister mt-1 text-2xl leading-snug text-ink">
           {product.name}
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-ink-soft">

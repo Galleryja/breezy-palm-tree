@@ -145,7 +145,11 @@ export default async function ProductPage({ params }: PageProps) {
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
             {formatLabel(product.format)} · {product.size}
           </p>
-          <h1 className="mt-3 display text-3xl leading-tight text-ink sm:text-4xl">
+          {/* Cloister Black, as on the cards and on the jar. The
+              face is drawn small on its body, so these stand at about
+              the height the 30px and 36px Manrope did. The breadcrumb
+              above keeps the body face: it is a path, not a title. */}
+          <h1 className="font-cloister mt-3 text-[2.75rem] leading-tight text-ink sm:text-[3.25rem]">
             {product.name}
           </h1>
           <p className="mt-3 text-base text-ink-soft">{product.tagline}</p>

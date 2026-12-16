@@ -21,6 +21,22 @@ export const metadata: Metadata = {
  * The ids are load-bearing: components/site-header.tsx links to
  * /products#rollers.
  */
+/**
+ * The banner photograph.
+ *
+ * Client-supplied, and prepared for this slot rather than dropped in
+ * whole: cropped from 4:3 to a 2.41:1 band so the browser is not
+ * throwing most of the frame away, then taken slightly out of focus
+ * with a 3.5px Gaussian blur at full size — enough to stop the
+ * bracts competing with the headline, not so much that the picture
+ * reads as a mistake. Lightened after that: a wide bloom screened
+ * back in, the blacks lifted, the contrast eased, the near-neutral
+ * pixels pulled from warm to the site's own cool white, and the
+ * highlights lifted toward white. The result is filtered sun rather
+ * than the flat midday frame it started as.
+ */
+const BANNER_IMAGE = "/products-banner.jpg";
+
 const CATEGORIES = [
   { id: "balms", label: "Tallow Balm" },
   { id: "rollers", label: "Roller" },
@@ -32,41 +48,90 @@ export default function ProductsPage() {
   const rollers = productsByFormat("roller");
 
   return (
-    <section className="wrap py-16">
-      <header className="measure">
-        <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-          The range
-        </p>
+    <>
+      {/* The page opens on a banner with the heading over it.
 
-        {/* Two lines, the same pairing the home page's headline uses:
-            the statement in display, the follow-on in display-soft at
-            ink-soft. One h1, with the second line inside it, so the
-            page keeps a single heading and a screen reader reads the
-            whole thought rather than a fragment. */}
-        <h1 className="mt-4 display text-4xl leading-tight text-ink">
-          Meet the Lineup.{" "}
-          <span className="display-soft text-ink-soft">Made to work.</span>
-        </h1>
+          Full-bleed: <main> carries no padding, so this sits outside
+          the .wrap cap and the content inside it puts the cap back.
+          It does not pull up under the header the way the home page's
+          hero does — components/site-header.tsx only goes transparent
+          on "/", so here the bar is the white surface it always is and
+          the picture starts beneath it.
 
-        {/* Smaller than the section headings it points at, on purpose:
-            this is a way down the page, not a second headline. Same
-            chip as the row on Talk with Six, so the two pages share
-            one jump-list treatment. min-h-11 keeps every chip at the
-            44px tap floor. */}
-        <nav aria-label="Categories" className="mt-7 flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
-            <a
-              key={c.id}
-              href={`#${c.id}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-line bg-header px-4 label text-xs uppercase tracking-[0.14em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
-            >
-              {c.label}
-            </a>
-          ))}
-        </nav>
-      </header>
+          items-end rather than centred: the type sits on the floor of
+          the picture, where the scrim below is heaviest and where it
+          runs straight into the first section. isolate makes the -z-10
+          on the picture and the scrim local to this section rather
+          than putting them behind the page.
 
-      {/* scroll-mt clears the sticky header. Measured rather than
+          Kept short on purpose, at the client's direction: it is a
+          band carrying a heading, not a hero. The floors are low
+          enough that at most widths the height is simply the type
+          plus its padding, and they only bite on a wide screen where
+          the headline fits on one line. */}
+      <section className="relative isolate flex min-h-[200px] items-end overflow-hidden bg-ink py-8 sm:min-h-[220px] sm:py-9 lg:min-h-[240px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={BANNER_IMAGE}
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_38%]"
+        />
+
+        {/* The veil, not a scrim.
+
+            The photograph is now light: bougainvillea against a
+            bright wall in filtered sun, bloomed and hazed, with the
+            blacks lifted. White type cannot survive on that at any
+            sensible opacity, so the heading is set in the site's own
+            ink instead and this gradient lifts the surface further
+            rather than darkening it. Heaviest at the bottom, where
+            the type sits.
+
+            The stops are measured, not guessed: taken on the real
+            painted glyphs over this surface with the type blanked
+            out, which is the only way to measure a backdrop rather
+            than an antialiased glyph edge. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-white/65 via-white/48 via-60% to-white/28"
+        />
+
+        <header className="wrap w-full">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink">
+            The range
+          </p>
+
+          {/* One line. It was two, with "Made to work." trailing in
+              the softer tone the home page's headline uses, and that
+              second sentence is gone at the client's direction. A step
+              larger than it was on paper: it has a photograph to hold
+              its own against. */}
+          <h1 className="mt-2.5 display text-4xl leading-tight text-ink sm:text-5xl">
+            Meet the Lineup.
+          </h1>
+
+          {/* Smaller than the section headings they point at, on
+              purpose: this is a way down the page, not a second
+              headline. Outlined in ink on a white wash rather than
+              the white-on-dark the home page's Shop button uses: this
+              banner is light, so the pills have to be too. min-h-11
+              keeps every chip at the 44px tap floor. */}
+          <nav aria-label="Categories" className="mt-5 flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => (
+              <a
+                key={c.id}
+                href={`#${c.id}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-ink/35 bg-white/55 px-4 label text-xs uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-paper"
+              >
+                {c.label}
+              </a>
+            ))}
+          </nav>
+        </header>
+      </section>
+
+      <section className="wrap pb-16 pt-14">
+        {/* scroll-mt clears the sticky header. Measured rather than
           assumed: the bar's bottom edge is at 97px on a phone and
           121px from sm up, so the 96px of scroll-mt-24 this carried
           left the heading behind the bar on a desktop. 144px clears
@@ -74,27 +139,27 @@ export default function ProductsPage() {
           below, whose ruled pt-12 pushes them down by 48 of their
           own. Nothing linked to #balms until the category row above
           was added, so the gap had never shown. */}
-      <div id="balms" className="mt-14 scroll-mt-36">
-        <h2 className="display-soft text-3xl text-ink-soft">
-          The Tallow Balm
-        </h2>
-        <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {balms.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+        <div id="balms" className="scroll-mt-36">
+          <h2 className="display-soft text-3xl text-ink-soft">
+            The Tallow Balm
+          </h2>
+          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {balms.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
-        <h2 className="display-soft text-3xl text-ink-soft">The Roller</h2>
-        <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {rollers.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+        <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
+          <h2 className="display-soft text-3xl text-ink-soft">The Roller</h2>
+          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {rollers.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* The third category has no products yet. The chip above still
+        {/* The third category has no products yet. The chip above still
           has to land somewhere, so it lands here and the section says
           what is true: the sets are not made up yet, and here is how
           to be told when they are.
@@ -103,27 +168,28 @@ export default function ProductsPage() {
           mailto, the same route the Coming Soon card on Talk with Six
           takes: a mailto drops the visitor into their own mail app
           with an empty window. The subject rides in the query string. */}
-      <div id="gift-sets" className="rule mt-20 scroll-mt-24 pt-12">
-        <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
-        <div className="measure mt-6">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink">
-            Coming soon
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            We are putting the sets together now &mdash; a balm and its
-            roller, boxed as a pair. Everything in them is already on this
-            page; the box is what is left to make.
-          </p>
-          <Link
-            href={`/contact?subject=${encodeURIComponent(
-              "Tell me when the gift sets are ready",
-            )}`}
-            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
-          >
-            Tell Me When They&apos;re Ready
-          </Link>
+        <div id="gift-sets" className="rule mt-20 scroll-mt-24 pt-12">
+          <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
+          <div className="measure mt-6">
+            <p className="label text-xs uppercase tracking-[0.22em] text-ink">
+              Coming soon
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
+              We are putting the sets together now &mdash; a balm and its
+              roller, boxed as a pair. Everything in them is already on this
+              page; the box is what is left to make.
+            </p>
+            <Link
+              href={`/contact?subject=${encodeURIComponent(
+                "Tell me when the gift sets are ready",
+              )}`}
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+            >
+              Tell Me When They&apos;re Ready
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

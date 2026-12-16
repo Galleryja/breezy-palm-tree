@@ -188,7 +188,7 @@ export function Hero() {
 
                 It is set in Permanent Marker, the same felt-tip hand
                 as the footer's columns, at the 18px it had in Inter.
-                The headline above it and the "Why Six?" link below it
+                The headline above it and the "Why SIX?" link below it
                 keep the brand's faces: the hand carries the one
                 sentence, not the block.
 
@@ -196,7 +196,7 @@ export function Hero() {
                 past tallow. It goes to /about, which argues the whole
                 brand — the short list, the small batches, the
                 botanicals — and tallow is only the first section of
-                it. "Why Six?" is what the page actually answers. The
+                it. "Why SIX?" is what the page actually answers. The
                 About page's own "Why Tallow" heading stays as it is:
                 that section really is about tallow, and it is paired
                 with "Why Botanicals" underneath.
@@ -220,7 +220,7 @@ export function Hero() {
               className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink lg:mt-3"
             >
               <span className="font-cloister text-[22px] leading-none underline underline-offset-4">
-                Why Six?
+                Why SIX?
               </span>
               <span
                 aria-hidden="true"
