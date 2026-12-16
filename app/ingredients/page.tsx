@@ -38,7 +38,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
           <img
             src={ingredient.image}
             alt=""
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+            className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04] xl:aspect-square"
           />
 
           {/* Near-solid rather than glass. A photograph of resin or of
@@ -59,8 +59,10 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
               A sibling of the image, not a child, so the hover scale
               moves the photograph underneath it and leaves the type
               where it is. */}
-          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/60 px-5 py-4 shadow-lg shadow-ink/5 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-6 sm:py-5">
-            <h3 className="display text-xl text-ink">{ingredient.name}</h3>
+          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/60 px-5 py-4 shadow-lg shadow-ink/5 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-6 sm:py-5 xl:px-4 xl:py-3.5">
+            <h3 className="display text-xl text-ink xl:text-base">
+              {ingredient.name}
+            </h3>
 
             {/* ink, not ink-soft. At 60 the plate is see-through
                 enough that the photograph sets the floor, and over the
@@ -68,7 +70,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
                 and fails AA. ink measures 7.23 over the same pixel.
                 The name still reads as the name: it is Manrope 800 at
                 20px against Inter regular at 16. */}
-            <p className="mt-1.5 text-base leading-relaxed text-ink">
+            <p className="mt-1.5 text-base leading-relaxed text-ink xl:mt-1 xl:text-sm">
               {ingredient.summary}
             </p>
           </div>
@@ -231,7 +233,7 @@ export default function IngredientsPage() {
             enough that an entry and the one under it do not run
             together, and items-start keeps a row from stretching its
             shorter entry to match an expanded neighbour. */}
-        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2">
+        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
           {base.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
@@ -246,7 +248,7 @@ export default function IngredientsPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2">
+        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
           {oils.map((i) => (
             <Entry key={i.slug} ingredient={i} />
           ))}
