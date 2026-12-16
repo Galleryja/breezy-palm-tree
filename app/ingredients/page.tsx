@@ -222,7 +222,7 @@ export default function IngredientsPage() {
               why this says lipids rather than complex: they are four
               separate ingredients listed one by one, not a formulated
               blend sold under a name. */}
-          <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
+          <h2 className="rule mt-12 pt-10 display text-4xl leading-tight text-ink">
             The High-Performance Lipids
           </h2>
           {/* A moisturization claim, which is what a cosmetic is allowed
@@ -238,7 +238,7 @@ export default function IngredientsPage() {
               — and loosest on the mango butter. It is not a regulated
               claim, and it says no more than the "skin-like" it
               replaced. */}
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+          <p className="mt-3 text-lg font-bold leading-relaxed text-ink">
             Biomimetic lipids that help support, protect and lock in
             moisture.
           </p>
@@ -256,7 +256,7 @@ export default function IngredientsPage() {
         </div>
 
         <div className="measure">
-          <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
+          <h2 className="rule mt-12 pt-10 display text-4xl leading-tight text-ink">
             The Botanical Essences
           </h2>
           {/* Essences rather than oils, for the same reason the
@@ -267,7 +267,7 @@ export default function IngredientsPage() {
               "Never synthetic" is a real claim and it holds: every
               material in this group is certified organic, which the
               names themselves say. */}
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+          <p className="mt-3 text-lg font-bold leading-relaxed text-ink">
             Pure plant essences picked for their character and natural
             properties. Blended, never loud, and never synthetic.
           </p>
