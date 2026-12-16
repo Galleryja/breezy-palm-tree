@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /**
- * The Quick Skin Quiz form on /talk-with-six.
+ * The Skin Quiz form on /talk-with-six.
  *
  * One question at a time in a small card: tap an answer and the next
  * question slides in, with a bar along the top that fills as you go.
@@ -159,7 +159,7 @@ export function TalkQuestions({
 
   function send() {
     const lines = [
-      `What my skin needs most: ${skin || "(skipped)"}`,
+      `My skin is: ${skin || "(skipped)"}`,
       `The scent I reach for: ${scent || "(skipped)"}`,
       "",
       "What I'm hoping for:",
@@ -231,7 +231,7 @@ export function TalkQuestions({
           <>
             <h3 id={headingId} ref={heading} tabIndex={-1} className={headingClass}>
               {step === 0
-                ? "What does your skin need most?"
+                ? "Your skin is?"
                 : "What kind of scent do you reach for?"}
             </h3>
             <Choices

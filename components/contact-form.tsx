@@ -7,7 +7,7 @@ import { useState, type FormEvent } from "react";
  *
  * It does not post anywhere. The site has no form handler and no mail
  * service — only Stripe — so the form composes the message and opens it
- * in the visitor's own mail app, the same way the Quick Skin Quiz on
+ * in the visitor's own mail app, the same way the Skin Quiz on
  * /talk-with-six does. Nothing is sent until they press send there,
  * which the note under the button says plainly rather than leaving them
  * to guess.

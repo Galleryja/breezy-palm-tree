@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "in-the-works", label: "On the Horizon" },
-  { id: "have-your-say", label: "Quick Skin Quiz" },
+  { id: "have-your-say", label: "Skin Quiz" },
   { id: "questions", label: "FAQ" },
   { id: "start-here", label: "Start Here" },
 ];
@@ -116,7 +116,7 @@ const CLEAN = {
 };
 
 /**
- * On the Horizon and Quick Skin Quiz.
+ * On the Horizon and Skin Quiz.
  *
  * Frosted glass again, now over the drawn water rather than over the
  * photograph that used to be there. The blur has something to blur, so
@@ -215,14 +215,14 @@ export default function TalkWithSixPage() {
 
           {/* The whole bubble is the link, not a word inside it: the
               quote is the invitation, so the invitation is what you
-              press. It jumps to the Quick Skin Quiz, which carries
+              press. It jumps to the Skin Quiz, which carries
               scroll-mt-28 so the sticky header does not land on its
               heading. The border and the dash darken on hover and on
               focus so the card reads as pressable, and the aria-label
               names the destination, which the quote alone does not. */}
           <a
             href="#have-your-say"
-            aria-label="Tell us what your skin needs — take the quick skin quiz"
+            aria-label="Tell us what your skin needs — take the skin quiz"
             className="group block rounded-2xl border border-line bg-header p-8 transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-10"
           >
             <figure>
@@ -262,7 +262,7 @@ export default function TalkWithSixPage() {
       <div className="relative mt-6 -mb-24 overflow-hidden pb-24">
         <OceanBackdrop />
         <div className="wrap relative">
-          {/* On the Horizon and Quick Skin Quiz, side by side from lg
+          {/* On the Horizon and Skin Quiz, side by side from lg
               and stacked below it. Both stretch to the taller one, so
               they always match. The padding is vertical only now: the
               horizontal inset is .wrap's. */}
@@ -333,7 +333,7 @@ export default function TalkWithSixPage() {
                 id="have-your-say-title"
                 className="display text-3xl leading-tight text-ink"
               >
-                Quick Skin Quiz
+                Skin Quiz
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-soft">
                 Three quick questions. Skip any you like. Your answers come
@@ -346,7 +346,7 @@ export default function TalkWithSixPage() {
             </section>
           </div>
 
-          <Section id="questions" title="FAQ" compact>
+          <Section id="questions" title="FAQ" size="compact">
             {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
@@ -452,24 +452,30 @@ export default function TalkWithSixPage() {
             </p>
           </section>
 
-          <Section id="start-here" title="New Here? Start Here" compact>
+          {/* Every line of the card goes up one step with the
+              heading: the number from xs to sm, the title from sm to
+              lg, the sentence under it from xs to sm. Raising the
+              heading alone would have left three cards of fine print
+              under a large title. The padding follows, p-5 to p-6, so
+              the type does not end up crowding the border. */}
+          <Section id="start-here" title="New Here? Start Here" size="mid">
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {START_HERE.map((card, n) => (
                 <li key={card.href}>
                   <Link
                     href={card.href}
-                    className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-ink"
+                    className="flex h-full flex-col rounded-xl border border-line bg-paper-deep p-6 transition-colors hover:border-ink"
                   >
                     <span
                       aria-hidden="true"
-                      className="label text-xs tabular-nums text-accent"
+                      className="label text-sm tabular-nums text-accent"
                     >
                       {String(n + 1).padStart(2, "0")}
                     </span>
-                    <span className="mt-4 text-sm font-medium leading-snug text-ink">
+                    <span className="mt-4 text-lg font-medium leading-snug text-ink">
                       {card.title} &rarr;
                     </span>
-                    <span className="mt-2 text-xs leading-relaxed text-ink-soft">
+                    <span className="mt-2 text-sm leading-relaxed text-ink-soft">
                       {card.body}
                     </span>
                   </Link>
@@ -486,29 +492,35 @@ export default function TalkWithSixPage() {
 function Section({
   id,
   title,
-  compact = false,
+  size = "full",
   children,
 }: {
   id: string;
   title: string;
   /**
-   * A smaller heading, for a section that is a list rather than a
-   * statement. The FAQ is eight rows and a sign-off, and New Here?
-   * Start Here is three cards; at the full 4xl either heading competed
-   * with the page's own h1 and made the list below it look longer than
-   * it is.
+   * How loud the heading is.
+   *
+   * "full" is the page's own h1 size. "compact" is for a section that
+   * is a list rather than a statement: the FAQ is eight rows and a
+   * sign-off, and at the full 4xl its heading competed with the h1 and
+   * made the list below it look longer than it is.
+   *
+   * "mid" sits between the two. New Here? Start Here was compact and
+   * is now a step up at the client's direction: it is the last thing
+   * on the page and the one that sends a first-time reader onward, so
+   * it earns more than a list heading without matching the h1.
    */
-  compact?: boolean;
+  size?: "full" | "mid" | "compact";
   children: ReactNode;
 }) {
+  const sizeClass =
+    size === "compact" ? "text-xl" : size === "mid" ? "text-3xl" : "text-4xl";
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
       <div className="measure">
         <h2
           id={`${id}-title`}
-          className={`rule mt-10 pt-7 display leading-tight text-ink ${
-            compact ? "text-xl" : "text-4xl"
-          }`}
+          className={`rule mt-10 pt-7 display leading-tight text-ink ${sizeClass}`}
         >
           {title}
         </h2>
