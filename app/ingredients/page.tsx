@@ -12,86 +12,81 @@ export const metadata: Metadata = {
     "What each material in the range is, what it is made of, and what is documented about it — written about the ingredients themselves, not about the products.",
 };
 
-function Entry({ ingredient }: { ingredient: Ingredient }) {
-  return (
-    /* No rule between entries any more. Eleven hairlines running down
-       two columns read as a specification sheet; the same eleven
-       entries with air between them read as a page somebody laid out.
-       The grids below carry the spacing instead.
+/**
+ * The photographs are cut to organic shapes rather than to a rectangle
+ * or to a plain circle. Four of them, cycled by position, so a row
+ * never shows the same outline twice and the grid does not look
+ * stamped. Each is a border-radius with its horizontal and vertical
+ * radii given separately, which is what bends a circle off true.
+ *
+ * They are deliberately gentle: the widest and narrowest radius in any
+ * one shape are about 24 points apart, enough to read as hand-cut and
+ * not so much that a jar of balm comes out pear-shaped.
+ */
+const BLOBS = [
+  "62% 38% 47% 53% / 54% 46% 54% 46%",
+  "41% 59% 57% 43% / 48% 56% 44% 52%",
+  "55% 45% 39% 61% / 43% 52% 48% 57%",
+  "47% 53% 61% 39% / 57% 43% 55% 45%",
+];
 
-       The name and the one-line summary sit on the photograph rather
-       than beside it. That means the entry is one object instead of
-       two, and it reads the same at every width: there is no longer a
-       half-page column at sm where a 144px image beside the text left
-       the name and the summary fighting over about 180px. */
+function Entry({ ingredient, index }: { ingredient: Ingredient; index: number }) {
+  return (
+    /* No rule between entries. Eleven hairlines running down the
+       columns read as a specification sheet; the same entries with air
+       between them read as a page somebody laid out. The grids below
+       carry the spacing instead.
+
+       The photograph on top, cut to a blob, and everything written
+       under it. The name and summary used to sit on the picture; off
+       it they are on paper at the page's own body colour, which is one
+       less thing to measure and lets the whole photograph show. */
     <div className="group flex flex-col">
       {ingredient.image ? (
-        /* The wrapper clips the scale, so the photograph grows inside a
-           frame that does not move. motion-safe only: a reader who has
-           asked for less motion gets the still image. It is also the
-           positioning context for the panel below. */
-        <div className="relative overflow-hidden rounded-2xl bg-paper-deep">
-          {/* Decorative: the heading on top of it already names the
-              material, so alt text here would only repeat it to a
-              screen reader. */}
+        /* The wrapper carries the shape and clips to it, so the
+           photograph grows inside an outline that does not move.
+           motion-safe only: a reader who has asked for less motion
+           gets the still image. */
+        <div
+          className="overflow-hidden bg-paper-deep"
+          style={{ borderRadius: BLOBS[index % BLOBS.length] }}
+        >
+          {/* Decorative: the heading below already names the material,
+              so alt text here would only repeat it to a screen
+              reader. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={ingredient.image}
             alt=""
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04] xl:aspect-square"
+            className="aspect-square w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
           />
-
-          {/* Near-solid rather than glass. A photograph of resin or of
-              a cut mango is high-contrast and busy in a way the water
-              on Talk with Six is not, and type at 70 or 80 per cent
-              over it fails AA against the lightest patch somewhere in
-              eleven different images. At 94 per cent the panel reads
-              as a surface the photograph happens to sit behind, and
-              enough of the image shows through to keep it from looking
-              pasted on. 60 was measured, not guessed, against the
-              darkest thing that lands under any plate, which is a
-              vanilla pod. The
-              blur is what makes that work — it stops a hard edge in
-              the photograph reading as a line through the text. White
-              rather than paper, because paper is the page behind the
-              card and the two would merge.
-
-              A sibling of the image, not a child, so the hover scale
-              moves the photograph underneath it and leaves the type
-              where it is. */}
-          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/60 px-5 py-4 shadow-lg shadow-ink/5 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-6 sm:py-5 xl:px-4 xl:py-3.5">
-            <h3 className="display text-xl text-ink xl:text-base">
-              {ingredient.name}
-            </h3>
-
-            {/* ink, not ink-soft. At 60 the plate is see-through
-                enough that the photograph sets the floor, and over the
-                darkest one — the vanilla pods — ink-soft measures 3.68
-                and fails AA. ink measures 7.23 over the same pixel.
-                The name still reads as the name: it is Manrope 800 at
-                20px against Inter regular at 16. */}
-            <p className="mt-1.5 text-base leading-relaxed text-ink xl:mt-1 xl:text-sm">
-              {ingredient.summary}
-            </p>
-          </div>
         </div>
-      ) : (
-        /* No photograph: the same two lines, with nothing to sit on. */
-        <div>
-          <h3 className="display text-xl text-ink">{ingredient.name}</h3>
+      ) : null}
 
-          <p className="mt-1.5 text-base leading-relaxed text-ink-soft">
-            {ingredient.summary}
-          </p>
-        </div>
-      )}
+      {/* The description. Positioning context for the disclosure in its
+          top-right corner, which is why this is relative. */}
+      <div className="relative mt-5 min-w-0">
+        {/* Reserves the corner. Padding would not do: the control is
+            44px tall and overhangs the heading into the first line or
+            two of the summary, and there is no way to pad only the
+            lines that need it. A float is exactly the tool — the text
+            wraps around this box and goes back to full width below
+            it. The control itself is a <summary>, which has to stay
+            inside its own <details> at the foot of the block, so it
+            is positioned over this rather than being it. */}
+        <div aria-hidden="true" className="float-right ml-3 h-11 w-11" />
 
-      <div className="min-w-0 flex-1">
+        <h3 className="display text-lg text-ink">{ingredient.name}</h3>
+
+        <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+          {ingredient.summary}
+        </p>
+
         {/* The blends, as chips, and in the closed entry rather than as
             the last line of the longest hidden block. Which of the
-            three a given oil is in is the one piece of detail a shopper
-            is actually here for, and "In: Floral, Suede" set as a
-            sentence was the most buried thing on the page.
+            blends a given oil is in is the one piece of detail a
+            shopper is actually here for, and "In: Floral, Suede" set
+            as a sentence was the most buried thing on the page.
 
             The four base materials carry an empty usedIn — they are in
             every balm — so only the oils show a row. */}
@@ -113,21 +108,24 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
             comes. Find-in-page reaches inside it too, which matters now
             that the botanical names live here.
 
-            Styled as a pill rather than a blue text link: the page has
-            one real link in it (See the Range) and eleven of these, and
-            when they all looked like links the actual link stopped
-            reading as one.
+            Only the <summary> is pulled into the corner, not the
+            <details> itself, so the body still opens in the flow at the
+            bottom of the entry where it belongs. The element is last in
+            source order for the same reason.
 
             A named group, group/d, because the entry itself is already
             a group for the photograph's hover. The plus turns 45
-            degrees into a cross, and the word under it swaps, so the
-            control says what it will do next either way round. */}
-        <details className="group/d mt-4">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-line px-3 py-1.5 label text-[0.7rem] text-ink-soft transition-colors hover:border-ink-faint/50 hover:text-ink [&::-webkit-details-marker]:hidden">
+            degrees into a cross when it opens. It has no visible label
+            any more, so the name it reads out has to come from
+            somewhere: the sr-only span says which ingredient, which
+            also stops nine controls on the page all announcing
+            "More". */}
+        <details className="group/d">
+          <summary className="absolute right-0 top-0 flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-ink-faint/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent group-open/d:border-ink-faint/50 [&::-webkit-details-marker]:hidden">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="h-3 w-3 shrink-0 transition-transform duration-200 group-open/d:rotate-45"
+              className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-open/d:rotate-45"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.5"
@@ -135,11 +133,12 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
             >
               <path d="M12 5v14M5 12h14" />
             </svg>
-            <span className="group-open/d:hidden">More</span>
-            <span className="hidden group-open/d:inline">Less</span>
+            <span className="sr-only">
+              More about {ingredient.name}
+            </span>
           </summary>
 
-          <p className="mt-4 text-sm italic text-ink-faint">
+          <p className="mt-5 text-sm italic text-ink-faint">
             {ingredient.source}
           </p>
 
@@ -148,7 +147,7 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
           </p>
 
           {/* The properties were four bulleted paragraphs apiece, which
-              over eleven entries is forty-odd hard square markers down
+              over nine entries is thirty-odd hard square markers down
               the page — the look of a datasheet. They are full
               sentences, not list items, so they are set as paragraphs
               and one hairline groups them, instead of a marker
@@ -226,6 +225,23 @@ export default function IngredientsPage() {
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
             The High-Performance Lipids
           </h2>
+          {/* A moisturization claim, which is what a cosmetic is allowed
+              to say and what the disclaimer at the foot of the page
+              already states. "Help support" rather than "repair" or
+              "restore", which would be claims about what the skin does
+              rather than about what the material is.
+
+              Biomimetic is the trade term for a material built like
+              one the skin makes for itself. It is squarely true of two
+              of these — squalane is the stable form of the squalene in
+              sebum, and jojoba is a wax ester as sebum's own waxes are
+              — and loosest on the mango butter. It is not a regulated
+              claim, and it says no more than the "skin-like" it
+              replaced. */}
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            Biomimetic lipids that help support, protect and lock in
+            moisture.
+          </p>
         </div>
 
         {/* Two across from md. The entries no longer carry rules, so the
@@ -233,9 +249,9 @@ export default function IngredientsPage() {
             enough that an entry and the one under it do not run
             together, and items-start keeps a row from stretching its
             shorter entry to match an expanded neighbour. */}
-        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
-          {base.map((i) => (
-            <Entry key={i.slug} ingredient={i} />
+        <div className="mt-8 grid items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6">
+          {base.map((i, n) => (
+            <Entry key={i.slug} ingredient={i} index={n} />
           ))}
         </div>
 
@@ -248,9 +264,9 @@ export default function IngredientsPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid items-start gap-x-12 gap-y-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
-          {oils.map((i) => (
-            <Entry key={i.slug} ingredient={i} />
+        <div className="mt-8 grid items-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6">
+          {oils.map((i, n) => (
+            <Entry key={i.slug} ingredient={i} index={n} />
           ))}
         </div>
 
