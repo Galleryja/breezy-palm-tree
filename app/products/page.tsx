@@ -21,7 +21,7 @@ export default function ProductsPage() {
         {/* The paragraph under this used to explain the shape of the
             range: one base, three blends, each blend as a balm and as a
             roller. It is gone at the client's direction, so the two h2s
-            below ("The Tallow Balm", "The Perfume Roller") and the cards
+            below ("The Tallow Balm", "The Roller") and the cards
             themselves are now the only thing that says what the range
             is. They are named exactly as the home page names them, so a
             reader who arrives from there finds the same two words. */}
@@ -45,7 +45,7 @@ export default function ProductsPage() {
 
       <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
         <h2 className="display-soft text-3xl text-ink-soft">
-          The Perfume Roller
+          The Roller
         </h2>
         <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {rollers.map((product) => (

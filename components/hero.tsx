@@ -199,7 +199,15 @@ export function Hero() {
                 it. "Why Six?" is what the page actually answers. The
                 About page's own "Why Tallow" heading stays as it is:
                 that section really is about tallow, and it is paired
-                with "Why Botanicals" underneath. */}
+                with "Why Botanicals" underneath.
+
+                The link itself is set in Cloister Black, the brand's
+                blackletter, as the Shop button on the picture above
+                now is. The face is drawn small on its body, so 22px
+                stands at about the height the 14px Inter did; the
+                arrow beside it stays in Inter at the link's own size,
+                and leading-none keeps the two on the same centre
+                line. */}
             <p className="font-marker text-lg leading-relaxed text-ink-soft">
               Natural ingredients, chosen for what they do. No fillers, no
               synthetic bulk.
@@ -211,7 +219,9 @@ export function Hero() {
               href="/about"
               className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink lg:mt-3"
             >
-              <span className="underline underline-offset-4">Why Six?</span>
+              <span className="font-cloister text-[22px] leading-none underline underline-offset-4">
+                Why Six?
+              </span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
