@@ -62,10 +62,16 @@ export default function AboutPage() {
 
                   The first of the two is set in Permanent Marker, the
                   felt-tip hand of the hero strapline and Why Tallow's
-                  key phrase, at the paragraph's own size; the second
-                  stays in Inter. */}
+                  key phrase; the second stays in Inter.
+
+                  The marker runs a step above the paragraph, in em so
+                  it tracks whatever size the paragraph takes at any
+                  width. Permanent Marker ships in one weight, so size
+                  and colour are the only levers it has. */}
               <p className="text-ink">
-                <span className="font-marker">Healthy and 100% natural.</span>{" "}
+                <span className="font-marker text-[1.15em]">
+                  Healthy and 100% natural.
+                </span>{" "}
                 Skincare made for the everyday.
               </p>
             </div>

@@ -257,7 +257,7 @@ export default function IngredientsPage() {
 
         <div className="measure">
           <h2 className="rule mt-12 pt-10 display text-4xl leading-tight text-ink">
-            The Botanical Essences
+            The Essences
           </h2>
           {/* Essences rather than oils, for the same reason the
               heading is not "The Essential Oils": two of the five are
