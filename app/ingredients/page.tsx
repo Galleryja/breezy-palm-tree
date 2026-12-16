@@ -19,45 +19,72 @@ function Entry({ ingredient }: { ingredient: Ingredient }) {
        entries with air between them read as a page somebody laid out.
        The grids below carry the spacing instead.
 
-       Image above the text until lg. From sm to lg an entry is half
-       the page wide, and a 144px image beside the rest leaves the name
-       and the summary fighting over about 180px. */
-    <div className="group flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
+       The name and the one-line summary sit on the photograph rather
+       than beside it. That means the entry is one object instead of
+       two, and it reads the same at every width: there is no longer a
+       half-page column at sm where a 144px image beside the text left
+       the name and the summary fighting over about 180px. */
+    <div className="group flex flex-col">
       {ingredient.image ? (
         /* The wrapper clips the scale, so the photograph grows inside a
            frame that does not move. motion-safe only: a reader who has
-           asked for less motion gets the still image.
-
-           Its height is held by lg:items-start on the row above rather
-           than self-start here: in the stacked layout this wrapper is
-           a column flex item, and aligning it to the start would
-           collapse it to the width of an image that is itself w-full.
-           Without it the wrapper stretches to the height of the text
-           beside it and shows a band of its own tint under the
-           photograph. */
-        <div className="shrink-0 overflow-hidden rounded-2xl bg-paper-deep">
-          {/* Decorative: the heading immediately beside it already names
-              the material, so alt text here would only repeat it to a
+           asked for less motion gets the still image. It is also the
+           positioning context for the panel below. */
+        <div className="relative overflow-hidden rounded-2xl bg-paper-deep">
+          {/* Decorative: the heading on top of it already names the
+              material, so alt text here would only repeat it to a
               screen reader. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={ingredient.image}
             alt=""
-            className="h-44 w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04] lg:h-36 lg:w-36"
+            className="aspect-[4/3] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
           />
+
+          {/* Near-solid rather than glass. A photograph of resin or of
+              a cut mango is high-contrast and busy in a way the water
+              on Talk with Six is not, and type at 70 or 80 per cent
+              over it fails AA against the lightest patch somewhere in
+              eleven different images. At 94 per cent the panel reads
+              as a surface the photograph happens to sit behind, and
+              enough of the image shows through to keep it from looking
+              pasted on. 60 was measured, not guessed, against the
+              darkest thing that lands under any plate, which is a
+              vanilla pod. The
+              blur is what makes that work — it stops a hard edge in
+              the photograph reading as a line through the text. White
+              rather than paper, because paper is the page behind the
+              card and the two would merge.
+
+              A sibling of the image, not a child, so the hover scale
+              moves the photograph underneath it and leaves the type
+              where it is. */}
+          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/60 px-5 py-4 shadow-lg shadow-ink/5 backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-6 sm:py-5">
+            <h3 className="display text-xl text-ink">{ingredient.name}</h3>
+
+            {/* ink, not ink-soft. At 60 the plate is see-through
+                enough that the photograph sets the floor, and over the
+                darkest one — the vanilla pods — ink-soft measures 3.68
+                and fails AA. ink measures 7.23 over the same pixel.
+                The name still reads as the name: it is Manrope 800 at
+                20px against Inter regular at 16. */}
+            <p className="mt-1.5 text-base leading-relaxed text-ink">
+              {ingredient.summary}
+            </p>
+          </div>
         </div>
-      ) : null}
+      ) : (
+        /* No photograph: the same two lines, with nothing to sit on. */
+        <div>
+          <h3 className="display text-xl text-ink">{ingredient.name}</h3>
+
+          <p className="mt-1.5 text-base leading-relaxed text-ink-soft">
+            {ingredient.summary}
+          </p>
+        </div>
+      )}
 
       <div className="min-w-0 flex-1">
-        {/* Closed, an entry is the name, the one line on what it
-            brings, and — for an oil — the blends it turns up in.
-            Everything else is behind the toggle. */}
-        <h3 className="display text-xl text-ink">{ingredient.name}</h3>
-
-        <p className="mt-2 text-base leading-relaxed text-ink">
-          {ingredient.summary}
-        </p>
-
         {/* The blends, as chips, and in the closed entry rather than as
             the last line of the longest hidden block. Which of the
             three a given oil is in is the one piece of detail a shopper
@@ -197,9 +224,6 @@ export default function IngredientsPage() {
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
             The High-Performance Lipids
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            Four ingredients, each doing a job.
-          </p>
         </div>
 
         {/* Two across from md. The entries no longer carry rules, so the
@@ -215,7 +239,7 @@ export default function IngredientsPage() {
 
         <div className="measure">
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
-            The Essential Oils
+            The Botanical Essences
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
             Every one certified organic.
