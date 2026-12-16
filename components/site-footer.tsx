@@ -25,7 +25,17 @@ export function SiteFooter() {
           Inter. */}
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 sm:grid-cols-4">
         <div className="col-span-2 sm:col-span-1">
-          <Wordmark className="mark-bold h-12 w-auto text-ink" title="Six" />
+          {/* The wordmark goes home, at the client's direction, the
+              way the one in the header already does. inline-block so
+              the link is the mark's own box and not the width of the
+              column, and the title on the Wordmark gives it its
+              accessible name, so the link needs no label of its own. */}
+          <Link href="/" className="inline-block">
+            <Wordmark
+              className="mark-bold h-12 w-auto text-ink transition-opacity hover:opacity-70"
+              title="Six"
+            />
+          </Link>
           <p className="font-marker mt-3 max-w-xs text-[15px] leading-relaxed text-ink-soft">
             Made properly, from natural elements.
           </p>
