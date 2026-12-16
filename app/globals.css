@@ -363,4 +363,22 @@
     font-family: var(--font-display);
     font-weight: 700;
   }
+
+  /* Cloister Black as live text, for the one-word hero button.
+
+     Everywhere else the blackletter appears it is the Wordmark
+     component, which is traced vector artwork and so cannot fall
+     back. A button has to stay a real link with real text, so this
+     one uses the webfont declared at the top of this file, with
+     UnifrakturMaguntia behind it exactly as components/product-art
+     does.
+
+     The face is drawn small on its body and is nearly all vertical
+     strokes, so it needs both more size and more room between the
+     letters than a sans would at the same nominal px. */
+  .font-cloister {
+    font-family: "Cloister Black", var(--font-blackletter), serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
 }

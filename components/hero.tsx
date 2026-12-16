@@ -94,19 +94,23 @@ export function Hero() {
             centred in the picture a visitor can actually see rather
             than in the panel, which now runs up behind the bar.
 
-            The label is Permanent Marker, the same hand as the
-            strapline and the footer. It replaces the .label utility
-            rather than sitting on top of it: that utility asks for
-            Manrope 700, and this family has only one weight, so the
-            browser would have synthesised a bold. One step up in size
-            (15px, 16px from md, against the 14px it had) covers the
-            weight the bold was carrying. */}
+            The label is the brand's own blackletter, Cloister Black,
+            the same face as the wordmark in the bar above it. One
+            word: the pill is the only button on the picture, so
+            "the range" was saying what the destination already says.
+
+            Cloister Black is drawn small on its body, so 24px here
+            (28 from md) stands at about the height the 15px Permanent
+            Marker did. leading-none keeps the descender of the p from
+            pushing the text off centre in the pill, and the extra
+            tracking in .font-cloister opens up a face that is
+            otherwise a picket fence of vertical strokes. */}
         <div className="absolute inset-0 flex items-center justify-center pt-24 sm:pt-[7.5rem]">
           <Link
             href="/products"
-            className="font-marker rounded-full border border-white/70 bg-ink/40 px-9 py-4 text-[15px] text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-11 md:py-5 md:text-base md:hover:bg-white md:hover:text-ink"
+            className="font-cloister rounded-full border border-white/70 bg-ink/40 px-10 py-3.5 text-2xl leading-none text-white backdrop-blur-sm transition-colors active:bg-white active:text-ink md:px-12 md:py-4 md:text-[28px] md:hover:bg-white md:hover:text-ink"
           >
-            Shop the range
+            Shop
           </Link>
         </div>
 
