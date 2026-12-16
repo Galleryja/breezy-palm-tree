@@ -259,8 +259,12 @@ export default function IngredientsPage() {
           <h2 className="rule mt-12 pt-10 display text-2xl text-ink">
             The Botanical Essences
           </h2>
+          {/* "Never synthetic" is a real claim and it holds: every
+              material in this group is certified organic, which the
+              names themselves say. */}
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            Every one certified organic.
+            Pure plant oils picked for their character and natural
+            properties. Blended, never loud, and never synthetic.
           </p>
         </div>
 

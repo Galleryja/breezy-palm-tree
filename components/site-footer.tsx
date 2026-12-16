@@ -56,11 +56,6 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/ingredients" className="hover:text-ink">
-                Ingredients
-              </Link>
-            </li>
-            <li>
               <Link href="/talk-with-six" className="hover:text-ink">
                 Talk with Six
               </Link>
