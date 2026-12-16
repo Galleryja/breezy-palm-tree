@@ -10,132 +10,134 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <div className="wrap pt-16">
-        {/* The article itself is full-width so the card grid can use it.
-          The prose keeps the reading measure by carrying it on the blocks
-          that hold prose, rather than on the article. */}
-        <article>
-          {/* Two columns from lg, text left and photograph right, the same
-              arrangement the homepage uses for its ingredients band. Below
-              lg the photograph drops under the prose rather than above it:
-              the h1 is what the page is for, and a reader arriving on a
-              phone should land on it, not scroll past a picture to reach
-              it.
+    <article>
+      {/* The page opens on the photograph rather than beside it.
 
-              items-center rather than items-start. The prose column is
-              shorter than the photograph at every width that puts them
-              side by side, so hanging it from the top left an obvious gap
-              under the last line. */}
-          <header className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-            {/* The measure stays on the prose rather than on the header,
-                so the reading line is unchanged on a phone, where this
-                column is the full width of the page. */}
-            <div className="measure">
-              {/* The brand name rather than "Approach". The nav item above
-                  already says Approach, so the eyebrow was repeating the
-                  tab the reader just clicked; the label is uppercased in
-                  CSS, so "Six" here renders as SIX. */}
-              <p className="label text-xs uppercase tracking-[0.22em] text-ink-faint">
-                Six
+          Full-bleed, so this sits at the top level rather than inside
+          a .wrap: <main> carries no padding, a section here runs edge
+          to edge, and the .wrap inside puts the reading column back.
+          It replaces the two-column header the page used to open on,
+          where the picture was a 4:3 card in the right-hand column.
+
+          The photograph is the client's, cropped to a 2.2:1 band and
+          otherwise left alone: it is a dark frame, so unlike the
+          closing band it takes white type over a dark scrim rather
+          than ink over a white veil, and it needs no lightening to
+          carry either.
+
+          The prose keeps the left-hand half, which is open wave face.
+          The surfer sits at about 55% across and stays clear of it. */}
+      <section className="relative isolate flex min-h-[340px] items-center overflow-hidden py-12 sm:min-h-[380px] sm:py-14 lg:min-h-[460px] lg:py-16">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/approach.jpg"
+          alt="A surfer riding down the face of a large breaking wave."
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[58%_54%] lg:object-[50%_50%]"
+        />
+
+        {/* Two scrims, not one. Below lg the type runs the full width
+            of the picture, so the scrim is flat. From lg it sits on
+            the left-hand half only, so it leans that way and the
+            right stays open enough to read as a photograph. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-ink/74 lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/82 via-ink/70 via-55% to-ink/20 lg:block"
+        />
+
+        <div className="wrap">
+          <div className="measure">
+            {/* The brand name rather than "Approach". The nav item above
+                already says Approach, so the eyebrow was repeating the
+                tab the reader just clicked; the label is uppercased in
+                CSS, so "Six" here renders as SIX. */}
+            <p className="label text-xs uppercase tracking-[0.22em] text-white">
+              Six
+            </p>
+            {/* The argument for choosing less leads the page, and Why
+                Tallow follows as the first of the two tile sections. The
+                alternative was keeping Why Tallow as the h1 and putting
+                an h2 above it, which reads wrong to a screen reader. */}
+            <h1 className="mt-4 display text-4xl leading-tight text-white">
+              What We Do
+            </h1>
+
+            {/* White throughout rather than the two greys this prose
+                carried on paper: the picture is dark, so the scrim
+                holds white type and nothing else. */}
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-white">
+              <p>
+                We would rather get a few ingredients in proportions we can
+                stand behind &mdash; and see the benefit of &mdash; than stack a
+                dozen actives at rates nobody publishes.
               </p>
-              {/* The argument for choosing less leads the page, and Why
-                  Tallow follows as the first of the two tile sections. The
-                  alternative was keeping Why Tallow as the h1 and putting
-                  an h2 above it, which reads wrong to a screen reader. */}
-              <h1 className="mt-4 display text-4xl leading-tight text-ink">
-                What We Do
-              </h1>
+              <p>Small batches, so every jar gets made properly.</p>
+              {/* The close. The first of its two sentences is set in
+                  Permanent Marker, the felt-tip hand of the hero
+                  strapline and Why Tallow's key phrase; the second
+                  stays in Inter.
 
-              <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
-                <p>
-                  We would rather get a few ingredients in proportions we can
-                  stand behind &mdash; and see the benefit of &mdash; than stack
-                  a dozen actives at rates nobody publishes.
-                </p>
-                <p>Small batches, so every jar gets made properly.</p>
-                {/* Full ink, where the two paragraphs above are the softer
-                    grey. Two short declaratives after the argument and the
-                    line about batches are a close, not a third round of
-                    reasoning, and in the same grey they read as a fragment
-                    someone forgot to finish. The weight marks them as the
-                    last word.
-
-                    The first of the two is set in Permanent Marker, the
-                    felt-tip hand of the hero strapline and Why Tallow's
-                    key phrase; the second stays in Inter.
-
-                    The marker runs a step above the paragraph, in em so
-                    it tracks whatever size the paragraph takes at any
-                    width. Permanent Marker ships in one weight, so size
-                    and colour are the only levers it has. */}
-                <p className="text-ink">
-                  <span className="font-marker text-[1.15em]">
-                    Healthy and 100% natural.
-                  </span>{" "}
-                  Skincare made for the everyday.
-                </p>
-              </div>
+                  The marker runs a step above the paragraph, in em so
+                  it tracks whatever size the paragraph takes at any
+                  width. Permanent Marker ships in one weight, so size
+                  and colour are the only levers it has. */}
+              <p>
+                <span className="font-marker text-[1.15em]">
+                  Healthy and 100% natural.
+                </span>{" "}
+                Skincare made for the everyday.
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* 4:3, trimmed from a portrait frame rather than letting
-                object-cover choose where to cut: the crop keeps the
-                hills and the tree line across the top and sets the pair
-                on the board in the lower third.
-
-                The alt text describes what is in the frame without
-                naming anyone: it is a photograph of real people, and a
-                caption is not the place to identify them. */}
-            <div className="overflow-hidden rounded-2xl border border-line">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/approach.jpg"
-                alt="An adult and a small child sitting together on a longboard in a calm bay, green hills and a tree line behind them."
-                className="aspect-[4/3] w-full object-cover object-center"
-              />
-            </div>
-          </header>
-
-          {/* Set at the h1's size, not the 2xl the prose headings below use.
+      <div className="wrap pt-14">
+        {/* Set at the h1's size, not the 2xl the prose headings below use.
               Why Tallow and Why Botanicals are the page's two tile sections
               and read as a pair; the headings after them are subsections of
               the argument, so they stay smaller. */}
-          <div className="measure">
-            <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
-              Why Tallow
-            </h2>
-            {/* The one phrase that says what the brand stands for is set in
+        {/* No rule above this one, where Why Botanicals below keeps
+              its own: the photographic band is the separation here, and
+              a line under it read as a second one. */}
+        <div className="measure">
+          <h2 className="display text-4xl leading-tight text-ink">
+            Why Tallow
+          </h2>
+          {/* The one phrase that says what the brand stands for is set in
                 Permanent Marker, the felt-tip hand of the hero strapline and
                 the footer, at the paragraph's own size. The rest of the
                 paragraph stays in Inter, so the hand picks out the phrase
                 rather than taking over the block. */}
-            <p className="mt-6 text-base leading-relaxed text-ink-soft">
-              People are tired of cheap, mass-produced bases and chemically
-              derived fragrance. They&apos;re choosing natural{" "}
-              <span className="font-marker">
-                ingredients that benefit skin not mask it
-              </span>
-              . Tallow has been used for centuries and is making a comeback.
-              Here is what it actually does.
-            </p>
-          </div>
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
+            People are tired of cheap, mass-produced bases and chemically
+            derived fragrance. They&apos;re choosing natural{" "}
+            <span className="font-marker">
+              ingredients that benefit skin not mask it
+            </span>
+            . Tallow has been used for centuries and is making a comeback. Here
+            is what it actually does.
+          </p>
+        </div>
 
-          <Tiles items={WHY_TALLOW} />
+        <Tiles items={WHY_TALLOW} />
 
-          <div className="measure">
-            <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
-              Why Botanicals
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-ink-soft">
-              Tallow is what it&apos;s built on. The rest of the jar is
-              botanicals. Each one there for a reason, not to pad a label out or
-              added to sound clinical but too small to make an impact. Four
-              ingredients, all of them working.
-            </p>
-          </div>
+        <div className="measure">
+          <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
+            Why Botanicals
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
+            Tallow is what it&apos;s built on. The rest of the jar is
+            botanicals. Each one there for a reason, not to pad a label out or
+            added to sound clinical but too small to make an impact. Four
+            ingredients, all of them working.
+          </p>
+        </div>
 
-          <Tiles items={WHY_BOTANICALS} />
-        </article>
+        <Tiles items={WHY_BOTANICALS} />
       </div>
 
       {/* The closing band.
@@ -215,7 +217,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </>
+    </article>
   );
 }
 

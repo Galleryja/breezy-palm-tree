@@ -61,9 +61,7 @@ export default function HomePage() {
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         {/* Matching The Tallow Balm above, and The Roller on
             /products, which is set the same way. */}
-        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
-          The Roller
-        </h2>
+        <h2 className="display-soft mb-5 text-3xl text-ink-soft">The Roller</h2>
 
         {/* The same treatment as the balms, and for the same reason:
             the paragraph that used to sit here made these five claims
@@ -111,7 +109,7 @@ export default function HomePage() {
             },
             {
               title: "Made Fresh",
-              body: "Small batches, Cave Creek, Arizona. Sinks in, never sits. Will not clog pores. Safe for sensitive skin.",
+              body: "Small batches, Cave Creek, Arizona. Sinks in, never sits. Safe for sensitive skin.",
             },
           ].map((item) => (
             <div

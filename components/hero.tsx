@@ -219,8 +219,18 @@ export function Hero() {
               href="/about"
               className="group mt-5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-ink lg:mt-3"
             >
-              <span className="font-cloister text-[22px] leading-none underline underline-offset-4">
-                Why SIX?
+              {/* Two faces in one link, at the client's direction:
+                  "Why" in Permanent Marker, the felt-tip hand the
+                  strapline and the paragraph above use, and SIX left
+                  in Cloister Black, the brand's own blackletter. The
+                  sizes are set to match optically rather than
+                  numerically — Cloister Black is drawn small on its
+                  body, so 22px there stands at about the height 15px
+                  of Permanent Marker does — and the underline is
+                  carried by the wrapper so it runs under both. */}
+              <span className="inline-flex items-baseline gap-1.5 leading-none underline underline-offset-4">
+                <span className="font-marker text-[15px]">Why</span>
+                <span className="font-cloister text-[22px]">SIX?</span>
               </span>
               <span
                 aria-hidden="true"
