@@ -199,18 +199,18 @@ export default function IngredientsPage() {
             What&apos;s In It?
           </h1>
 
-          {/* The first sentence is set in Permanent Marker, the felt-tip
-              hand of the hero strapline, the About page's key phrases and
-              the footer, at the paragraph's own size. It is the sentence
-              that says what the page is for; the two after it are the
-              detail, and they stay in Inter so the hand picks out the
-              opening rather than taking the block. */}
-          <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            <span className="font-marker text-ink">
-              Every ingredient we use: what it is and what it does.
-            </span>{" "}
-            Some have been used for centuries. Many have been studied in
-            the lab.
+          {/* Client-written, and it replaces the three sentences this
+              block opened on. The first line keeps Permanent Marker,
+              the felt-tip hand of the hero strapline, the About page's
+              key phrases and the footer: it is the line that says what
+              the page is for. The second stays in Inter, so the hand
+              picks out the opening rather than taking the block. */}
+          <p className="font-marker mt-6 text-base leading-relaxed text-ink">
+            Discover the ingredients behind our formulas
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            Time-tested and research-backed: every ingredient we use, what
+            it is and what it does for your skin.
           </p>
 
           {/* Lipids, not actives: "active" is a term of art for an

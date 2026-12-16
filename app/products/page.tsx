@@ -151,7 +151,7 @@ export default function ProductsPage() {
             </h2>
             {/* Client-written. */}
             <p className="text-base leading-relaxed text-ink-soft">
-              The dreamy daily whip that helps hydrate, smooth and nourish.
+              A dreamy daily whip that helps hydrate, smooth, and nourish.
             </p>
           </div>
           <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
