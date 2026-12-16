@@ -95,7 +95,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="wrap pt-14">
+      {/* Tight to the band above, at the client's direction: the
+          picture is the separation, so Why Tallow sits close under it
+          rather than a rule's worth of paper away. */}
+      <div className="wrap pt-7">
         {/* Set at the h1's size, not the 2xl the prose headings below use.
               Why Tallow and Why Botanicals are the page's two tile sections
               and read as a pair; the headings after them are subsections of
@@ -127,7 +130,12 @@ export default function AboutPage() {
         <Tiles items={WHY_TALLOW} />
 
         <div className="measure">
-          <h2 className="mt-14 display text-4xl leading-tight text-ink">
+          {/* Closer to the tiles above it than the 14 it carried, at
+              the client's direction. It still sits further from them
+              than they sit from Why Tallow, so the heading reads as
+              starting a section rather than captioning the row it
+              follows. */}
+          <h2 className="mt-9 display text-4xl leading-tight text-ink">
             Why Botanicals
           </h2>
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
@@ -158,7 +166,11 @@ export default function AboutPage() {
           sunlight actually lands, and the highlights themselves lifted
           toward white. The foam carries the type; the veil below does
           the rest. */}
-      <section className="relative isolate mt-16 overflow-hidden py-16 sm:py-20">
+      {/* -mb-24 cancels the footer's own mt-24 so the photograph runs
+          straight into it, at the client's direction. The margin stays
+          on components/site-footer.tsx for every other page, which
+          ends on paper and wants the air. */}
+      <section className="relative isolate -mb-24 mt-16 overflow-hidden py-16 sm:py-20">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/short-list.jpg"
