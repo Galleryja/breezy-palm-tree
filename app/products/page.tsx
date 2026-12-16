@@ -140,9 +140,20 @@ export default function ProductsPage() {
           own. Nothing linked to #balms until the category row above
           was added, so the gap had never shown. */}
         <div id="balms" className="scroll-mt-36">
-          <h2 className="display-soft text-3xl text-ink-soft">
-            The Tallow Balm
-          </h2>
+          {/* The line sits beside the heading from sm up and drops
+              under it on a phone, where 3xl plus a sentence does not
+              fit on one line. Baseline-aligned rather than centred, so
+              the sentence sits on the heading's own baseline instead
+              of floating in the middle of its cap height. */}
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
+            <h2 className="display-soft text-3xl text-ink-soft">
+              The Tallow Balm
+            </h2>
+            {/* Client-written. */}
+            <p className="text-base leading-relaxed text-ink-soft">
+              The dreamy daily whip that helps hydrate, smooth and nourish.
+            </p>
+          </div>
           <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {balms.map((product) => (
               <ProductCard key={product.slug} product={product} />

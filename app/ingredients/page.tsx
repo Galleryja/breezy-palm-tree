@@ -264,12 +264,11 @@ export default function IngredientsPage() {
               not oils. Jasmine is an absolute and vanilla is a CO2
               extract. Essences covers all five exactly.
 
-              "Never synthetic" is a real claim and it holds: every
-              material in this group is certified organic, which the
-              names themselves say. */}
+              Client-written, and shorter than the line it replaces,
+              which ran to two sentences. That line carried the site's
+              only "never synthetic" claim; nothing else says it now. */}
           <p className="mt-3 text-lg font-bold leading-relaxed text-ink">
-            Pure plant essences picked for their character and natural
-            properties. Blended, never loud, and never synthetic.
+            Pure plant essences that power our blends.
           </p>
         </div>
 
