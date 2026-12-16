@@ -346,34 +346,7 @@ export default function TalkWithSixPage() {
             </section>
           </div>
 
-          {/* The story, under the two cards rather than in the header.
-              Headed by the mark itself: the wordmark is frozen vector
-              artwork traced from CloisterBlack.ttf, so this is the real
-              Cloister Black and cannot fall back to another face. Its
-              own aria-label gives the heading its accessible name, so a
-              screen reader reads this as a heading called Six.
-
-              On a frosted surface, like the sign-off below it: measured
-              against the water, prose at ink-soft does not clear AA, and
-              this is the longest read on the page. */}
-          <section
-            aria-labelledby="six-story-title"
-            className="measure mt-10 rounded-2xl border border-white/60 bg-white/68 px-6 py-7 backdrop-blur-xl sm:px-8 sm:py-9"
-          >
-            <h2 id="six-story-title">
-              <Wordmark className="mark-bold h-10 w-auto text-ink" />
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-ink-soft">
-              I grew up in the PNW. Then moved to Hawaii. I found my skin
-              preferred natural hydration. We moved to Cave Creek, AZ with our
-              six children. We wanted that ease back: something we could use
-              every day that left skin hydrated rather than coated and filled
-              with additives just piling up. We, like you, care about what goes
-              on our bodies! So, we made our balm &mdash; and use it daily.
-            </p>
-          </section>
-
-          <Section id="questions" title="Questions" compact>
+          <Section id="questions" title="FAQ" compact>
             {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
               They share name="faq", so opening one closes whichever was
@@ -452,6 +425,33 @@ export default function TalkWithSixPage() {
             </div>
           </Section>
 
+          {/* The story, between the FAQ and Start Here.
+              Headed by the mark itself: the wordmark is frozen vector
+              artwork traced from CloisterBlack.ttf, so this is the real
+              Cloister Black and cannot fall back to another face. Its
+              own aria-label gives the heading its accessible name, so a
+              screen reader reads this as a heading called Six.
+
+              On a frosted surface, like the FAQ sign-off just above
+              it: measured against the water, prose at ink-soft does not
+              clear AA, and this is the longest read on the page. */}
+          <section
+            aria-labelledby="six-story-title"
+            className="measure mt-14 rounded-2xl border border-white/60 bg-white/68 px-6 py-7 backdrop-blur-xl sm:px-8 sm:py-9"
+          >
+            <h2 id="six-story-title">
+              <Wordmark className="mark-bold h-10 w-auto text-ink" />
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              I grew up in the PNW. Then moved to Hawaii. I found my skin
+              preferred natural hydration. We moved to Cave Creek, AZ with our
+              six children. We wanted that ease back: something we could use
+              every day that left skin hydrated rather than coated and filled
+              with additives just piling up. We, like you, care about what goes
+              on our bodies! So, we made our balm &mdash; and use it daily.
+            </p>
+          </section>
+
           <Section id="start-here" title="New Here? Start Here" compact>
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {START_HERE.map((card, n) => (
@@ -493,7 +493,7 @@ function Section({
   title: string;
   /**
    * A smaller heading, for a section that is a list rather than a
-   * statement. Questions is eight rows and a sign-off, and New Here?
+   * statement. The FAQ is eight rows and a sign-off, and New Here?
    * Start Here is three cards; at the full 4xl either heading competed
    * with the page's own h1 and made the list below it look longer than
    * it is.
