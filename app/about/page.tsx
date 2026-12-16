@@ -27,7 +27,7 @@ export default function AboutPage() {
 
           The prose keeps the left-hand half, which is open wave face.
           The surfer sits at about 55% across and stays clear of it. */}
-      <section className="relative isolate flex min-h-[340px] items-center overflow-hidden py-12 sm:min-h-[380px] sm:py-14 lg:min-h-[460px] lg:py-16">
+      <section className="relative isolate flex min-h-[280px] items-center overflow-hidden py-10 sm:min-h-[300px] sm:py-11 lg:min-h-[340px] lg:py-12">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/approach.jpg"
@@ -100,9 +100,10 @@ export default function AboutPage() {
               Why Tallow and Why Botanicals are the page's two tile sections
               and read as a pair; the headings after them are subsections of
               the argument, so they stay smaller. */}
-        {/* No rule above this one, where Why Botanicals below keeps
-              its own: the photographic band is the separation here, and
-              a line under it read as a second one. */}
+        {/* No rules above either of the two tile sections, at the
+            client's direction. The band separates this one, the tiles
+            above Why Botanicals separate that one, and a line on top
+            of either read as a second separation. */}
         <div className="measure">
           <h2 className="display text-4xl leading-tight text-ink">
             Why Tallow
@@ -126,7 +127,7 @@ export default function AboutPage() {
         <Tiles items={WHY_TALLOW} />
 
         <div className="measure">
-          <h2 className="rule mt-14 pt-12 display text-4xl leading-tight text-ink">
+          <h2 className="mt-14 display text-4xl leading-tight text-ink">
             Why Botanicals
           </h2>
           <p className="mt-6 text-base leading-relaxed text-ink-soft">
