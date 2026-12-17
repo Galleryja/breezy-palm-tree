@@ -429,46 +429,50 @@ const ALL_PRODUCTS: Product[] = [
  * ("helping dry, weathered skin feel comfortable again") rather than a claim
  * to treat anything.
  */
+/* The four points under Why Tallow on /about, and the four under Why
+   Botanicals. Client copy, rewritten against the About page preview:
+   shorter than the paragraphs these carried before, because the new
+   layout stands them beside the heading rather than under it, in a
+   two-by-two that wants a card the eye takes in at once.
+
+   The botanicals titles are the ingredients themselves now, where they
+   used to be the benefit -- the benefit is the body. That is the
+   client's call: the list is short enough to name. */
 export const WHY_TALLOW: { title: string; body: string }[] = [
   {
-    title: "Leaves skin visibly smoother, softer and more supple",
-    body: "Tallow's fatty acids resemble those in skin's natural oils, so it melts in easily and softens skin without a heavy, greasy feel.",
+    title: "Works like your skin's own oils",
+    body: "Its fats closely resemble the ones your skin makes, so it melts in and softens without feeling greasy.",
   },
   {
-    title: "Locks in moisture",
-    body: "Rich in stearic, oleic, and palmitic acids, tallow forms a soft layer that holds moisture in, helping dry, weathered skin feel comfortable again.",
+    title: "Helps hold moisture in",
+    body: "Its fatty acids help seal in moisture and support your skin's natural barrier.",
   },
   {
-    title: "Naturally contains fat-soluble vitamins",
-    body: "Grass-fed tallow carries vitamins A, D, E, and K, nutrients that come from the fresh grass the cattle eat.",
+    title: "Vitamins your skin knows",
+    body: "Grass-fed tallow naturally contains fat-soluble vitamins A, D, E and K.",
   },
   {
-    title: "Gentle and nourishing",
-    body: "Grass-fed tallow naturally contains conjugated linoleic acid (CLA) and palmitoleic acid, giving it a rich, nourishing feel that suits dry and sensitive skin.",
+    title: "Comforting for dry skin",
+    body: "It's rich in CLA and palmitoleic acid, especially comforting for dry or sensitive skin.",
   },
 ];
 
-/**
- * The other three quarters of the jar. WHY_TALLOW argues for the fat; this
- * says what is whipped into it and why each one is there. Every claim here
- * is a restatement of BALM_BASE_NOTES above, so the two cannot drift.
- */
 export const WHY_BOTANICALS: { title: string; body: string }[] = [
   {
-    title: "Moisture that lasts",
-    body: "Organic mango butter, pressed from the seed and rich in vitamin E. Velvety, slow to fade.",
+    title: "Organic mango butter",
+    body: "Rich, lasting softness, with natural vitamin E.",
   },
   {
-    title: "Lightweight",
-    body: "Organic jojoba \u2014 nothing in the plant world comes nearer to skin's own oils. It sinks in easily and finishes silky.",
+    title: "Organic jojoba",
+    body: "A light feel that absorbs easily.",
   },
   {
-    title: "Healthier-looking skin",
-    body: "Squalane, from olives \u2014 something skin already makes, but we lose with age. Light and non-comedogenic, it suits dry, sensitive, combination and acne-prone skin.",
+    title: "Olive-derived squalane",
+    body: "A silky, weightless finish.",
   },
   {
-    title: "Wholesome by nature",
-    body: "Every oil in the three blends is certified organic. No synthetic fragrance \u2014 just plants, supporting well-being. Chosen for how it behaves on skin as much as how it smells.",
+    title: "Scented with intention",
+    body: "Every essential oil in our blends is certified organic. Never synthetic fragrance.",
   },
 ];
 
