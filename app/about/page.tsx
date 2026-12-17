@@ -38,9 +38,10 @@ export default function AboutPage() {
           </h1>
           <p className="measure mt-5 text-lg leading-relaxed text-ink-soft">
             Most skincare leans on long lists of actives at amounts you never
-            see. We go the other way: a few ingredients, in well-chosen amounts,
-            made by hand in small batches in Cave Creek, Arizona. Natural,
-            everyday skincare, made to work.
+            see. We go the other way: a few quality ingredients, in well-chosen
+            amounts, made by hand in small batches in Cave Creek, Arizona.
+            Nothing mass-produced, nothing added just to look good on a label.
+            Natural, everyday skincare, made to work with your skin.
           </p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
