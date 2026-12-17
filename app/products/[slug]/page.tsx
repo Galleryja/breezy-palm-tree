@@ -318,17 +318,6 @@ export default async function ProductPage({ params }: PageProps) {
               </Panel>
             ) : null}
 
-            <Panel title="How to Use">
-              <p className="text-sm leading-relaxed text-ink-soft">
-                {product.howToUse}
-              </p>
-              {product.format !== "roller" ? (
-                <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-                  {WARM_JAR_NOTE}
-                </p>
-              ) : null}
-            </Panel>
-
             <Panel title="Ingredients">
               <p className="text-sm leading-relaxed text-ink-soft">
                 {product.ingredients}
@@ -336,6 +325,27 @@ export default async function ProductPage({ params }: PageProps) {
               {product.allergens ? (
                 <p className="mt-3 text-xs leading-relaxed text-ink-faint">
                   {product.allergens}
+                </p>
+              ) : null}
+            </Panel>
+
+            {/* Last of the four, at the client's direction: the reader
+                who opens a product page is still deciding, and what is
+                in it comes before how to put it on. */}
+            <Panel title="How to Use">
+              {/* The copy carries its own paragraph breaks. A roller's
+                  is one line and splits to one paragraph. */}
+              {product.howToUse.split("\n").map((para) => (
+                <p
+                  key={para}
+                  className="text-sm leading-relaxed text-ink-soft [&+p]:mt-3"
+                >
+                  {para}
+                </p>
+              ))}
+              {product.format !== "roller" ? (
+                <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
+                  {WARM_JAR_NOTE}
                 </p>
               ) : null}
             </Panel>

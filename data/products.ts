@@ -159,6 +159,17 @@ export const ROLLER_PHOTO = "/products/roller-bottle.jpg";
  *
  * Balms only. A roller is oil and has nothing to melt.
  */
+/**
+ * How to Use, on every whipped tallow page. Client copy, and the same
+ * on all three: it replaced three per-blend variants that each carried
+ * a sentence of their own. The newline is a paragraph break -- the
+ * panel splits on it.
+ */
+export const BALM_HOW_TO_USE =
+  "Small amount. Warm it between your fingers. Press into clean, damp " +
+  "skin. Face, hands, elbows, anywhere dry.\n" +
+  "Patch test first.";
+
 export const WARM_JAR_NOTE =
   "If your jar arrives warm or hot from transit, cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected.";
 
@@ -281,8 +292,7 @@ const ALL_PRODUCTS: Product[] = [
     ingredients: `${TALLOW_BASE}, organic jasmine absolute (Jasminum Grandiflorum), organic ylang ylang oil (Cananga Odorata), organic vanilla CO2 extract (Vanilla Planifolia).`,
     allergens:
       "Contains benzyl benzoate, benzyl salicylate, linalool, farnesol, geraniol and isoeugenol, occurring naturally in the essential oils.",
-    howToUse:
-      "A little goes a long way. Warm a small amount between your fingers, then press into damp skin — straight out of the shower is best, while there is still water to seal in. Face, hands, elbows, anywhere dry. Patch test on a small area before first use.",
+    howToUse: BALM_HOW_TO_USE,
     swatch: ["#f7f3ec", "#b9a07f"],
     bestFor: "All skin and anyone drawn to florals",
   },
@@ -316,8 +326,7 @@ const ALL_PRODUCTS: Product[] = [
     ],
     ingredients: `${TALLOW_BASE}, organic frankincense oil (Boswellia Carterii), organic myrrh oil (Commiphora Myrrha).`,
     allergens: "Contains limonene, occurring naturally in the essential oils.",
-    howToUse:
-      "A little goes a long way. Warm a small amount between your fingers, then press into damp skin. Best straight after a shower. The scent settles and deepens over the first half hour rather than announcing itself. Patch test on a small area before first use.",
+    howToUse: BALM_HOW_TO_USE,
     swatch: ["#f2eee7", "#8a7358"],
     bestFor: "All skin and anyone who likes incense and resin",
   },
@@ -349,8 +358,7 @@ const ALL_PRODUCTS: Product[] = [
     ingredients: `${TALLOW_BASE}, organic neroli oil (Citrus Aurantium Amara flower), organic petitgrain oil (Citrus Aurantium Amara leaf).`,
     allergens:
       "Contains linalool, limonene, geraniol and citral, occurring naturally in the essential oils.",
-    howToUse:
-      "A little goes a long way. Warm a small amount between your fingers, then press into damp skin. Neither oil in this blend is phototoxic, so unlike lemon or bergamot it is fine to wear in daylight. Patch test on a small area before first use.",
+    howToUse: BALM_HOW_TO_USE,
     swatch: ["#f6f4e9", "#a8a56d"],
     bestFor: "All skin and anyone who wants scent kept light",
   },
