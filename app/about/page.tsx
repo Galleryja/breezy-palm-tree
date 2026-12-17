@@ -90,8 +90,8 @@ export default function AboutPage() {
             </h2>
             <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-paper/85">
               Six is made in Cave Creek, Arizona, where the air is dry, the sun
-              is strong and skin feels it every day. Every batch is small and
-              used to elevate your daily routine.
+              is strong and skin feels it. Every batch is small. Gentle enough
+              for every day, and made to be reached for.
             </p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
