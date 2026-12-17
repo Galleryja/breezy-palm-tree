@@ -14,19 +14,47 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* One section for the whole line-up, where there used to be two.
+      {/* One band for the whole line-up, where there used to be two,
+          and flush under the photograph rather than inside the section
+          below it.
 
-          The page showed The Whip over its band and its cards, then The
-          Perfume Oil over its band and its cards. With two blends on
-          sale that was the same jar twice and the same bottle twice,
-          four cards saying the range is larger than it is. It is now one
-          heading, one band, and one card per thing Six makes, at the
-          client's direction and after their own layout.
+          The page showed The Whip over its own band and its cards,
+          then The Perfume Oil over its band and its cards. With two
+          blends on sale that was the same jar twice and the same
+          bottle twice. It is now one band, one heading, and one card
+          per thing Six makes, at the client's direction and after
+          their own layout. The balm's six phrases run into the oil's
+          five, in that order, and the duration is set from the width
+          of the track they make together.
 
-          The two bands merged with the sections: the balm's six phrases
-          run into the oil's five, in that order, and the duration below
-          is set from the width of the track they make together. */}
-      <section className="wrap rule pb-14 pt-8 md:pt-10">
+          It is the join between the hero and the range: the picture
+          ends, the claims run across the full width, and the heading
+          starts under them. That is also why the section below has
+          lost its rule — the band is the separation now, and a
+          hairline under it read as a second one. */}
+      <BenefitsBand
+        items={[
+          "Whipped, Cloud-like",
+          "Works with your skin",
+          "Helps lock in moisture",
+          "Leaves skin soft and visibly supple",
+          "Radiant skin",
+          "Provides barrier support",
+          "100% Natural",
+          "Organic jojoba base",
+          "Uplifting and balancing",
+          "Subtle rather than loud",
+          "Healthy plant properties that support skin",
+        ]}
+        summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Radiant skin. Provides barrier support. 100% natural. Organic jojoba base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
+        /* Set from the measured track, as the two bands it replaces
+             were: the width in pixels over 88, which is 44 pixels a
+             second once the track is halved. */
+        seconds={65}
+        flush
+      />
+
+      <section className="wrap pb-14 pt-8 md:pt-10">
         {/* Heading and line on one row, the line out at the right, as
             the client's own layout has them. Baselines rather than
             boxes: the small type sits on the heading's baseline
@@ -45,29 +73,6 @@ export default function HomePage() {
           <p className="text-base leading-relaxed text-ink-soft">
             Elevated skincare for every day.
           </p>
-        </div>
-
-        <div className="mt-6">
-          <BenefitsBand
-            items={[
-              "Whipped, Cloud-like",
-              "Works with your skin",
-              "Helps lock in moisture",
-              "Leaves skin soft and visibly supple",
-              "Radiant skin",
-              "Provides barrier support",
-              "100% Natural",
-              "Organic jojoba base",
-              "Uplifting and balancing",
-              "Subtle rather than loud",
-              "Healthy plant properties that support skin",
-            ]}
-            summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Radiant skin. Provides barrier support. 100% natural. Organic jojoba base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
-            /* Set from the measured track, as the two bands it replaces
-               were: the width in pixels over 88, which is 44 pixels a
-               second once the track is halved. */
-            seconds={65}
-          />
         </div>
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

@@ -27,6 +27,7 @@ export function BenefitsBand({
   items,
   summary,
   seconds = 26,
+  flush = false,
 }: {
   /** The phrases, in order. Keep them short: this is a band, not prose. */
   items: string[];
@@ -47,6 +48,16 @@ export function BenefitsBand({
    * this wants changing with them.
    */
   seconds?: number;
+  /**
+   * Edge to edge, with its corners squared off.
+   *
+   * The band was built to sit inside the reading column, where a
+   * rounded card is what the rest of the page does. Run full-bleed
+   * under a photograph it is a strip of the page rather than a card in
+   * it, and rounded corners there leave four slivers of paper against
+   * the picture's own straight edge.
+   */
+  flush?: boolean;
 }) {
   /* One set, rendered twice below. The key is the index rather than the
      phrase, because the two copies repeat every phrase and React needs
@@ -73,7 +84,11 @@ export function BenefitsBand({
      on the ground at 10.5:1; the separator is 2.5:1 and does not need
      to clear it, being aria-hidden decoration. */
   return (
-    <div className="group overflow-hidden rounded-xl bg-[#E6EBF0] py-4">
+    <div
+      className={`group overflow-hidden bg-[#E6EBF0] py-4 ${
+        flush ? "" : "rounded-xl"
+      }`}
+    >
       <p className="sr-only">{summary}</p>
       <div
         aria-hidden="true"
