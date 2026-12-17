@@ -59,7 +59,7 @@ export default function AboutPage() {
       <Split
         label="Why Tallow"
         heading="An old ingredient, back for a reason."
-        lead="Tallow has been used on skin for generations, long before modern lotions came along."
+        lead="We choose ingredients that support your skin, not cover it up. Tallow has been used on skin for centuries, and for good reason."
         items={WHY_TALLOW}
         numbered
       />
