@@ -14,17 +14,15 @@ export default function HomePage() {
       <Hero />
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* One name, the product's own: the section used to be "The
-            Balms" and then "The Balms • Tallow", and is now what the
-            thing on the label is called.
+        {/* One name, the product's own: the section has been "The
+            Balms", "The Balms • Tallow" and "The Tallow Balm", and is
+            now The Whip, at the client's direction.
 
-            Set to match The Tallow Balm on /products: the same
-            face at 500 rather than 800, in ink-soft, and 3xl at every
-            width instead of growing to 4xl. The two pages name the
-            same thing, so they now say it in the same voice. */}
-        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
-          The Tallow Balm
-        </h2>
+            Set to match The Whip on /products: the same face at 500
+            rather than 800, in ink-soft, and 3xl at every width
+            instead of growing to 4xl. The two pages name the same
+            thing, so they say it in the same voice. */}
+        <h2 className="display-soft mb-5 text-3xl text-ink-soft">The Whip</h2>
 
         {/* The band replaces the paragraph that used to sit here. That
             paragraph made the same five claims the band makes, nearly
@@ -59,9 +57,11 @@ export default function HomePage() {
       </section>
 
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Matching The Tallow Balm above, and The Roller on
+        {/* Matching The Whip above, and The Perfume Oil on
             /products, which is set the same way. */}
-        <h2 className="display-soft mb-5 text-3xl text-ink-soft">The Roller</h2>
+        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
+          The Perfume Oil
+        </h2>
 
         {/* The same treatment as the balms, and for the same reason:
             the paragraph that used to sit here made these five claims

@@ -10,18 +10,6 @@ export const metadata: Metadata = {
 };
 
 /**
- * The jump list under the headline.
- *
- * Tallow Balm and Roller are named exactly as the home page names
- * them, so a reader who arrives from there finds the same words. Gift
- * Sets is the third category the client asked for; nothing is in the
- * catalogue for it yet, so its section says so plainly rather than
- * the link going nowhere.
- *
- * The ids are load-bearing: components/site-header.tsx links to
- * /products#rollers.
- */
-/**
  * The banner photograph.
  *
  * Client-supplied, and prepared for this slot rather than dropped in
@@ -146,9 +134,7 @@ export default function ProductsPage() {
               the sentence sits on the heading's own baseline instead
               of floating in the middle of its cap height. */}
           <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
-            <h2 className="display-soft text-3xl text-ink-soft">
-              The Tallow Balm
-            </h2>
+            <h2 className="display-soft text-3xl text-ink-soft">The Whip</h2>
             {/* Client-written. */}
             <p className="text-base leading-relaxed text-ink-soft">
               A dreamy daily whip that helps hydrate, smooth, and nourish.
@@ -161,8 +147,12 @@ export default function ProductsPage() {
           </div>
         </div>
 
+        {/* The id is load-bearing: components/site-header.tsx links to
+            /products#rollers. */}
         <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
-          <h2 className="display-soft text-3xl text-ink-soft">The Roller</h2>
+          <h2 className="display-soft text-3xl text-ink-soft">
+            The Perfume Oil
+          </h2>
           <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {rollers.map((product) => (
               <ProductCard key={product.slug} product={product} />
