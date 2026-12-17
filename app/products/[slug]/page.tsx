@@ -47,7 +47,13 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details className="group border-t border-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-        <h2 className="display text-xl text-ink">{title}</h2>
+        {/* The felt-tip hand, as on the FAQ: these panel titles are
+            the same kind of thing, a question the reader opens. The
+            marker face sits small on its body, so it takes a step up
+            in size to stand where the display face did. */}
+        <h2 className="font-marker text-[1.35rem] leading-snug text-ink">
+          {title}
+        </h2>
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"

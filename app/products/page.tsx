@@ -169,7 +169,7 @@ export default function ProductsPage() {
           label={`${formatLabel("balm")} · ${balms[0]?.size ?? ""}`}
           heading="Whipped Tallow"
           lead_rule={false}
-          lead="A moisturizer that works with your skin. Whipped light, it melts in, helps lock in moisture and leaves skin soft and visibly supple."
+          lead="A dreamy daily whip that helps hydrate, smooth, and nourish."
           products={balms}
         />
 
