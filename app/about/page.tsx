@@ -138,11 +138,19 @@ export default function AboutPage() {
           <h2 className="mt-9 display text-4xl leading-tight text-ink">
             Why Botanicals
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-ink-soft">
-            Tallow is what it&apos;s built on. The rest of the jar is
-            botanicals. Each one there for a reason, not to pad a label out or
-            added to sound clinical but too small to make an impact. Four
-            ingredients, all of them working.
+          {/* Client copy. A lead line in ink over the paragraph in the
+              softer grey, the shape the ingredients page opens on: the
+              claim carries the weight, the detail sits under it. Both
+              stay at the paragraph's size, so the h2 above is still the
+              only heading in the block. */}
+          <p className="mt-6 text-base leading-relaxed text-ink">
+            Botanical formulations, for real skin benefits
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            Plant-derived ingredients that visibly improve the look of skin.
+            They&apos;re naturally antioxidant-rich, support a smoother, more
+            radiant surface, and provide moisture retention and a stronger
+            barrier.
           </p>
         </div>
 
