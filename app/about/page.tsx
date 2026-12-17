@@ -177,13 +177,18 @@ function Split({
               {label}
             </p>
           ) : null}
+          {/* The section name is the small line and the sentence under
+              it is the big one, which is the way round the client
+              wants it: the name only has to be findable, the sentence
+              is what there is to read. The h2 stays the name, because
+              that is what the section is called in the outline. */}
           <h2
-            className={`display text-3xl leading-tight text-ink md:text-[2.5rem] ${label ? "mt-3" : ""}`}
+            className={`label text-sm tracking-[0.06em] text-ink-soft ${label ? "mt-3" : ""}`}
           >
             {heading}
           </h2>
           {lead ? (
-            <p className="mt-4 max-w-[30ch] text-base leading-relaxed text-ink-soft">
+            <p className="mt-3 display text-3xl leading-tight text-ink md:text-[2.5rem]">
               {lead}
             </p>
           ) : null}
