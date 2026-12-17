@@ -144,13 +144,12 @@ export default function AboutPage() {
               stay at the paragraph's size, so the h2 above is still the
               only heading in the block. */}
           <p className="mt-6 text-base leading-relaxed text-ink">
-            Botanical formulations, for real skin benefits
+            Plant-derived formulations for the benefit of skin.
           </p>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            Plant-derived ingredients that visibly improve the look of skin.
-            They&apos;re naturally antioxidant-rich, support a smoother, more
-            radiant surface, and provide moisture retention and a stronger
-            barrier.
+            They visibly improve the look of skin, are naturally
+            antioxidant-rich, provide moisture retention, and support a stronger
+            skin barrier.
           </p>
         </div>
 
