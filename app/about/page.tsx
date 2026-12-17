@@ -8,10 +8,33 @@ export const metadata: Metadata = {
     "What grass-fed tallow actually does for skin, what goes into every jar, and why the range stays small.",
 };
 
+/* The picture band at the top of the page: the five photographs side
+   by side rather than one at a time.
+
+   Order is read against the scrim, not the page. The scrim leans left
+   from lg, so the two panels the type sits over are the atmospheric
+   ones -- the coast and the aloe -- and the three that carry product
+   stand on the open right, where they are actually legible.
+
+   object-position is per panel because the sources are 3:2 and a
+   panel is taller than it is wide: the whole crop overflows sideways,
+   so this picks which slice of each frame is kept. */
+const BAND: { src: string; alt: string; crop: string }[] = [
+  // The water first, the jar second: left of the row is where the veil
+  // is heaviest, so the abstract frame stands there and the one that
+  // carries the product gets the open right.
+  { src: "/about/drops.jpg", alt: "", crop: "object-[46%_50%]" },
+  {
+    src: "/about/whip.jpg",
+    alt: "A jar of Six whipped tallow, open, in hard sunlight.",
+    crop: "object-[50%_50%]",
+  },
+];
+
 export default function AboutPage() {
   return (
     <article>
-      {/* The page opens on the photograph rather than beside it.
+      {/* The page opens on the pictures rather than beside them.
 
           Full-bleed, so this sits at the top level rather than inside
           a .wrap: <main> carries no padding, a section here runs edge
@@ -19,33 +42,68 @@ export default function AboutPage() {
           It replaces the two-column header the page used to open on,
           where the picture was a 4:3 card in the right-hand column.
 
-          The photograph is the client's, cropped to a 2.2:1 band and
-          otherwise left alone: it is a dark frame, so unlike the
-          closing band it takes white type over a dark scrim rather
-          than ink over a white veil, and it needs no lightening to
-          carry either.
+          Two of the client's photographs rather than one, standing side
+          by side: water on a pale ground, and the open jar. They are
+          the brand's own light, and together they say more about what
+          the page is arguing than either would alone.
 
-          The prose keeps the left-hand half, which is open wave face.
-          The surfer sits at about 55% across and stays clear of it. */}
+          Both are lifted to a high key and warmed a little, and the
+          band takes ink type over a white veil -- the same way the
+          closing band and the range page's banner work. The jar on wet
+          black rock was in this set and is not any more: it is the one
+          frame that cannot be made sunlit.
+
+          The prose keeps the left-hand half. The scrim leans that way
+          from lg, so the subject of each frame -- which sits near the
+          middle of its crop -- stays legible on the open right. */}
       <section className="relative isolate flex min-h-[280px] items-center overflow-hidden py-10 sm:min-h-[300px] sm:py-11 lg:min-h-[340px] lg:py-12">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/approach.jpg"
-          alt="A surfer riding down the face of a large breaking wave."
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[58%_54%] lg:object-[50%_50%]"
-        />
+        {/* One box for the whole row. It is the element that carries
+            -z-10, so the panels sit behind the veil below without
+            each needing to say so. paper underneath because a panel
+            whose picture has not decoded yet should read as the
+            band's own light, not as a dark hole.
 
-        {/* Two scrims, not one. Below lg the type runs the full width
-            of the picture, so the scrim is flat. From lg it sits on
-            the left-hand half only, so it leans that way and the
-            right stays open enough to read as a photograph. */}
+            A grid rather than a row, because below sm a row of panels
+            is the wrong shape: two of them at 390px are 195 wide and
+            433 tall, and nothing in a 3:2 photograph survives a slice
+            that narrow. There the two stack instead, a cell of about
+            1.8:1 each, which is close to the crops' own proportions.
+            From sm they stand side by side.
+
+            min-w-0 on each panel because a grid child defaults to
+            min-width:auto, which here is the image's own width: the
+            panels would refuse to divide the band and overflow it. */}
+        <div className="absolute inset-0 -z-10 grid grid-cols-1 grid-rows-2 bg-paper sm:grid-cols-2 sm:grid-rows-1">
+          {BAND.map((panel) => (
+            <div key={panel.src} className={`relative min-w-0 flex-1`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={panel.src}
+                alt={panel.alt}
+                decoding="async"
+                className={`h-full w-full object-cover ${panel.crop}`}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* A white veil, the way the closing band and the range page's
+            banner do it: these photographs are sunlit and far too
+            light to hold white type at any opacity worth having, so
+            the type stays in the site's own ink and this lifts the
+            surface under it rather than darkening it.
+
+            Two of them, not one. Below lg the type runs the full width
+            of the pictures, so the veil is flat. From lg it sits on
+            the left-hand half only, so it leans that way and the right
+            stays open enough to read as a photograph. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-ink/74 lg:hidden"
+          className="absolute inset-0 -z-10 bg-white/68 lg:hidden"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/82 via-ink/70 via-55% to-ink/20 lg:block"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-white/78 via-white/66 via-55% to-white/22 lg:block"
         />
 
         <div className="wrap">
@@ -54,21 +112,22 @@ export default function AboutPage() {
                 already says Approach, so the eyebrow was repeating the
                 tab the reader just clicked; the label is uppercased in
                 CSS, so "Six" here renders as SIX. */}
-            <p className="label text-xs uppercase tracking-[0.22em] text-white">
+            <p className="label text-xs uppercase tracking-[0.22em] text-ink">
               Six
             </p>
             {/* The argument for choosing less leads the page, and Why
                 Tallow follows as the first of the two tile sections. The
                 alternative was keeping Why Tallow as the h1 and putting
                 an h2 above it, which reads wrong to a screen reader. */}
-            <h1 className="mt-4 display text-4xl leading-tight text-white">
+            <h1 className="mt-4 display text-4xl leading-tight text-ink">
               What We Do
             </h1>
 
-            {/* White throughout rather than the two greys this prose
-                carried on paper: the picture is dark, so the scrim
-                holds white type and nothing else. */}
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-white">
+            {/* Full ink throughout rather than the two greys this prose
+                carried on paper, and the same call the closing band
+                makes: over a photograph the softer grey loses too much
+                to the brightest pixel under it, where ink holds. */}
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-ink">
               <p>
                 We would rather get a few ingredients in proportions we can
                 stand behind &mdash; and see the benefit of &mdash; than stack a

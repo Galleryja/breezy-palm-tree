@@ -153,7 +153,7 @@ export default function HomePage() {
           statement band above used to: that band carried the same line
           and was removed with this change rather than repeat it.
 
-          It reads better here than it did alone. "Each ingredient earns
+          It reads better here than it did alone. "Every ingredient earns
           its place" is followed immediately by the four of them, so the
           claim and its evidence are the same breath.
 
@@ -172,9 +172,23 @@ export default function HomePage() {
             <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
               Your skin needs better.
             </h2>
+            {/* Client copy. Two paragraphs rather than one: the
+                argument, then the invitation on its own line, in full
+                ink where the argument is the softer grey. It is the
+                shape the botanicals block on /about uses, turned round
+                -- there the claim leads and the detail sits under it,
+                here the detail leads and the close carries the weight.
+
+                "Plain tallow is good. Ours does more." is the only
+                place on the site that concedes the obvious comparison
+                before answering it, which is why it opens. */}
             <p className="measure mt-3 text-base leading-relaxed text-ink-soft">
-              Each ingredient earns its place. Try it once. You&apos;ll
-              understand.
+              Plain tallow is good. Ours does more. Traditional inspiration
+              meets modern skin science, and every ingredient earns its place.
+              Your everyday go-to, made in small batches.
+            </p>
+            <p className="measure mt-3 text-base leading-relaxed text-ink">
+              Try it once. You&apos;ll understand.
             </p>
 
             <BaseList />
