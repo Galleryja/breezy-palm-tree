@@ -28,15 +28,15 @@ export default function AboutPage() {
           4:5 from lg, where the column is narrow and tall, and 4:3 below
           it, where the picture runs the full width and a portrait card
           would push everything under it off the first screen. */}
-      <section className="wrap grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-16 lg:pt-14">
+      <section className="wrap grid items-center gap-8 pb-10 pt-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-12 lg:pt-10">
         <div>
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             Our Approach
           </p>
-          <h1 className="mt-4 display text-[2.25rem] leading-[1.05] text-ink sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-3 display text-[2.25rem] leading-[1.05] text-ink sm:text-5xl lg:text-[3.4rem]">
             Fewer ingredients. Each one chosen for what it does.
           </h1>
-          <p className="measure mt-5 text-lg leading-relaxed text-ink-soft">
+          <p className="measure mt-4 text-lg leading-relaxed text-ink-soft">
             Most skincare leans on long lists of actives at amounts you never
             see. We go the other way: a few quality ingredients, in well-chosen
             amounts, made by hand in small batches in Cave Creek, Arizona.
@@ -48,7 +48,7 @@ export default function AboutPage() {
         <img
           src="/about/approach.jpg"
           alt="A jar of Six whipped tallow standing on wet black rock."
-          className="aspect-[4/3] w-full rounded-3xl bg-paper-deep object-cover object-[50%_45%] lg:aspect-[4/5]"
+          className="aspect-[4/3] w-full rounded-3xl bg-paper-deep object-cover object-[50%_45%] lg:aspect-[1/1]"
         />
       </section>
 
@@ -79,8 +79,8 @@ export default function AboutPage() {
           edge, and the .wrap inside puts the reading column back. It is
           what the page's dark opening band used to be, moved down to
           where it carries an argument rather than just a heading. */}
-      <section className="mt-4 bg-ink py-14 lg:py-20">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <section className="bg-ink py-12 lg:py-14">
+        <div className="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="label text-xs uppercase tracking-[0.22em] text-paper/75">
               Made in the Desert
@@ -88,7 +88,7 @@ export default function AboutPage() {
             <h2 className="mt-3 display text-3xl leading-tight text-paper md:text-[2.6rem]">
               If it works here, it works anywhere.
             </h2>
-            <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-paper/85">
+            <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-paper/85">
               Six is made in Cave Creek, Arizona, where the air is dry, the sun
               is strong and skin feels it. Every batch is small. Gentle enough
               for every day, and made to be reached for.
@@ -106,21 +106,21 @@ export default function AboutPage() {
       {/* The close. Centred, where every other block on the page is set
           left: it is the one place the page stops arguing and asks for
           something, and the two links are the asking. */}
-      <section className="wrap py-16 text-center lg:py-20">
+      <section className="wrap py-12 text-center lg:py-16">
         <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
           A Short List Is the Point
         </p>
-        <h2 className="mt-4 display text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">
+        <h2 className="mt-3 display text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">
           Your skin needs better, not more.
         </h2>
-        <p className="mx-auto mt-4 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
+        <p className="mx-auto mt-3 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
           Every ingredient we use earns its place, and you&apos;ll find the full
           list on every jar.
         </p>
 
         {/* The outline link first and the solid one second, so the eye
             ends on the one that goes to the range. */}
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href="/ingredients"
             className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 py-3 label text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
@@ -135,7 +135,7 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        <p className="mt-10 display text-xl leading-snug text-ink">
+        <p className="mt-8 display text-xl leading-snug text-ink">
           Try it once. You&apos;ll understand.
         </p>
       </section>
@@ -169,8 +169,8 @@ function Split({
   numbered?: boolean;
 }) {
   return (
-    <section className="wrap rule py-12 lg:py-16">
-      <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
+    <section className="wrap rule py-10 lg:py-12">
+      <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
         <div>
           {label ? (
             <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
@@ -188,17 +188,17 @@ function Split({
             {heading}
           </h2>
           {lead ? (
-            <p className="mt-3 display text-3xl leading-tight text-ink md:text-[2.5rem]">
+            <p className="mt-3 display text-2xl leading-snug text-ink md:text-[2rem]">
               {lead}
             </p>
           ) : null}
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((item, n) => (
             <li
               key={item.title}
-              className="flex flex-col rounded-2xl border border-line bg-paper-deep p-6"
+              className="flex flex-col rounded-2xl border border-line bg-paper-deep p-5"
             >
               {numbered ? (
                 <span
@@ -210,12 +210,12 @@ function Split({
               ) : null}
               <p
                 className={`font-medium leading-snug text-ink ${
-                  numbered ? "mt-4" : ""
+                  numbered ? "mt-3" : ""
                 }`}
               >
                 {item.title}
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 {item.body}
               </p>
             </li>
