@@ -48,7 +48,7 @@ export default function AboutPage() {
         <img
           src="/about/approach.jpg"
           alt="A jar of Six whipped tallow standing on wet black rock."
-          className="aspect-[4/3] w-full rounded-3xl bg-paper-deep object-cover object-[50%_45%] lg:aspect-[1/1]"
+          className="aspect-[4/3] w-full rounded-3xl bg-paper-deep object-cover object-[50%_45%] lg:aspect-[5/4]"
         />
       </section>
 
