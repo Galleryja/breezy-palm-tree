@@ -27,14 +27,25 @@ export default function HomePage() {
           run into the oil's five, in that order, and the duration below
           is set from the width of the track they make together. */}
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-          Meet the Lineup.
-        </h2>
-        {/* Client-written. "for every day" rather than "for everyday":
-            the one word is the adjective, as in everyday skincare. */}
-        <p className="mt-2.5 text-base leading-relaxed text-ink-soft">
-          Elevated skincare for every day.
-        </p>
+        {/* Heading and line on one row, the line out at the right, as
+            the client's own layout has them. Baselines rather than
+            boxes: the small type sits on the heading's baseline
+            instead of floating in the middle of its cap height.
+
+            Below sm the row wraps and the line drops under the
+            heading, left aligned with it — at 390px the two together
+            need about 520px and there is nowhere for the right-hand
+            half to go. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1.5">
+          <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+            Meet the Lineup.
+          </h2>
+          {/* Client-written. "for every day" rather than "for everyday":
+              the one word is the adjective, as in everyday skincare. */}
+          <p className="text-base leading-relaxed text-ink-soft">
+            Elevated skincare for every day.
+          </p>
+        </div>
 
         <div className="mt-6">
           <BenefitsBand
