@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProductCard } from "@/components/product-card";
+import { FormatCard } from "@/components/format-card";
 import { productsByFormat } from "@/data/products";
 import { Hero } from "@/components/hero";
 import { BaseList } from "@/components/base-list";
@@ -8,83 +8,91 @@ import { BenefitsBand } from "@/components/benefits-band";
 export default function HomePage() {
   const balms = productsByFormat("balm");
   const rollers = productsByFormat("roller");
+  const sets = productsByFormat("set");
 
   return (
     <>
       <Hero />
 
+      {/* One section for the whole line-up, where there used to be two.
+
+          The page showed The Whip over its band and its cards, then The
+          Perfume Oil over its band and its cards. With two blends on
+          sale that was the same jar twice and the same bottle twice,
+          four cards saying the range is larger than it is. It is now one
+          heading, one band, and one card per thing Six makes, at the
+          client's direction and after their own layout.
+
+          The two bands merged with the sections: the balm's six phrases
+          run into the oil's five, in that order, and the duration below
+          is set from the width of the track they make together. */}
       <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* One name, the product's own: the section has been "The
-            Balms", "The Balms • Tallow" and "The Tallow Balm", and is
-            now The Whip, at the client's direction.
-
-            Set to match The Whip on /products: the same face at 500
-            rather than 800, in ink-soft, and 3xl at every width
-            instead of growing to 4xl. The two pages name the same
-            thing, so they say it in the same voice. */}
-        <h2 className="display-soft mb-5 text-3xl text-ink-soft">The Whip</h2>
-
-        {/* The band replaces the paragraph that used to sit here. That
-            paragraph made the same five claims the band makes, nearly
-            word for word, so the two together had the section saying
-            everything twice. The band carries them now and the heading
-            runs straight into it.
-
-            The roller section below keeps its paragraph: its copy says
-            something a band of claims would not. */}
-        <BenefitsBand
-          items={[
-            "Whipped, Cloud-like",
-            "Works with your skin",
-            "Helps lock in moisture",
-            "Leaves skin soft and visibly supple",
-            "Radiant skin",
-            "Provides barrier support",
-          ]}
-          summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Radiant skin. Provides barrier support."
-          /* 3009px of track. The duration is set from the width so the
-             two bands travel at the same speed rather than the same
-             rate: roughly the width in pixels over 88, which is 44
-             pixels a second once the track is halved. */
-          seconds={34}
-        />
-
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {balms.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap rule pb-14 pt-8 md:pt-10">
-        {/* Matching The Whip above, and The Perfume Oil on
-            /products, which is set the same way. */}
-        <h2 className="display-soft mb-5 text-3xl text-ink-soft">
-          The Perfume Oil
+        <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
+          The Line Up.
         </h2>
+        {/* Client-written. "for every day" rather than "for everyday":
+            the one word is the adjective, as in everyday skincare. */}
+        <p className="mt-2.5 text-base leading-relaxed text-ink-soft">
+          Elevated skincare for every day.
+        </p>
 
-        {/* The same treatment as the balms, and for the same reason:
-            the paragraph that used to sit here made these five claims
-            in a sentence, so the band and the paragraph together would
-            have said everything twice. The phrases are that
-            paragraph's own words, cut to band length. */}
-        <BenefitsBand
-          items={[
-            "100% Natural",
-            "Organic jojoba base",
-            "Uplifting and balancing",
-            "Subtle rather than loud",
-            "Healthy plant properties that support skin",
-          ]}
-          summary="100% natural. Organic jojoba base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
-          /* 2675px, by the same arithmetic as the band above. */
-          seconds={30}
-        />
+        <div className="mt-6">
+          <BenefitsBand
+            items={[
+              "Whipped, Cloud-like",
+              "Works with your skin",
+              "Helps lock in moisture",
+              "Leaves skin soft and visibly supple",
+              "Radiant skin",
+              "Provides barrier support",
+              "100% Natural",
+              "Organic jojoba base",
+              "Uplifting and balancing",
+              "Subtle rather than loud",
+              "Healthy plant properties that support skin",
+            ]}
+            summary="Whipped and cloud-like. Works with your skin. Helps lock in moisture. Leaves skin soft and visibly supple. Radiant skin. Provides barrier support. 100% natural. Organic jojoba base. Uplifting and balancing. Subtle rather than loud. Healthy plant properties that support skin."
+            /* Set from the measured track, as the two bands it replaces
+               were: the width in pixels over 88, which is 44 pixels a
+               second once the track is halved. */
+            seconds={65}
+          />
+        </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {rollers.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
+        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <FormatCard
+            eyebrow="Whipped tallow · 25 g"
+            title="The Whip"
+            line="Melts in and leaves skin soft and supple."
+            href="/products#balms"
+            photo="/products/floral-balm-1.jpg"
+            alt="A jar of Six whipped tallow balm."
+            priceCents={balms[0].priceCents}
+            size={balms[0].size}
+            options={balms}
+          />
+          <FormatCard
+            eyebrow="Natural perfume · 10 ml"
+            title="The Perfume Oil"
+            line="Matching blends in jojoba. No spray. No alcohol. Just scent."
+            href="/products#rollers"
+            photo="/products/roller-bottle.jpg"
+            alt="A 10 ml Six perfume roller."
+            priceCents={rollers[0].priceCents}
+            size={rollers[0].size}
+            options={rollers}
+          />
+          <FormatCard
+            eyebrow="The Whip + The Perfume Oil"
+            title="The Pair"
+            line="Balm first, scent second. Better together, and an easy gift."
+            href="/products#gift-sets"
+            photo="/products/floral-pair-1.jpg"
+            alt="A jar of Six whipped tallow balm beside its perfume roller."
+            priceCents={sets[0].priceCents}
+            size={sets[0].size}
+            options={sets}
+          />
         </div>
       </section>
 

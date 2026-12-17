@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { productsByFormat } from "@/data/products";
 
@@ -34,6 +33,7 @@ const CATEGORIES = [
 export default function ProductsPage() {
   const balms = productsByFormat("balm");
   const rollers = productsByFormat("roller");
+  const sets = productsByFormat("set");
 
   return (
     <>
@@ -160,34 +160,22 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        {/* The third category has no products yet. The chip above still
-          has to land somewhere, so it lands here and the section says
-          what is true: the sets are not made up yet, and here is how
-          to be told when they are.
-
-          The notify link goes to /contact rather than straight into a
-          mailto, the same route the Coming Soon card on Talk with Six
-          takes: a mailto drops the visitor into their own mail app
-          with an empty window. The subject rides in the query string. */}
+        {/* The sets, which this section used to say were still being
+          put together. They are a catalogue entry now: data/products.ts
+          builds one for every blend whose balm and roller are both on
+          sale, so this grid fills and empties with the range rather
+          than with anything written here. */}
         <div id="gift-sets" className="rule mt-20 scroll-mt-24 pt-12">
-          <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
-          <div className="measure mt-6">
-            <p className="label text-xs uppercase tracking-[0.22em] text-ink">
-              Coming soon
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
+            <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
+            <p className="text-base leading-relaxed text-ink-soft">
+              The Whip and The Perfume Oil in one blend, bought together.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              We are putting the sets together now &mdash; a balm and its
-              roller, boxed as a pair. Everything in them is already on this
-              page; the box is what is left to make.
-            </p>
-            <Link
-              href={`/contact?subject=${encodeURIComponent(
-                "Tell me when the gift sets are ready",
-              )}`}
-              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
-            >
-              Tell Me When They&apos;re Ready
-            </Link>
+          </div>
+          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {sets.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
           </div>
         </div>
       </section>

@@ -100,10 +100,26 @@ export default async function ProductPage({ params }: PageProps) {
   const previous = ordered[index - 1];
   const next = ordered[index + 1];
 
-  // The matching product in the other format, when there is one.
-  const sibling = PRODUCTS.find(
-    (p) => p.name === product.name && p.format !== product.format,
-  );
+  // The matching product in the other format, when there is one. Sets
+  // are left out of it in both directions: a balm's "also as a" line
+  // means the same blend in the other vessel, not the pair of them, and
+  // a set has two halves rather than one counterpart.
+  const sibling =
+    product.format === "set"
+      ? undefined
+      : PRODUCTS.find(
+          (p) =>
+            p.name === product.name &&
+            p.format !== product.format &&
+            p.format !== "set",
+        );
+
+  // Both halves of a set, named under the buy button so what is in the
+  // box is one click from the page that sells it.
+  const halves =
+    product.format === "set"
+      ? PRODUCTS.filter((p) => p.name === product.name && p.format !== "set")
+      : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -191,11 +207,30 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
 
+          {halves.length > 0 ? (
+            <p className="mt-1.5 text-sm text-ink-faint">
+              Sold separately as a{" "}
+              {halves.map((half, i) => (
+                <span key={half.slug}>
+                  {i > 0 ? " and a " : ""}
+                  <Link
+                    href={`/products/${half.slug}`}
+                    className="text-ink-soft underline underline-offset-4 hover:text-ink"
+                  >
+                    {formatLabel(half.format).toLowerCase()}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          ) : null}
+
           {/* What the base does, kept out in the open under the description
               rather than folded into The Base below. It is the case for the
-              balm, so it should not need a click. Balms only: a roller is
-              jojoba alone and has no base to work together. */}
-          {product.format === "balm" ? (
+              balm, so it should not need a click. Not for a roller: that is
+              jojoba alone and has no base to work together. A set holds a
+              jar, so it gets the block. */}
+          {product.format !== "roller" ? (
             <section className="mt-8">
               <h2 className="display text-lg text-ink">
                 {BASE_TOGETHER_HEADING}
@@ -220,7 +255,7 @@ export default async function ProductPage({ params }: PageProps) {
               button, description — stays above it. */}
           <div className="mt-10 border-b border-line">
             <Panel
-              title={product.format === "balm" ? "The Base" : "The Carrier"}
+              title={product.format === "roller" ? "The Carrier" : "The Base"}
             >
               <dl className="space-y-4">
                 {baseNotesFor(product.format).map((n) => (
@@ -267,7 +302,7 @@ export default async function ProductPage({ params }: PageProps) {
               <p className="text-sm leading-relaxed text-ink-soft">
                 {product.howToUse}
               </p>
-              {product.format === "balm" ? (
+              {product.format !== "roller" ? (
                 <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
                   {WARM_JAR_NOTE}
                 </p>

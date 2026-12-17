@@ -10,7 +10,7 @@
  * and cart all follow. "Six" is the brand, not a count.
  */
 
-export type Format = "balm" | "roller";
+export type Format = "balm" | "roller" | "set";
 
 export type Product = {
   /** URL segment. Must be unique and stable — it is the permalink. */
@@ -473,6 +473,58 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
 ];
 
 /**
+ * The Pair: a blend's whipped balm and its perfume oil, sold together.
+ *
+ * Derived rather than written out twice. Everything a set says about
+ * the blend — the oils, the allergens, what it is for — belongs to the
+ * two products it is made of, so it is read off them here and cannot
+ * drift from what their own pages say. Only what is true of the pair
+ * alone is written: the price, the two sizes, and the order to use
+ * them in.
+ *
+ * $50 is the two bought separately, to the dollar. The set is a way to
+ * buy the blend whole rather than a discount, and the price is the
+ * client's.
+ *
+ * A blend gets a pair only when both halves are on sale, so an
+ * unlisted blend brings no set with it and nothing has to be
+ * remembered when one is brought back.
+ */
+const PAIR_PRICE_CENTS = 5000;
+
+function pairFor(name: string, order: number): Product[] {
+  const balm = ALL_PRODUCTS.find(
+    (p) => p.format === "balm" && p.name === name && !p.unlisted,
+  );
+  const roller = ALL_PRODUCTS.find(
+    (p) => p.format === "roller" && p.name === name && !p.unlisted,
+  );
+  if (!balm || !roller) return [];
+
+  const slug = `${name.toLowerCase()}-pair`;
+  return [
+    {
+      ...balm,
+      slug,
+      order,
+      format: "set",
+      tagline: "The whip and the perfume oil, one blend",
+      priceCents: PAIR_PRICE_CENTS,
+      size: `${balm.size} + ${roller.size}`,
+      description: `${name} in both forms \u2014 the whipped tallow balm and the perfume oil, blended from the same oils. The balm goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
+      blurb:
+        "Balm first, scent second. The whipped tallow balm leaves skin soft and cushioned; the oil carries the same blend in jojoba, with no alcohol and no spray. Better together, and an easy gift.",
+      ingredients: `Balm \u2014 ${balm.ingredients} Perfume oil \u2014 ${roller.ingredients}`,
+      howToUse:
+        "Balm first, oil second. Warm a little balm between your fingers and press it into damp skin. Then roll the oil at the pulse points \u2014 wrists, throat, behind the ears. Patch test both on a small area before first use.",
+      photos: [`/products/${slug}-1.jpg`],
+    },
+  ];
+}
+
+const PAIRS: Product[] = [...pairFor("Floral", 10), ...pairFor("Suede", 11)];
+
+/**
  * The range on sale: every product that is not unlisted.
  *
  * Everything on the site goes through this — the grids, the product
@@ -480,7 +532,9 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
  * hidden everywhere at once rather than in each place that renders a
  * card.
  */
-export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !p.unlisted);
+export const PRODUCTS: Product[] = [...ALL_PRODUCTS, ...PAIRS].filter(
+  (p) => !p.unlisted,
+);
 
 /**
  * The blend names a visitor can actually buy, e.g. "Floral".
@@ -501,13 +555,21 @@ export function productsByFormat(format: Format): Product[] {
   return PRODUCTS.filter((p) => p.format === format);
 }
 
-/** What the product is built on, before any blend goes in. */
+/**
+ * What the product is built on, before any blend goes in.
+ *
+ * A set is given the balm's base: it holds a jar as well as a bottle,
+ * and the jar is the one with a base worth reading. The jojoba the oil
+ * is carried in is named in the set's own ingredient list.
+ */
 export function baseNotesFor(format: Format): { name: string; note: string }[] {
-  return format === "balm" ? BALM_BASE_NOTES : ROLLER_BASE_NOTES;
+  return format === "roller" ? ROLLER_BASE_NOTES : BALM_BASE_NOTES;
 }
 
 export function formatLabel(format: Format): string {
-  return format === "balm" ? "Whipped tallow balm" : "Perfume roller";
+  if (format === "balm") return "Whipped tallow balm";
+  if (format === "roller") return "Perfume roller";
+  return "Balm and perfume oil";
 }
 
 export function formatPrice(cents: number): string {
