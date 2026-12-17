@@ -52,25 +52,23 @@ export default function AboutPage() {
         />
       </section>
 
-      {/* Why Tallow and Why Botanicals share a shape: the heading holds
+      {/* The tallow and botanicals sections share a shape: the heading holds
           its own column on the left and the four points sit two by two
           beside it, rather than running the full width under it. Below
           lg the heading stacks over the points, as it always did. */}
       <Split
-        label="Why Tallow"
-        heading="An old ingredient, back for a reason."
+        heading="Why Tallow?"
         lead="We choose ingredients that support your skin, not cover it up. Tallow has been used on skin for centuries, and for good reason."
         items={WHY_TALLOW}
         numbered
       />
 
-      {/* No lead under this one. The heading is already the whole
-          argument -- tallow is the base, plants take it further -- and
-          the four cards name the plants, so a sentence between them
-          would only say it a third time. */}
+      {/* Same shape as the tallow section above: the name of the
+          section carries the heading, and the client's sentence sits
+          under it as the lead rather than standing in for a title. */}
       <Split
-        label="Why Botanicals"
-        heading="Tallow is the base. Plants take it further."
+        heading="Why Botanicals"
+        lead="Plant-derived ingredients bring herbal power based on centuries of use and modern science."
         items={WHY_BOTANICALS}
       />
 
@@ -164,7 +162,7 @@ function Split({
   items,
   numbered = false,
 }: {
-  label: string;
+  label?: string;
   heading: string;
   lead?: string;
   items: { title: string; body: string }[];
@@ -174,10 +172,14 @@ function Split({
     <section className="wrap rule py-12 lg:py-16">
       <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
         <div>
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
-            {label}
-          </p>
-          <h2 className="mt-3 display text-3xl leading-tight text-ink md:text-[2.5rem]">
+          {label ? (
+            <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+              {label}
+            </p>
+          ) : null}
+          <h2
+            className={`display text-3xl leading-tight text-ink md:text-[2.5rem] ${label ? "mt-3" : ""}`}
+          >
             {heading}
           </h2>
           {lead ? (
