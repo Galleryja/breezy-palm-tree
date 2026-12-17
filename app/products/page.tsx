@@ -130,13 +130,13 @@ export default function ProductsPage() {
           so the label has the left to itself and needs no wash under
           it. */}
       {/* The client's line under the banner, before the row of
-          categories. It is the only place on the site that says the
-          shape of the range in one breath: two scents, two forms. */}
+          categories. It replaced a paragraph that explained the shape
+          of the range; this says the same thing shorter and does not
+          need the body face to carry it. "Made to work." used to
+          trail the headline above, and this is where it went. */}
       <section className="wrap pt-7">
-        <p className="max-w-[58ch] text-lg leading-relaxed text-ink-soft">
-          Two scents, each made two ways: whipped tallow for your skin and a
-          perfume oil to carry. Every one starts with grass-fed tallow, organic
-          mango butter, jojoba and squalane, and nothing you don&apos;t need.
+        <p className="display-soft text-2xl leading-snug text-ink-soft sm:text-3xl">
+          Formulated simply. Made to work.
         </p>
       </section>
 
