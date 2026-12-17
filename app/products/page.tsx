@@ -24,10 +24,29 @@ export const metadata: Metadata = {
  */
 const BANNER_IMAGE = "/products-banner.jpg";
 
+/**
+ * The category row under the banner.
+ *
+ * The labels are the client's, and they are not the section headings
+ * below: Moisturizers points at the balms, Perfume at the rollers,
+ * Gift Bags at the sets. The ids are load-bearing —
+ * components/site-header.tsx links to /products#rollers.
+ *
+ * The pictures are line drawings on white, not photographs. The jar
+ * is the client's own drawing; the roller is drawn to match it,
+ * because the roller photograph is a white bottle on grey and once
+ * the grey is taken out there is almost nothing left of it — at the
+ * 96px this row stands at, the keyed photograph reads as an empty
+ * tile. Gift Bags shows both, which is what a set holds.
+ */
 const CATEGORIES = [
-  { id: "balms", label: "Tallow Balm" },
-  { id: "rollers", label: "Roller" },
-  { id: "gift-sets", label: "Gift Sets" },
+  {
+    id: "balms",
+    label: "Moisturizers",
+    image: "/products/cat-moisturizers.jpg",
+  },
+  { id: "rollers", label: "Perfume", image: "/products/cat-perfume.jpg" },
+  { id: "gift-sets", label: "Gift Bags", image: "/products/cat-gift-sets.jpg" },
 ];
 
 export default function ProductsPage() {
@@ -97,28 +116,42 @@ export default function ProductsPage() {
           <h1 className="mt-2.5 display text-4xl leading-tight text-ink sm:text-5xl">
             Meet the Lineup.
           </h1>
-
-          {/* Smaller than the section headings they point at, on
-              purpose: this is a way down the page, not a second
-              headline. Outlined in ink on a white wash rather than
-              the white-on-dark the home page's Shop button uses: this
-              banner is light, so the pills have to be too. min-h-11
-              keeps every chip at the 44px tap floor. */}
-          <nav aria-label="Categories" className="mt-5 flex flex-wrap gap-2">
-            {CATEGORIES.map((c) => (
-              <a
-                key={c.id}
-                href={`#${c.id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-ink/35 bg-white/55 px-4 label text-xs uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-paper"
-              >
-                {c.label}
-              </a>
-            ))}
-          </nav>
         </header>
       </section>
 
-      <section className="wrap pb-16 pt-14">
+      {/* The category row, under the picture rather than on it, at the
+          client's direction. Three rectangles kept deliberately short
+          — 64px on a phone, 96px from lg — so the row is a way down the
+          page and not a second banner. Every one clears the 44px tap
+          floor at its shortest.
+
+          The drawings sit on white and hold the right of each tile,
+          so the label has the left to itself and needs no wash under
+          it. */}
+      <nav aria-label="Categories" className="wrap pt-5">
+        <ul className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {CATEGORIES.map((c) => (
+            <li key={c.id}>
+              <a
+                href={`#${c.id}`}
+                className="group relative isolate flex h-16 items-end overflow-hidden rounded-xl border border-line bg-white sm:h-20 lg:h-24"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={c.image}
+                  alt=""
+                  className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-300 md:group-hover:scale-105"
+                />
+                <span className="w-full px-2.5 pb-2 label text-[10px] uppercase leading-tight tracking-[0.08em] text-ink sm:px-3 sm:pb-2.5 sm:text-xs sm:tracking-[0.14em]">
+                  {c.label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="wrap pb-16 pt-12">
         {/* scroll-mt clears the sticky header. Measured rather than
           assumed: the bar's bottom edge is at 97px on a phone and
           121px from sm up, so the 96px of scroll-mt-24 this carried
