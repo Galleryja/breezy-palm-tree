@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/product-card";
-import { productsByFormat } from "@/data/products";
+import Link from "next/link";
+import { RangeCard } from "@/components/range-card";
+import { formatLabel, productsByFormat, type Product } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "The Range",
@@ -128,6 +129,17 @@ export default function ProductsPage() {
           The drawings sit on white and hold the right of each tile,
           so the label has the left to itself and needs no wash under
           it. */}
+      {/* The client's line under the banner, before the row of
+          categories. It is the only place on the site that says the
+          shape of the range in one breath: two scents, two forms. */}
+      <section className="wrap pt-7">
+        <p className="max-w-[58ch] text-lg leading-relaxed text-ink-soft">
+          Two scents, each made two ways: whipped tallow for your skin and a
+          perfume oil to carry. Every one starts with grass-fed tallow, organic
+          mango butter, jojoba and squalane, and nothing you don&apos;t need.
+        </p>
+      </section>
+
       <nav aria-label="Categories" className="wrap pt-5">
         <ul className="grid grid-cols-3 gap-2.5 sm:gap-4">
           {CATEGORIES.map((c) => (
@@ -151,67 +163,117 @@ export default function ProductsPage() {
         </ul>
       </nav>
 
-      <section className="wrap pb-16 pt-12">
-        {/* scroll-mt clears the sticky header. Measured rather than
-          assumed: the bar's bottom edge is at 97px on a phone and
-          121px from sm up, so the 96px of scroll-mt-24 this carried
-          left the heading behind the bar on a desktop. 144px clears
-          it, and lands this heading at the same height as the two
-          below, whose ruled pt-12 pushes them down by 48 of their
-          own. Nothing linked to #balms until the category row above
-          was added, so the gap had never shown. */}
-        <div id="balms" className="scroll-mt-36">
-          {/* The line sits beside the heading from sm up and drops
-              under it on a phone, where 3xl plus a sentence does not
-              fit on one line. Baseline-aligned rather than centred, so
-              the sentence sits on the heading's own baseline instead
-              of floating in the middle of its cap height. */}
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
-            <h2 className="display-soft text-3xl text-ink-soft">
-              Whipped Tallow
-            </h2>
-            {/* Client-written. */}
-            <p className="text-base leading-relaxed text-ink-soft">
-              A dreamy daily whip that helps hydrate, smooth, and nourish.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-            {balms.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
+      <div className="wrap pb-16">
+        <Range
+          id="balms"
+          label={`${formatLabel("balm")} · ${balms[0]?.size ?? ""}`}
+          heading="Whipped Tallow"
+          lead_rule={false}
+          lead="A moisturizer that works with your skin. Whipped light, it melts in, helps lock in moisture and leaves skin soft and visibly supple."
+          products={balms}
+        />
 
         {/* The id is load-bearing: components/site-header.tsx links to
             /products#rollers. */}
-        <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
-          <h2 className="display-soft text-3xl text-ink-soft">Perfume Oil</h2>
-          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-            {rollers.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
+        <Range
+          id="rollers"
+          label={`Natural perfume in jojoba · ${rollers[0]?.size ?? ""}`}
+          heading="Perfume Oil"
+          lead="No spray. No alcohol. Just scent. The same blends as the whipped tallow, in jojoba, made to carry. It sits close to your skin and unfolds slowly through the day."
+          products={rollers}
+        />
 
-        {/* The sets, which this section used to say were still being
-          put together. They are a catalogue entry now: data/products.ts
-          builds one for every blend whose balm and roller are both on
-          sale, so this grid fills and empties with the range rather
-          than with anything written here. */}
-        <div id="gift-sets" className="rule mt-20 scroll-mt-24 pt-12">
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
-            <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
-            <p className="text-base leading-relaxed text-ink-soft">
-              Whipped Tallow and Perfume Oil in one blend, bought together.
+        {/* The sets build themselves: data/products.ts makes one for
+            every blend whose whipped tallow and roller are both on
+            sale, so this section fills and empties with the range. */}
+        <Range
+          id="gift-sets"
+          label="Whipped Tallow + Perfume Oil"
+          heading="The Pair"
+          lead="Whipped tallow first, scent second. It softens your skin and holds the scent, and the perfume oil layers on top so it lasts longer. One scent, two steps, ready to give or keep."
+          products={sets}
+        />
+
+        {/* The preview closes on this, pointing at a scent quiz. The
+            site already has that quiz -- it is the top of
+            /talk-with-six -- so the band points there rather than
+            anywhere new. */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-paper-deep p-7 lg:p-10">
+          <div>
+            <h2 className="display text-2xl leading-tight text-ink sm:text-3xl">
+              Not sure which scent?
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-ink-soft">
+              A few quick questions. We&apos;ll match you with your Six.
             </p>
           </div>
-          <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-            {sets.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
+          <Link
+            href="/talk-with-six"
+            className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3 label text-sm text-paper transition-colors hover:bg-accent"
+          >
+            Find your Six &rarr;
+          </Link>
         </div>
-      </section>
+      </div>
     </>
+  );
+}
+
+/**
+ * One format: its name and size on the left, the client's paragraph on
+ * the right, and the cards under both.
+ *
+ * scroll-mt clears the sticky header, whose bottom edge is at 97px on a
+ * phone and 121px from sm up. The category row above links here, and so
+ * does the site header.
+ */
+function Range({
+  id,
+  label,
+  heading,
+  lead,
+  products,
+  lead_rule = true,
+}: {
+  id: string;
+  label: string;
+  heading: string;
+  lead: string;
+  products: Product[];
+  /** The first section opens straight under the category row, so it
+      takes no rule above it. */
+  lead_rule?: boolean;
+}) {
+  if (products.length === 0) return null;
+
+  return (
+    <section
+      id={id}
+      className={`scroll-mt-36 pt-11 ${lead_rule ? "rule" : ""}`}
+    >
+      <div className="mb-6 grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-7">
+        <div>
+          <p className="label text-xs uppercase tracking-[0.18em] text-ink-soft">
+            {label}
+          </p>
+          <h2 className="mt-1.5 display text-3xl leading-tight text-ink sm:text-4xl lg:text-[2.9rem]">
+            {heading}
+          </h2>
+        </div>
+        <p className="text-base leading-relaxed text-ink-soft md:text-[1.05rem]">
+          {lead}
+        </p>
+      </div>
+
+      {/* auto-fit, not a fixed column count: a section holds two
+          products today and three the day Balanced comes back, and
+          auto-fit drops the empty track instead of leaving a hole where
+          a third card would be. */}
+      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(17.5rem,1fr))]">
+        {products.map((product) => (
+          <RangeCard key={product.slug} product={product} />
+        ))}
+      </div>
+    </section>
   );
 }

@@ -63,6 +63,15 @@ export type Product = {
    * so bringing it back is deleting this one line.
    */
   unlisted?: boolean;
+  /**
+   * The small pill at the top of a card on the range page, and the
+   * mood line under the blend's notes. Client copy, from their preview
+   * of that page. Both optional: a card without them simply renders
+   * without, which is how a blend that is not on sale yet gets onto the
+   * page the day it is.
+   */
+  tag?: string;
+  mood?: string;
   /** The oils in the blend, and what each one does. */
   notes: { name: string; note: string }[];
   /** Full ingredient list, as it would appear on the label. */
@@ -236,6 +245,8 @@ const ROLLER_BASE_NOTES = [
 const ALL_PRODUCTS: Product[] = [
   {
     slug: "floral-balm",
+    tag: "The romantic one",
+    mood: "Soft, warm and quietly sweet.",
     /* The second shot is Floral's own open jar rather than the shared
        whipped-texture photo: same subject, but it is this jar, lit
        from the left with the shadow leading into it. Cropped to 4:5
@@ -277,6 +288,8 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     slug: "suede-balm",
+    tag: "The quiet one",
+    mood: "Warm, resinous and grounding, like sun-warmed suede.",
     /* Suede's own open jar, same as Floral: cropped to 4:5 from a 16:9
        original, centred on the jar. Balanced is the last one still on
        TEXTURE_PHOTO. */
@@ -343,6 +356,8 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     slug: "floral-roller",
+    tag: "Wear alone or over the Floral whipped tallow",
+    mood: "Soft, warm and quietly sweet.",
     photos: [ROLLER_PHOTO],
     order: 4,
     format: "roller",
@@ -376,6 +391,8 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     slug: "suede-roller",
+    tag: "Wear alone or over the Suede whipped tallow",
+    mood: "Warm, resinous and grounding.",
     photos: [ROLLER_PHOTO],
     order: 5,
     format: "roller",
@@ -527,6 +544,7 @@ function pairFor(name: string, order: number): Product[] {
       order,
       format: "set",
       tagline: "Whipped tallow and perfume oil, one blend",
+      tag: "Gift-ready",
       priceCents: PAIR_PRICE_CENTS,
       size: `${balm.size} + ${roller.size}`,
       description: `${name} in both forms \u2014 the whipped tallow and the perfume oil, blended from the same oils. The whipped tallow goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
