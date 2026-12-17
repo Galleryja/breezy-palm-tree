@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddToCart } from "@/components/add-to-cart";
+import { BuyBox } from "@/components/buy-box";
+import { IngredientCarousel } from "@/components/ingredient-carousel";
 import { ProductGallery } from "@/components/product-gallery";
+import { INGREDIENTS } from "@/data/ingredients";
+import {
+  BALM_CHIPS,
+  BASE_MAP,
+  RITUAL,
+  TEXTURE_CAPTIONS,
+  TEXTURE_HEADING,
+  faqFor,
+} from "@/data/product-page";
 import {
   BASE_TOGETHER_HEADING,
   BASE_TOGETHER_POINTS,
@@ -14,6 +24,7 @@ import {
   type Product,
   BASE_LEAD,
   BASE_LEAD_BODY,
+  TEXTURE_PHOTO,
   baseNotesFor,
   formatLabel,
   formatPrice,
@@ -40,12 +51,22 @@ type PageProps = { params: Promise<{ slug: string }> };
  * a screen reader listing headings still finds The Blend, How to Use and the
  * rest, whether or not they are open.
  *
- * All of them start closed. The price, the button and the description sit
- * above this, so nothing needed to buy is behind a click.
+ * All start closed but Benefits, which the client's preview has open: it
+ * is the list of reasons to buy, and the reader is on the page to read
+ * it. The price, the button and the description sit above all of this,
+ * so nothing needed to buy is behind a click.
  */
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({
+  title,
+  children,
+  open = false,
+}: {
+  title: string;
+  children: ReactNode;
+  open?: boolean;
+}) {
   return (
-    <details className="group border-t border-line">
+    <details open={open} className="group border-t border-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
         {/* The felt-tip hand, as on the FAQ: these panel titles are
             the same kind of thing, a question the reader opens. The
@@ -129,6 +150,42 @@ export default async function ProductPage({ params }: PageProps) {
       ? PRODUCTS.filter((p) => p.name === product.name && p.format !== "set")
       : [];
 
+  // The gift pair that holds this product, for the upsell next to the
+  // button. Only from a balm: from a roller the pair is the other
+  // way round, and a set is already the pair.
+  const pair =
+    product.format === "balm"
+      ? PRODUCTS.find((p) => p.format === "set" && p.name === product.name)
+      : undefined;
+
+  // What goes in this jar, for the carousel: the shared base, then the
+  // oils of this blend. A roller's base is jojoba alone.
+  const inside = INGREDIENTS.filter((i) =>
+    i.kind === "base"
+      ? product.format === "roller"
+        ? i.slug === "jojoba"
+        : true
+      : i.usedIn.includes(product.name),
+  );
+
+  const faqs = faqFor(product);
+
+  // Three things to look at next: the same blend as an oil, the pair
+  // that holds both, and the other blend in this format. Whichever of
+  // them exist, de-duplicated, and never this product itself.
+  const alsoLike = [
+    sibling,
+    pair,
+    PRODUCTS.find(
+      (p) => p.format === product.format && p.name !== product.name,
+    ),
+  ].filter(
+    (p, i, all): p is Product =>
+      Boolean(p) &&
+      p!.slug !== product.slug &&
+      all.findIndex((q) => q?.slug === p!.slug) === i,
+  );
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -192,11 +249,37 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
 
-          <p className="mt-6 label text-2xl tabular-nums text-ink">
-            {formatPrice(product.priceCents)}
-          </p>
+          {/* The four claims as pills, between the description and the
+              price. Each one shortens a line of BASE_TOGETHER_POINTS
+              rather than adding a claim. A roller makes none of them. */}
+          {product.format !== "roller" ? (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {BALM_CHIPS.map((chip) => (
+                <li
+                  key={chip}
+                  className="rounded-full bg-paper-deep px-3.5 py-1.5 label text-xs text-ink-soft"
+                >
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-          <AddToCart slug={product.slug} className="mt-6 w-full sm:w-auto" />
+          <div className="mt-6">
+            <BuyBox
+              slug={product.slug}
+              priceCents={product.priceCents}
+              pair={
+                pair
+                  ? {
+                      slug: pair.slug,
+                      priceCents: pair.priceCents,
+                      label: `Make it the ${pair.name} Pair: add the matching perfume oil`,
+                    }
+                  : undefined
+              }
+            />
+          </div>
 
           <p className="mt-5 text-sm text-ink-faint">
             Best for: {product.bestFor}
@@ -233,35 +316,33 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
 
-          {/* What the base does, kept out in the open under the description
-              rather than folded into The Base below. It is the case for the
-              balm, so it should not need a click. Not for a roller: that is
-              jojoba alone and has no base to work together. A set holds a
-              jar, so it gets the block. */}
-          {product.format !== "roller" ? (
-            <section className="mt-8">
-              <h2 className="display text-lg text-ink">
-                {BASE_TOGETHER_HEADING}
-              </h2>
-              <ul className="mt-3 space-y-2">
-                {BASE_TOGETHER_POINTS.map((point) => (
-                  <li key={point} className="flex gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
-                    />
-                    <span className="text-sm leading-relaxed text-ink-soft">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
           {/* The detail, as an accordion. Everything needed to buy — price,
               button, description — stays above it. */}
           <div className="mt-10 border-b border-line">
+            {/* What the base does. It used to sit open above the
+                accordion under its own heading; the client's preview
+                makes it the first panel and leaves it open, which puts
+                it in the same stack as the rest without hiding it. Not
+                for a roller: that is jojoba alone and has no base to
+                work together. A set holds a jar, so it gets the panel. */}
+            {product.format !== "roller" ? (
+              <Panel title={BASE_TOGETHER_HEADING} open>
+                <ul className="space-y-2">
+                  {BASE_TOGETHER_POINTS.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
+                      />
+                      <span className="text-sm leading-relaxed text-ink-soft">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            ) : null}
+
             <Panel
               title={product.format === "roller" ? "The Carrier" : "The Base"}
             >
@@ -352,6 +433,213 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+
+      {/* ---- The long half of the page -------------------------------
+          Everything above sells the jar; everything below is for the
+          reader who has not decided yet. From the client's preview,
+          generalised so every blend gets the same page. */}
+
+      {product.format !== "roller" ? (
+        <section className="rule mt-16 pt-12">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+            The texture
+          </p>
+          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+            {TEXTURE_HEADING}
+          </h2>
+          {/* The two shots of the whip itself, not of this blend: the
+              base is identical in all three, so one pair of frames is
+              honest on every page. */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {[TEXTURE_PHOTO, "/products/open-jar-square.jpg"].map((src, i) => (
+              <figure
+                key={src}
+                className="overflow-hidden rounded-2xl border border-line bg-paper-deep"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <figcaption className="p-5">
+                  <p className="display text-base text-ink">
+                    {TEXTURE_CAPTIONS[i].title}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-soft">
+                    {TEXTURE_CAPTIONS[i].note}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {product.format !== "roller" ? (
+        <section className="rule mt-16 pt-12">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+            How it works
+          </p>
+          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+            Four lipids. One job each.
+          </h2>
+          {/* A definition list, not a table: each row is a term and
+              what it does, which is what a dl is. The arrow is
+              decoration and is dropped where the row stacks. */}
+          <dl className="mt-6 border-t border-line">
+            {BASE_MAP.map((row) => (
+              <div
+                key={row.material}
+                className="grid items-center gap-x-5 gap-y-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.5fr)]"
+              >
+                <dt className="display text-lg uppercase tracking-[0.02em] text-ink sm:text-xl">
+                  {row.material}
+                </dt>
+                <span
+                  aria-hidden="true"
+                  className="hidden text-lg text-ink-faint sm:block"
+                >
+                  &rarr;
+                </span>
+                <dd className="text-base leading-relaxed text-ink-soft">
+                  {row.does}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
+      <section className="rule mt-16 pt-12">
+        <IngredientCarousel items={inside} />
+      </section>
+
+      {product.format !== "roller" ? (
+        <section className="rule mt-16 pt-12">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+            The ritual
+          </p>
+          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+            A little goes a long way.
+          </h2>
+          <ol className="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
+            {RITUAL.map((step) => (
+              <li
+                key={step.step}
+                className="rounded-2xl border border-line bg-paper-deep p-6"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
+                  {step.step}
+                </span>
+                <h3 className="mt-4 display text-lg text-ink">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                  {step.note}
+                </p>
+              </li>
+            ))}
+            {/* The fourth step only exists where the blend is also sold
+                as an oil, so it names that product rather than being a
+                fixed string. */}
+            {sibling ? (
+              <li className="rounded-2xl border border-line bg-paper-deep p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
+                  +
+                </span>
+                <h3 className="mt-4 display text-lg text-ink">
+                  Layer the scent
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                  Roll the{" "}
+                  <Link
+                    href={`/products/${sibling.slug}`}
+                    className="underline underline-offset-4 hover:text-ink"
+                  >
+                    {sibling.name} perfume oil
+                  </Link>{" "}
+                  on top. The whipped tallow holds it, so it lasts longer.
+                </p>
+              </li>
+            ) : null}
+          </ol>
+        </section>
+      ) : null}
+
+      {product.format !== "roller" ? (
+        <section className="rule mt-16 pt-12">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+            Good to know
+          </p>
+          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+            Questions about {product.name}.
+          </h2>
+          <div className="mt-6 border-t border-line">
+            {faqs.map((f) => (
+              <details key={f.q} className="group border-b border-line py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  {/* The felt-tip hand, as everywhere the site asks a
+                      question the reader opens. */}
+                  <h3 className="font-marker text-xl leading-snug text-ink">
+                    {f.q}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-xl text-ink-faint transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink-soft">
+                  {f.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {alsoLike.length > 0 ? (
+        <section className="rule mt-16 pt-12">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+            Complete your ritual
+          </p>
+          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+            Pairs well with.
+          </h2>
+          <ul className="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))]">
+            {alsoLike.map((other) => (
+              <li key={other.slug}>
+                <Link
+                  href={`/products/${other.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper-deep transition-colors hover:border-ink"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={other.photos?.[0] ?? TEXTURE_PHOTO}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div className="flex flex-1 items-end justify-between gap-3 p-5">
+                    <div>
+                      <h3 className="font-cloister text-xl leading-none text-ink">
+                        {other.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-ink-soft">
+                        {formatLabel(other.format)} &middot; {other.size}
+                      </p>
+                    </div>
+                    <span className="label shrink-0 text-base tabular-nums text-ink">
+                      {formatPrice(other.priceCents)}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <nav className="rule mt-20 flex flex-wrap justify-between gap-4 pt-8 text-sm">
         {previous ? (

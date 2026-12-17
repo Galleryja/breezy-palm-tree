@@ -217,10 +217,22 @@ export const BASE_SHORT =
 /**
  * The base every balm shares, and the jojoba the rollers are built on.
  *
- * Client-written copy — keep the wording unless asked to change it. It stays
- * to composition and feel ("naturally carries vitamins A, D, E and K",
- * "used as a skin balm for centuries") and never says the product treats
- * anything, which is the line that separates a cosmetic from a drug claim.
+ * Client-written copy — keep the wording unless asked to change it.
+ *
+ * Tallow and squalane stay to composition and feel ("naturally carries
+ * vitamins A, D, E and K", "used on skin for centuries") and never say
+ * the product treats anything, which is the line that separates a
+ * cosmetic from a drug claim.
+ *
+ * Mango butter and jojoba were rewritten from the client's second
+ * preview of the product page. Both ended on "comforting for skin that
+ * feels irritated" there: the rules at the top of data/ingredients.ts
+ * put irritation among the conditions never to name and "calms" among
+ * the unsafe verbs, and that file says not to move such a line onto a
+ * product page without raising it. It was raised and the client chose
+ * to soften it, so both now read "comforting on skin that feels dry and
+ * tight", which is the phrasing already used in BASE_TOGETHER_POINTS.
+ * Everything else in those two lines is the client's as written.
  */
 const BALM_BASE_NOTES = [
   {
@@ -229,11 +241,11 @@ const BALM_BASE_NOTES = [
   },
   {
     name: "Organic mango butter",
-    note: "Pressed from the seed of the mango. Naturally rich in vitamin E, it is velvety and slow to fade, giving the whipped tallow its cushioned texture and leaving a soft layer of moisture that lasts well into the day. It carries almost no scent of its own, so it leaves the blend on top to do the talking.",
+    note: "Deeply moisturizes dry skin and supports the skin barrier. Comforting on skin that feels dry and tight, and it gives the whipped tallow its creamy structure. It carries almost no scent of its own, so it leaves the blend on top to do the talking.",
   },
   {
     name: "Organic jojoba oil",
-    note: "Native to the Sonoran Desert. Jojoba is a liquid wax and the closest match to skin's natural oils found in any plant, so it sinks in easily and feels right at home on skin. Lightweight and naturally rich in vitamin E, it lightens the whipped tallow and leaves a silky, glowing finish.",
+    note: "Native to the Sonoran Desert. Sebum-like balance: it mimics skin's natural oils, so it feels light and absorbs easily. Softens and locks in moisture over damp skin. Rich in vitamin E. Comforting on skin that feels dry and tight.",
   },
   {
     name: "Squalane",

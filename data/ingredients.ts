@@ -134,8 +134,12 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "mango-butter",
     monogram: "Mb",
     role: "Richness and structure.",
+    /* Client copy, from their second preview of the product page, with
+       its closing clause softened off "skin that feels irritated" at
+       the client's direction: see the note on BALM_BASE_NOTES in
+       data/products.ts. */
     blurb:
-      "A plant butter high in stearic acid that adds a creamy, cushioned feel and helps the whipped tallow hold its shape. It is naturally stable and slow to oxidize.",
+      "Deeply moisturizes dry skin and supports the skin barrier. Comforting on skin that feels dry and tight, and it gives the whipped tallow its creamy structure.",
     worthKnowing: "Contains natural vitamin E.",
     image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
@@ -161,8 +165,9 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "jojoba",
     monogram: "Jo",
     role: "The skin-matching lipid.",
+    /* Client copy, from their second preview of the product page. */
     blurb:
-      "Technically a liquid wax, not an oil. Its wax esters closely resemble those in skin's natural oils, so it spreads easily and absorbs without residue.",
+      "Sebum-like balance: mimics skin's natural oils, so it feels light and absorbs easily. Softens and locks in moisture over damp skin. Rich in vitamin E. Comforting on skin that feels dry and tight.",
     worthKnowing: "Wax esters make up roughly a quarter of human sebum.",
     image: "/ingredients/jojoba.jpg",
     name: "Organic jojoba oil",

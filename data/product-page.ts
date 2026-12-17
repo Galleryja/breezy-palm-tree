@@ -1,0 +1,143 @@
+/**
+ * Copy for the long half of a product page: everything below the buy
+ * block.
+ *
+ * From the client's preview of the Floral page, with the whipped tallow
+ * written for one blend and generalised here so every blend gets the
+ * same page. The per-blend parts are the scent question in the FAQ and
+ * the layering step, both of which read the product they are shown on.
+ *
+ * CLAIMS. The same rules as data/ingredients.ts apply to every line in
+ * this file, because these are on a page that sells a product rather
+ * than on a reference page: say what the material is or does, never
+ * that the product treats, heals, repairs or prevents anything, and
+ * never name a condition. Where the client's preview went past that it
+ * has been pulled back to wording already used elsewhere on the site,
+ * and each of those is noted where it happens.
+ */
+
+import type { Product } from "@/data/products";
+
+/**
+ * The pills under the buy button. Four short claims, each one a
+ * shortening of a line in BASE_TOGETHER_POINTS rather than a new claim.
+ *
+ * "Supports skin's natural barrier" is a structure claim and is on the
+ * page at the client's choice -- see the note on BASE_TOGETHER_POINTS in
+ * data/products.ts. It is repeated here in exactly that form, not in the
+ * preview's looser "Supports the skin barrier".
+ *
+ * Balms and sets. A roller is scent and makes none of these claims.
+ */
+export const BALM_CHIPS = [
+  "Locks in moisture",
+  "Supports skin's natural barrier",
+  "Visibly softer skin",
+  "No synthetic fragrance",
+];
+
+/** The two texture frames, under the buy block. Balms and sets. */
+export const TEXTURE_HEADING = "Whipped, cloud-like.";
+export const TEXTURE_CAPTIONS: { title: string; note: string }[] = [
+  { title: "Lighter-feeling tallow whip.", note: "Whipped, not poured." },
+  { title: "Soft, melts in.", note: "Warms on contact and sinks in." },
+];
+
+/**
+ * The material-to-benefit map: what each of the four does, in one line.
+ *
+ * These restate BALM_BASE_NOTES in data/products.ts in a few words each.
+ * Nothing here says anything those notes do not.
+ */
+export const BASE_MAP: { material: string; does: string }[] = [
+  {
+    material: "Tallow",
+    does: "Seals in moisture. Naturally carries vitamins A, D, E and K.",
+  },
+  { material: "Mango butter", does: "Rich softness and structure." },
+  {
+    material: "Jojoba",
+    does: "Skin-matching wax esters, so it absorbs easily.",
+  },
+  { material: "Squalane", does: "A silky, weightless finish." },
+];
+
+/**
+ * The three steps, plus a fourth that only appears where the blend is
+ * also sold as a perfume oil. The fourth's copy names that product at
+ * render time, so it is a function of the sibling rather than a string.
+ */
+export const RITUAL: { step: string; title: string; note: string }[] = [
+  {
+    step: "1",
+    title: "Scoop",
+    note: "A small amount, about the size of a pea for your face.",
+  },
+  {
+    step: "2",
+    title: "Warm",
+    note: "Rub between your fingertips until it melts.",
+  },
+  {
+    step: "3",
+    title: "Press in",
+    note: "On clean, damp skin. Let it soak in.",
+  },
+];
+
+export type Faq = { q: string; a: string };
+
+/**
+ * The questions under a whipped tallow, in the felt-tip hand the site
+ * keeps for questions.
+ *
+ * Two of the client's five were rewritten rather than used as written:
+ *
+ * - "What if it arrives warm?" is answered with the site's own
+ *   instruction (cool it, then let it sit overnight), not the preview's
+ *   "it usually firms up within a few hours", because the two
+ *   contradicted each other and the site's is the one on the shipping
+ *   page and in WARM_JAR_NOTE.
+ * - The same answer says we will sort it out rather than promising a
+ *   replacement. The returns policy says the first and not the second,
+ *   and a product page is not the place to widen a policy.
+ */
+const SHARED_FAQ: Faq[] = [
+  {
+    q: "Will it feel greasy?",
+    a: "No. Whipping makes it light, and jojoba and squalane help it absorb. Start small; you can always add more.",
+  },
+  {
+    q: "Day or night?",
+    a: "Both. Morning or night, or after a day outside.",
+  },
+  {
+    q: "Can I use it on my body?",
+    a: "Yes: hands, elbows, heels, anywhere that feels dry.",
+  },
+  {
+    q: "What if it arrives warm?",
+    a: "Cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected. If a jar arrives liquid and you would rather not have it, tell us and we will sort it out.",
+  },
+];
+
+/** The scent question, which is the one answer that is per blend. */
+const SCENT_ANSWER: Record<string, string> = {
+  Floral:
+    "Soft by design. It is strongest in the jar and settles into a quiet, skin-close floral once it warms on you.",
+  Suede:
+    "Soft by design. The resins open with skin heat over the first half hour rather than announcing themselves.",
+  Balanced:
+    "The lightest of the three. It stays close and fades sooner than the other two, which is the point of it.",
+};
+
+export function faqFor(product: Product): Faq[] {
+  const scent = SCENT_ANSWER[product.name];
+  return scent
+    ? [
+        ...SHARED_FAQ.slice(0, 3),
+        { q: "How strong is the scent?", a: scent },
+        SHARED_FAQ[3],
+      ]
+    : SHARED_FAQ;
+}
