@@ -84,22 +84,52 @@ export default function IngredientsPage() {
         <EssenceList items={oils} blends={LISTED_BLENDS} />
       </Section>
 
-      <section className="wrap rule py-14 text-center lg:py-20">
-        <Link
-          href="/products"
-          className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3 label text-sm text-paper transition-colors hover:bg-accent"
-        >
-          See the range &rarr;
-        </Link>
-        {/* The line that keeps this page a reference rather than
+      {/* The closing band, on the client's photograph.
+
+          Full-bleed: <main> carries no padding, so the section sits
+          outside the .wrap cap and the div inside it puts the cap back.
+          isolate keeps the -z-10 on the picture and the veil local to
+          this section rather than sending them behind the page.
+
+          A white veil rather than a dark scrim, because the page above
+          is paper and the type here stays ink. The strength is measured
+          on the painted glyphs over this exact crop, not guessed: the
+          dark green of the wave runs straight through the middle of the
+          band, which is where the small print sits. */}
+      <section className="relative isolate overflow-hidden py-16 text-center lg:py-24">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ingredients/wave.jpg"
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_32%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-white/62"
+        />
+
+        <div className="wrap">
+          {/* The client's line, in the felt-tip hand the site keeps for
+              the one phrase a page says in its own voice. */}
+          <p className="font-marker text-2xl leading-snug text-ink sm:text-[1.75rem]">
+            Keeping it Clean
+          </p>
+          <Link
+            href="/products"
+            className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3 label text-sm text-paper transition-colors hover:bg-accent"
+          >
+            See the range &rarr;
+          </Link>
+          {/* The line that keeps this page a reference rather than
             labeling. It is why the entries may say what a material is
             documented to do at all: see the header of
             data/ingredients.ts. */}
-        <p className="mx-auto mt-7 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
-          This page describes raw ingredients, not finished products. Six
-          products are cosmetics and are not intended to diagnose, treat, cure
-          or prevent any disease. Patch test before first use.
-        </p>
+          <p className="mx-auto mt-7 max-w-[60ch] text-sm leading-relaxed text-ink">
+            This page describes raw ingredients, not finished products. Six
+            products are cosmetics and are not intended to diagnose, treat, cure
+            or prevent any disease. Patch test before first use.
+          </p>
+        </div>
       </section>
     </>
   );
