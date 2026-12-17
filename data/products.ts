@@ -153,6 +153,20 @@ export const ROLLER_PHOTO = "/products/roller-bottle.jpg";
 export const WARM_JAR_NOTE =
   "If your jar arrives warm or hot from transit, cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected.";
 
+/**
+ * Opens The Base panel on a product page, above the four materials
+ * themselves. Client copy. Not shown on a roller, where the panel is The
+ * Carrier and names jojoba alone -- this paragraph is about the four
+ * working together, which a roller has no claim to.
+ */
+export const BASE_LEAD = "Foundation formulated to work with your skin.";
+
+export const BASE_LEAD_BODY =
+  "Grass-fed tallow, mango butter, jojoba and squalane are each selected " +
+  "for a specific role and used at deliberate levels. Together they " +
+  "replenish the lipids found in skin's outer layer, help limit moisture " +
+  "loss and support a smooth, resilient-looking barrier.";
+
 export const BASE_TOGETHER_HEADING = "What base + blends do:";
 
 /** Shown on the product page, under the four base materials. */
@@ -191,15 +205,15 @@ export const BASE_SHORT =
 const BALM_BASE_NOTES = [
   {
     name: "Grass-fed beef tallow",
-    note: "Lipids your skin recognizes. Mimicking the skin's natural oils, tallow melts in easily and leaves skin soft and supple. It naturally carries vitamins A, D, E, and K, and has been used as a skin balm for centuries.",
+    note: "Lipids your skin recognizes. Mimicking the skin's natural oils, tallow melts in easily and leaves skin soft and supple. It naturally carries vitamins A, D, E, and K, and has been used on skin for centuries.",
   },
   {
     name: "Organic mango butter",
-    note: "Pressed from the seed of the mango. Naturally rich in vitamin E, it is velvety and slow to fade, giving the balm its cushioned texture and leaving a soft layer of moisture that lasts well into the day. It carries almost no scent of its own, so it leaves the blend on top to do the talking.",
+    note: "Pressed from the seed of the mango. Naturally rich in vitamin E, it is velvety and slow to fade, giving the whipped tallow its cushioned texture and leaving a soft layer of moisture that lasts well into the day. It carries almost no scent of its own, so it leaves the blend on top to do the talking.",
   },
   {
     name: "Organic jojoba oil",
-    note: "Native to the Sonoran Desert. Jojoba is a liquid wax and the closest match to skin's natural oils found in any plant, so it sinks in easily and feels right at home on skin. Lightweight and naturally rich in vitamin E, it lightens the balm and leaves a silky, glowing finish.",
+    note: "Native to the Sonoran Desert. Jojoba is a liquid wax and the closest match to skin's natural oils found in any plant, so it sinks in easily and feels right at home on skin. Lightweight and naturally rich in vitamin E, it lightens the whipped tallow and leaves a silky, glowing finish.",
   },
   {
     name: "Squalane",
@@ -236,13 +250,13 @@ const ALL_PRODUCTS: Product[] = [
     priceCents: 2800,
     size: ".88 oz (25 g)",
     description:
-      "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the balms, and the one to pick if florals are what you came for.",
+      "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
     blurb:
       "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base, never dessert \u2014 properly floral.",
     notes: [
       {
         name: "Organic jasmine absolute",
-        note: "Prized in skincare and perfumery for centuries, Jasminum grandiflorum gives the balm its warm floral heart and a scent that lasts for hours. Jasmine can't be steam-distilled — the heat destroys it — so an absolute is the only honest way to get it, and it costs accordingly. What you're paying for is why this reads as a flower and not as candy.",
+        note: "Prized in skincare and perfumery for centuries, Jasminum grandiflorum gives the whipped tallow its warm floral heart and a scent that lasts for hours. Jasmine can't be steam-distilled — the heat destroys it — so an absolute is the only honest way to get it, and it costs accordingly. What you're paying for is why this reads as a flower and not as candy.",
       },
       {
         name: "Organic ylang ylang oil",
@@ -250,7 +264,7 @@ const ALL_PRODUCTS: Product[] = [
       },
       {
         name: "Organic vanilla CO2 extract",
-        note: "Extracted from cured Vanilla planifolia beans using supercritical CO2, a solvent-free method that preserves the bean's full profile. Naturally contains vanillin, an antioxidant that helps keep the balm's oils fresh, and adds a warm base that lingers after the florals fade.",
+        note: "Extracted from cured Vanilla planifolia beans using supercritical CO2, a solvent-free method that preserves the bean's full profile. Naturally contains vanillin, an antioxidant that helps keep the oils fresh, and adds a warm base that lingers after the florals fade.",
       },
     ],
     ingredients: `${TALLOW_BASE}, organic jasmine absolute (Jasminum Grandiflorum), organic ylang ylang oil (Cananga Odorata), organic vanilla CO2 extract (Vanilla Planifolia).`,
@@ -349,7 +363,7 @@ const ALL_PRODUCTS: Product[] = [
       },
       {
         name: "Organic vanilla CO2 extract",
-        note: "Extracted from cured Vanilla planifolia beans using supercritical CO2, a solvent-free method that preserves the bean's full profile. Naturally contains vanillin, an antioxidant that helps keep the balm's oils fresh, and adds a warm base that lingers after the florals fade.",
+        note: "Extracted from cured Vanilla planifolia beans using supercritical CO2, a solvent-free method that preserves the bean's full profile. Naturally contains vanillin, an antioxidant that helps keep the oils fresh, and adds a warm base that lingers after the florals fade.",
       },
     ],
     ingredients: `${ROLLER_BASE}, organic jasmine absolute (Jasminum Grandiflorum), organic ylang ylang oil (Cananga Odorata), organic vanilla CO2 extract (Vanilla Planifolia).`,
@@ -370,7 +384,7 @@ const ALL_PRODUCTS: Product[] = [
     priceCents: 2200,
     size: "10 ml",
     description:
-      "Suede. The same two resins as the balm — frankincense and myrrh — in organic jojoba. Dry, warm and quiet, it stays close to the skin rather than filling a room, which is the point. Deliberately kept to two oils; the blend is stronger for not being softened.",
+      "Suede. The same two resins as the whipped tallow — frankincense and myrrh — in organic jojoba. Dry, warm and quiet, it stays close to the skin rather than filling a room, which is the point. Deliberately kept to two oils; the blend is stronger for not being softened.",
     notes: [
       {
         name: "Organic frankincense oil",
@@ -512,15 +526,15 @@ function pairFor(name: string, order: number): Product[] {
       slug,
       order,
       format: "set",
-      tagline: "The whip and the perfume oil, one blend",
+      tagline: "Whipped tallow and perfume oil, one blend",
       priceCents: PAIR_PRICE_CENTS,
       size: `${balm.size} + ${roller.size}`,
-      description: `${name} in both forms \u2014 the whipped tallow balm and the perfume oil, blended from the same oils. The balm goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
+      description: `${name} in both forms \u2014 the whipped tallow and the perfume oil, blended from the same oils. The whipped tallow goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
       blurb:
-        "Balm first, scent second. The whipped tallow balm leaves skin soft and cushioned; the oil carries the same blend in jojoba, with no alcohol and no spray. Better together, and an easy gift.",
-      ingredients: `Balm \u2014 ${balm.ingredients} Perfume oil \u2014 ${roller.ingredients}`,
+        "Whipped tallow first, scent second. The whipped tallow leaves skin soft and cushioned; the oil carries the same blend in jojoba, with no alcohol and no spray. Better together, and an easy gift.",
+      ingredients: `Whipped tallow \u2014 ${balm.ingredients} Perfume oil \u2014 ${roller.ingredients}`,
       howToUse:
-        "Balm first, oil second. Warm a little balm between your fingers and press it into damp skin. Then roll the oil at the pulse points \u2014 wrists, throat, behind the ears. Patch test both on a small area before first use.",
+        "Whipped tallow first, oil second. Warm a little between your fingers and press it into damp skin. Then roll the oil at the pulse points \u2014 wrists, throat, behind the ears. Patch test both on a small area before first use.",
       photos: [`/products/${slug}-1.jpg`],
     },
   ];
@@ -571,9 +585,9 @@ export function baseNotesFor(format: Format): { name: string; note: string }[] {
 }
 
 export function formatLabel(format: Format): string {
-  if (format === "balm") return "Whipped tallow balm";
+  if (format === "balm") return "Whipped tallow";
   if (format === "roller") return "Perfume roller";
-  return "Balm and perfume oil";
+  return "Whipped tallow and perfume oil";
 }
 
 export function formatPrice(cents: number): string {

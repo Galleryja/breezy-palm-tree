@@ -84,15 +84,38 @@ export type Ingredient = {
    * Optional, and more valuable than another bullet when it applies.
    */
   caveat?: string;
+
+  /* ---- The four fields the reference page renders ----------------------
+   *
+   * composition, properties and caveat above are NOT on the page any more.
+   * They stay here because they are the record behind these four lines and
+   * because scripts/ingredient-dossier.ts prints them, but the page itself
+   * shows only what follows. Client copy, from their own preview of the
+   * page: keep the wording unless asked.
+   */
+
+  /** Two letters for the circular monogram at the head of a row. */
+  monogram: string;
+  /** The one-line job, under the botanical name. */
+  role: string;
+  /** The paragraph a row opens on. */
+  blurb: string;
+  /** The single fact under "Worth knowing". */
+  worthKnowing: string;
 };
 
 export const INGREDIENTS: Ingredient[] = [
   {
     slug: "tallow",
+    monogram: "Tl",
+    role: "The lipid foundation.",
+    blurb:
+      "Rendered from grass-fed suet and purified until clean and nearly scentless. Its fatty acid profile, rich in oleic, palmitic and stearic acids, closely resembles the lipids in skin's outer layer, so it absorbs and softens without a greasy feel.",
+    worthKnowing:
+      "Grass-fed tallow naturally contains fat-soluble vitamins A, D, E and K, plus CLA.",
     image: "/ingredients/tallow.jpg",
     name: "Grass-fed beef tallow",
-    summary:
-      "Deep moisture. Carries vitamins A, D, E and K.",
+    summary: "Deep moisture. Carries vitamins A, D, E and K.",
     source: "Bos taurus",
     kind: "base",
     usedIn: [],
@@ -109,10 +132,14 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "mango-butter",
+    monogram: "Mb",
+    role: "Richness and structure.",
+    blurb:
+      "A plant butter high in stearic acid that adds a creamy, cushioned feel and helps the whipped tallow hold its shape. It is naturally stable and slow to oxidize.",
+    worthKnowing: "Contains natural vitamin E.",
     image: "/ingredients/mango-butter.jpg",
     name: "Organic mango butter",
-    summary:
-      "Softens and smooths. Velvety, and slow to fade.",
+    summary: "Softens and smooths. Velvety, and slow to fade.",
     source: "Mangifera indica",
     kind: "base",
     usedIn: [],
@@ -132,10 +159,14 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jojoba",
+    monogram: "Jo",
+    role: "The skin-matching lipid.",
+    blurb:
+      "Technically a liquid wax, not an oil. Its wax esters closely resemble those in skin's natural oils, so it spreads easily and absorbs without residue.",
+    worthKnowing: "Wax esters make up roughly a quarter of human sebum.",
     image: "/ingredients/jojoba.jpg",
     name: "Organic jojoba oil",
-    summary:
-      "Light and absorbs fast. No greasy feel.",
+    summary: "Light and absorbs fast. No greasy feel.",
     source: "Simmondsia chinensis",
     kind: "base",
     usedIn: [],
@@ -150,6 +181,11 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "squalane",
+    monogram: "Sq",
+    role: "The silky finish.",
+    blurb:
+      "A stable, lightweight form of squalene, a lipid your skin produces naturally. It leaves a smooth, weightless finish and resists oxidation, which helps keep the blend fresh.",
+    worthKnowing: "Well tolerated and rarely irritating.",
     image: "/ingredients/squalane.jpg",
     name: "Squalane",
     summary:
@@ -170,10 +206,13 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "jasmine",
+    monogram: "Ja",
+    role: "The heart of Floral.",
+    blurb: "Rich, heady and luminous: the classic note of fine perfumery.",
+    worthKnowing: "Potent even in tiny amounts, so it is used sparingly.",
     image: "/ingredients/jasmine.jpg",
     name: "Organic jasmine absolute",
-    summary:
-      "Supporting skin, uplifting compounds, floral.",
+    summary: "Supporting skin, uplifting compounds, floral.",
     source: "Jasminum grandiflorum",
     kind: "oil",
     usedIn: ["Floral"],
@@ -190,10 +229,14 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "vanilla",
+    monogram: "Va",
+    role: "Warmth and softness.",
+    blurb:
+      "Extracted with carbon dioxide for a clean, true vanilla that rounds out the blend.",
+    worthKnowing: "CO2 extraction uses no harsh solvents.",
     image: "/ingredients/vanilla.jpg",
     name: "Organic vanilla CO2 extract",
-    summary:
-      "Helps add a buffer to skin stress. Calming. Warm, not sweet.",
+    summary: "Helps add a buffer to skin stress. Calming. Warm, not sweet.",
     source: "Vanilla planifolia",
     kind: "oil",
     usedIn: ["Floral"],
@@ -214,10 +257,14 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "ylang-ylang",
+    monogram: "Yy",
+    role: "Sweet, creamy floral.",
+    blurb: "A tropical flower note that adds depth and sweetness to jasmine.",
+    worthKnowing:
+      "Like jasmine, it is kept at low levels. Patch test if your skin is reactive to florals.",
     image: "/ingredients/ylang-ylang.jpg",
     name: "Organic ylang ylang oil",
-    summary:
-      "Adds to softness. Balancing. Rounds the florals out.",
+    summary: "Adds to softness. Balancing. Rounds the florals out.",
     source: "Cananga odorata",
     kind: "oil",
     usedIn: ["Floral"],
@@ -232,6 +279,11 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "frankincense",
+    monogram: "Fr",
+    role: "Resinous and grounding.",
+    blurb:
+      "Bright, slightly citrusy resin that gives Suede its clean, quiet warmth.",
+    worthKnowing: "Treasured in perfumery since ancient times.",
     image: "/ingredients/frankincense.jpg",
     name: "Organic frankincense oil",
     summary:
@@ -253,6 +305,12 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "myrrh",
+    monogram: "My",
+    role: "Deep, warm resin.",
+    blurb:
+      "Smoky, earthy and soft, the base note that makes Suede feel like sun-warmed leather.",
+    worthKnowing:
+      "Pairs naturally with frankincense; the two have been blended together for millennia.",
     image: "/ingredients/myrrh.jpg",
     name: "Organic myrrh oil",
     summary:
@@ -275,6 +333,12 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "neroli",
+    monogram: "Ne",
+    role: "The lift in Balanced.",
+    blurb:
+      "Steam-distilled from bitter orange blossom: bright and green at the top, softly floral underneath.",
+    worthKnowing:
+      "It carries no furocoumarins, so unlike oils pressed from citrus peel it does not make skin sensitive to sunlight.",
     image: "/ingredients/neroli.jpg",
     name: "Organic neroli oil",
     summary:
@@ -292,6 +356,12 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     slug: "petitgrain",
+    monogram: "Pe",
+    role: "Crisp and green-edged.",
+    blurb:
+      "Distilled from the leaves and twigs of the same tree that gives neroli, which is why the two sit so naturally together.",
+    worthKnowing:
+      "Like neroli, it is free of furocoumarins and is not phototoxic.",
     image: "/ingredients/petitgrain.jpg",
     name: "Organic petitgrain oil",
     summary:
@@ -316,7 +386,8 @@ export const INGREDIENTS: Ingredient[] = [
  * material has an empty usedIn and is always kept.
  */
 export const LISTED_INGREDIENTS: Ingredient[] = INGREDIENTS.filter(
-  (i) => i.usedIn.length === 0 || i.usedIn.some((b) => LISTED_BLENDS.includes(b)),
+  (i) =>
+    i.usedIn.length === 0 || i.usedIn.some((b) => LISTED_BLENDS.includes(b)),
 );
 
 export function ingredientsByKind(kind: IngredientKind): Ingredient[] {

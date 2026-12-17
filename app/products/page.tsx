@@ -167,7 +167,9 @@ export default function ProductsPage() {
               the sentence sits on the heading's own baseline instead
               of floating in the middle of its cap height. */}
           <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
-            <h2 className="display-soft text-3xl text-ink-soft">The Whip</h2>
+            <h2 className="display-soft text-3xl text-ink-soft">
+              Whipped Tallow
+            </h2>
             {/* Client-written. */}
             <p className="text-base leading-relaxed text-ink-soft">
               A dreamy daily whip that helps hydrate, smooth, and nourish.
@@ -183,9 +185,7 @@ export default function ProductsPage() {
         {/* The id is load-bearing: components/site-header.tsx links to
             /products#rollers. */}
         <div id="rollers" className="rule mt-20 scroll-mt-24 pt-12">
-          <h2 className="display-soft text-3xl text-ink-soft">
-            The Perfume Oil
-          </h2>
+          <h2 className="display-soft text-3xl text-ink-soft">Perfume Oil</h2>
           <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {rollers.map((product) => (
               <ProductCard key={product.slug} product={product} />
@@ -202,7 +202,7 @@ export default function ProductsPage() {
           <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
             <h2 className="display-soft text-3xl text-ink-soft">Gift Sets</h2>
             <p className="text-base leading-relaxed text-ink-soft">
-              The Whip and The Perfume Oil in one blend, bought together.
+              Whipped Tallow and Perfume Oil in one blend, bought together.
             </p>
           </div>
           <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">

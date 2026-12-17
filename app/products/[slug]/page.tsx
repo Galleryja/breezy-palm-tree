@@ -12,6 +12,8 @@ import {
   PRODUCTS,
   getProduct,
   type Product,
+  BASE_LEAD,
+  BASE_LEAD_BODY,
   baseNotesFor,
   formatLabel,
   formatPrice,
@@ -257,6 +259,18 @@ export default async function ProductPage({ params }: PageProps) {
             <Panel
               title={product.format === "roller" ? "The Carrier" : "The Base"}
             >
+              {/* The client's paragraph on what the base is for, above the
+                  materials it is made of. Balm and set only: see BASE_LEAD. */}
+              {product.format !== "roller" ? (
+                <div className="mb-6">
+                  <p className="display-soft text-base leading-relaxed text-ink">
+                    {BASE_LEAD}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {BASE_LEAD_BODY}
+                  </p>
+                </div>
+              ) : null}
               <dl className="space-y-4">
                 {baseNotesFor(product.format).map((n) => (
                   <div key={n.name} className="rule pt-4">

@@ -18,8 +18,8 @@ export default function HomePage() {
           and flush under the photograph rather than inside the section
           below it.
 
-          The page showed The Whip over its own band and its cards,
-          then The Perfume Oil over its band and its cards. With two
+          The page showed Whipped Tallow over its own band and its
+          cards, then Perfume Oil over its band and its cards. With two
           blends on sale that was the same jar twice and the same
           bottle twice. It is now one band, one heading, and one card
           per thing Six makes, at the client's direction and after
@@ -78,7 +78,7 @@ export default function HomePage() {
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           <FormatCard
             eyebrow="Whipped tallow · 25 g"
-            title="The Whip"
+            title="Whipped Tallow"
             line="Melts in and leaves skin soft and supple."
             href="/products#balms"
             photo="/products/floral-balm-1.jpg"
@@ -89,7 +89,7 @@ export default function HomePage() {
           />
           <FormatCard
             eyebrow="Natural perfume · 10 ml"
-            title="The Perfume Oil"
+            title="Perfume Oil"
             line="Matching blends in jojoba. No spray. No alcohol. Just scent."
             href="/products#rollers"
             photo="/products/roller-bottle.jpg"
@@ -99,9 +99,9 @@ export default function HomePage() {
             options={rollers}
           />
           <FormatCard
-            eyebrow="The Whip + The Perfume Oil"
+            eyebrow="Whipped Tallow + Perfume Oil"
             title="The Pair"
-            line="Balm first, scent second. Better together, and an easy gift."
+            line="Whipped tallow first, scent second. Better together, and an easy gift."
             href="/products#gift-sets"
             photo="/products/floral-pair-1.jpg"
             alt="A jar of Six whipped tallow balm beside its perfume roller."
