@@ -28,7 +28,7 @@ export default function HomePage() {
           is set from the width of the track they make together. */}
       <section className="wrap rule pb-14 pt-8 md:pt-10">
         <h2 className="display text-3xl leading-tight text-ink md:text-4xl">
-          The Line Up.
+          Meet the Lineup.
         </h2>
         {/* Client-written. "for every day" rather than "for everyday":
             the one word is the adjective, as in everyday skincare. */}
