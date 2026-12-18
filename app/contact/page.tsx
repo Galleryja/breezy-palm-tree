@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/data/policies";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Ask us anything about the balms, the rollers, an order, or what we are making next. A real person reads every message.",
+    "Ask us anything about the whips, the rollers, an order, or what we are making next. A real person reads every message.",
 };
 
 /**
@@ -45,8 +45,8 @@ export default async function ContactPage({
           A real person reads every message.
         </p>
         <p className="mt-4 text-base leading-relaxed text-ink-soft">
-          An order, an ingredient, a reaction, or something you wish we
-          made. Write to us and we will write back.
+          An order, an ingredient, a reaction, or something you wish we made.
+          Write to us and we will write back.
         </p>
 
         {/* The subject is shown rather than hidden in the markup: a

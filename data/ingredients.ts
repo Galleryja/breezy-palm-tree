@@ -150,7 +150,7 @@ export const INGREDIENTS: Ingredient[] = [
     composition:
       "Oils pressed from the mango stone — the part nobody eats. Chiefly oleic and stearic acids, with naturally occurring tocopherols.",
     properties: [
-      "It is solid at room temperature and softens at skin temperature, which is what gives a whipped balm its body.",
+      "It is solid at room temperature and softens at skin temperature, which is what gives the whip its body.",
       "It contains naturally occurring tocopherols, the vitamin E family.",
       "Published work puts it forward as a substitute for cocoa butter in cosmetic formulation, on the strength of that fatty acid profile.",
       "It carries polyphenols and catechins, and has traditionally been used in preparations for firm, smooth-looking skin and where skin felt uncomfortable.",
@@ -289,7 +289,7 @@ export const INGREDIENTS: Ingredient[] = [
       "Small human studies of inhaled ylang ylang have measured lowered blood pressure and heart rate in participants.",
     ],
     caveat:
-      "Those measurements come from inhalation studies of the isolated oil, not from wearing a balm that contains it. Ylang ylang is also a recognized fragrance sensitizer, which is why its allergen components are published on every product that contains it.",
+      "Those measurements come from inhalation studies of the isolated oil, not from wearing a scented product that contains it. Ylang ylang is also a recognized fragrance sensitizer, which is why its allergen components are published on every product that contains it.",
   },
   {
     slug: "frankincense",

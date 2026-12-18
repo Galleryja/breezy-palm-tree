@@ -55,7 +55,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Something other than tallow?",
-    a: "Yes, we're formulating a plant-based whipped balm for those who are tallow averse.",
+    a: "Yes, we're formulating a plant-based whip for those who are tallow averse.",
   },
   {
     q: "How do I use it?",
@@ -72,25 +72,25 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
         Scent is personal, and we get it. Each blend is soft by design.
         It&apos;s strongest in the jar and settles into a quiet, skin-close
         scent once it warms on you, so give it a day or two before you decide.
-        If it&apos;s still not for you, try Clean, our tallow balm made with no
-        added scent at all. It&apos;s coming soon. And if you&apos;re still
+        If it&apos;s still not for you, try Clean, our whipped tallow made with
+        no added scent at all. It&apos;s coming soon. And if you&apos;re still
         unsure, reach out at <Email />. We&apos;ll make it right.
       </>
     ),
   },
   {
     q: "Are essential oils safe?",
-    a: "We take this seriously. Every oil we use is chosen for its gentle scent and its natural properties, inspired by fine perfumery and the nature we live in. We leave out oils commonly linked to skin irritation or sun sensitivity, and we keep our blends low: 1% or less in our balms and 1–2% in our rollers. You won't find synthetic fragrance in anything we make, so there are no phthalates and nothing we can't name on our label. As with any skincare, patch test before first use.",
+    a: "We take this seriously. Every oil we use is chosen for its gentle scent and its natural properties, inspired by fine perfumery and the nature we live in. We leave out oils commonly linked to skin irritation or sun sensitivity, and we keep our blends low: 1% or less in our whips and 1–2% in our rollers. You won't find synthetic fragrance in anything we make, so there are no phthalates and nothing we can't name on our label. As with any skincare, patch test before first use.",
   },
   {
     q: "Is it okay for sensitive skin?",
-    a: "Yes. Our scented balms are made with sensitive skin in mind, with short, 100% natural ingredient lists. If your skin reacts to everything, try Clean when it arrives: whipped tallow with nothing added. As always, patch test before first use.",
+    a: "Yes. Our scented whips are made with sensitive skin in mind, with short, 100% natural ingredient lists. If your skin reacts to everything, try Clean when it arrives: whipped tallow with nothing added. As always, patch test before first use.",
   },
   {
     q: "What if it arrives warm or melted?",
     a: (
       <>
-        Our balms are made with no harsh additives. Heat can soften them. First,
+        Our whips are made with no harsh additives. Heat can soften them. First,
         move the jar somewhere cool and keep it upright with the lid on. A soft
         jar usually firms up within a few hours. Warmth changes the texture, not
         the quality. If it arrived fully melted, deflated or grainy, email us at{" "}
@@ -111,7 +111,7 @@ const CLEAN = {
   name: "Clean",
   tagline: "Whipped tallow, nothing added",
   blurb:
-    "Our tallow balm made with no added scent at all, for skin that reacts to everything.",
+    "Our whipped tallow with no added scent at all, for skin that reacts to everything.",
   image: "/products/balanced-balm-1.png",
 };
 
@@ -154,7 +154,7 @@ const START_HERE = [
   {
     href: "/products",
     title: "The Range",
-    body: "Every blend, as a whipped balm or a roller.",
+    body: "Every blend, as a whipped tallow or a roller.",
   },
 ];
 
@@ -409,7 +409,7 @@ export default function TalkWithSixPage() {
               AA's 4.5 for normal text. It takes the same frosted
               surface as the cards above, which puts both back over the
               line without changing either colour. */}
-          <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
+            <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
               {/* The felt-tip hand, so the note and the signature under
                   it read as one thing written by a person. In full ink,
                   not ink-soft: Permanent Marker has a single weight, so
@@ -448,7 +448,7 @@ export default function TalkWithSixPage() {
               six children. We wanted that ease back: something we could use
               every day that left skin hydrated rather than coated and filled
               with additives just piling up. We, like you, care about what goes
-              on our bodies! So, we made our balm &mdash; and use it daily.
+              on our bodies! So, we made our whip &mdash; and use it daily.
             </p>
           </section>
 

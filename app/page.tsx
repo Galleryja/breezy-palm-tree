@@ -82,7 +82,7 @@ export default function HomePage() {
             line="Melts in and leaves skin soft and supple."
             href="/products#balms"
             photo="/products/floral-balm-1.jpg"
-            alt="A jar of Six whipped tallow balm."
+            alt="A jar of Six whipped tallow."
             priceCents={balms[0].priceCents}
             size={balms[0].size}
             options={balms}
@@ -104,7 +104,7 @@ export default function HomePage() {
             line="Whipped tallow first, scent second. Better together, and an easy gift."
             href="/products#gift-sets"
             photo="/products/floral-pair-1.jpg"
-            alt="A jar of Six whipped tallow balm beside its perfume roller."
+            alt="A jar of Six whipped tallow beside its perfume roller."
             priceCents={sets[0].priceCents}
             size={sets[0].size}
             options={sets}
@@ -220,7 +220,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/products/open-jar-square.jpg"
-              alt="An open jar of whipped tallow balm, seen from above."
+              alt="An open jar of whipped tallow, seen from above."
               className="aspect-square w-full object-cover object-center"
             />
           </div>

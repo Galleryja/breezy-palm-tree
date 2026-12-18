@@ -6,7 +6,7 @@ import { formatLabel, productsByFormat, type Product } from "@/data/products";
 export const metadata: Metadata = {
   title: "The Range",
   description:
-    "Organic essential oil blends, each as a whipped tallow balm and as a perfume roller. Grass-fed tallow, organic mango butter, organic jojoba and squalane throughout.",
+    "Organic essential oil blends, each as a whipped tallow and as a perfume roller. Grass-fed tallow, organic mango butter, organic jojoba and squalane throughout.",
 };
 
 /**
