@@ -36,8 +36,10 @@ export const BALM_CHIPS = [
   "No synthetic fragrance",
 ];
 
-/** The two texture frames, under the buy block. Balms and sets. */
-export const TEXTURE_HEADING = "Whipped, cloud-like.";
+/* The two texture frames, under the buy block. Balms and sets.
+   They had a "The texture / Whipped, cloud-like." head over them
+   until the client took it off, so there is no heading constant
+   here any more: the captions carry it. */
 
 /**
  * The jar, then the same whip on skin. Client photographs.

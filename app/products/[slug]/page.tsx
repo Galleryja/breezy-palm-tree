@@ -12,7 +12,6 @@ import {
   RITUAL,
   TEXTURE_CAPTIONS,
   TEXTURE_FRAMES,
-  TEXTURE_HEADING,
   faqFor,
 } from "@/data/product-page";
 import {
@@ -442,20 +441,16 @@ export default async function ProductPage({ params }: PageProps) {
 
       {product.format !== "roller" ? (
         <section className="rule mt-10 pt-8">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
-            The texture
-          </p>
-          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
-            {TEXTURE_HEADING}
-          </h2>
           {/* The whip in the jar, then the whip on skin. Neither is of
               this blend in particular: the base is identical in all
               three, so one pair of frames is honest on every page.
 
-              They were two shots of an open jar until the client sent
-              the swatch, which is the one that answers the question
-              the section asks. */}
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              No label and no heading, at the client's direction: the
+              two frames sit straight on the rule that divides this
+              section from the one above, and their captions say what
+              a heading would have. That is why the grid carries no
+              top margin of its own. */}
+          <div className="grid gap-4 sm:grid-cols-2">
             {TEXTURE_FRAMES.map(({ src, alt }, i) => (
               <figure
                 key={src}
