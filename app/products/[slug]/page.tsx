@@ -587,9 +587,16 @@ export default async function ProductPage({ params }: PageProps) {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink-soft">
-                  {f.a}
-                </p>
+                {/* Answers carry their own paragraph breaks, the same
+                    way How to Use does. */}
+                {f.a.split("\n").map((para) => (
+                  <p
+                    key={para}
+                    className="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink-soft"
+                  >
+                    {para}
+                  </p>
+                ))}
               </details>
             ))}
           </div>

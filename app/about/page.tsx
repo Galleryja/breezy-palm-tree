@@ -52,25 +52,54 @@ export default function AboutPage() {
         />
       </section>
 
-      {/* The tallow and botanicals sections share a shape: the heading holds
-          its own column on the left and the four points sit two by two
-          beside it, rather than running the full width under it. Below
-          lg the heading stacks over the points, as it always did. */}
-      <Split
-        heading="Why Tallow?"
-        lead="We choose ingredients that support your skin, not cover it up. Tallow has been used on skin for centuries, and for good reason."
-        items={WHY_TALLOW}
-        numbered
-      />
+      {/* Both "why" sections stand on one photograph, running the full
+          width of the window: <main> carries no padding, so this
+          container reaches the window edges on its own and the .wrap
+          inside each Split puts the reading column back.
 
-      {/* Same shape as the tallow section above: the name of the
-          section carries the heading, and the client's sentence sits
-          under it as the lead rather than standing in for a title. */}
-      <Split
-        heading="Why Botanicals"
-        lead="Plant-derived ingredients bring herbal power based on centuries of use and modern science."
-        items={WHY_BOTANICALS}
-      />
+          One picture behind the pair rather than one each, at the
+          client's direction, so the two read as a single stretch of
+          the page.
+
+          isolate keeps the -z-10 on the picture and the veil inside
+          this container. The veil is measured on the painted glyphs
+          rather than guessed: the point cards carry their own
+          surface, but the headings and the two lead sentences sit
+          straight on the water. */}
+      <div className="relative isolate overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about/ocean.jpg"
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_60%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-white/72"
+        />
+
+        {/* The tallow and botanicals sections share a shape: the heading holds
+            its own column on the left and the four points sit two by two
+            beside it, rather than running the full width under it. Below
+            lg the heading stacks over the points, as it always did. */}
+        <Split
+          heading="Why Tallow?"
+          lead="We choose ingredients that support your skin, not cover it up. Tallow has been used on skin for centuries, and for good reason."
+          items={WHY_TALLOW}
+          numbered
+          rule={false}
+        />
+
+        {/* Same shape as the tallow section above: the name of the
+            section carries the heading, and the client's sentence sits
+            under it as the lead rather than standing in for a title. */}
+        <Split
+          heading="Why Botanicals"
+          lead="Plant-derived ingredients bring herbal power based on centuries of use and modern science."
+          items={WHY_BOTANICALS}
+        />
+      </div>
 
       {/* The desert band: the one dark section on the page.
 
@@ -161,15 +190,18 @@ function Split({
   lead,
   items,
   numbered = false,
+  rule = true,
 }: {
   label?: string;
   heading: string;
   lead?: string;
   items: { title: string; body: string }[];
   numbered?: boolean;
+  /** The line above the section. Off for the first one in a band. */
+  rule?: boolean;
 }) {
   return (
-    <section className="wrap rule py-10 lg:py-12">
+    <section className={`wrap py-10 lg:py-12 ${rule ? "rule" : ""}`}>
       <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
         <div>
           {label ? (
@@ -183,7 +215,11 @@ function Split({
               is what there is to read. The h2 stays the name, because
               that is what the section is called in the outline. */}
           <h2
-            className={`label text-sm tracking-[0.06em] text-ink-soft ${label ? "mt-3" : ""}`}
+            /* Full ink, not the soft tone the rest of the page's small
+               type uses: these two sit on a photograph and the soft
+               tone measured 5.75:1 over the water, under the 7:1 the
+               site holds to. */
+            className={`label text-sm tracking-[0.06em] text-ink ${label ? "mt-3" : ""}`}
           >
             {heading}
           </h2>
@@ -198,7 +234,7 @@ function Split({
           {items.map((item, n) => (
             <li
               key={item.title}
-              className="flex flex-col rounded-2xl border border-line bg-paper-deep p-5"
+              className="flex flex-col rounded-2xl border border-line bg-paper/90 p-5"
             >
               {numbered ? (
                 <span

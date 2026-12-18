@@ -141,8 +141,17 @@ const SHARED_FAQ: Faq[] = [
     a: "Yes: hands, elbows, heels, anywhere that feels dry.",
   },
   {
+    /* Client copy. Two fixes: "It maintains full functional" is
+       written "It stays fully functional", and the word balm stands
+       because here it means the set, unwhipped state of the product
+       and not the product's name, which is Whipped Tallow. The
+       newline is a paragraph break; the FAQ splits on it. */
     q: "What if it arrives warm?",
-    a: "Cool it in the fridge for 30 minutes, then let it sit at room temperature overnight. It is a solid fat with nothing in it to stop it melting, so softening in transit is expected. If a jar arrives liquid and you would rather not have it, tell us and we will sort it out.",
+    a:
+      "Fridge, 30 minutes. Counter, overnight. Done.\n" +
+      "No waxes, no hardeners. Just real ingredients, which softens in " +
+      "heat. It stays fully functional, as a balm. Rewhip if you want the " +
+      "fluff.",
   },
 ];
 
