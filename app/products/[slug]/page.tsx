@@ -11,6 +11,7 @@ import {
   BASE_MAP,
   RITUAL,
   TEXTURE_CAPTIONS,
+  TEXTURE_FRAMES,
   TEXTURE_HEADING,
   faqFor,
 } from "@/data/product-page";
@@ -217,7 +218,7 @@ export default async function ProductPage({ params }: PageProps) {
         <span className="text-ink-soft">{product.name}</span>
       </nav>
 
-      <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+      <div className="grid gap-10 md:grid-cols-2 md:gap-14">
         <div className="md:sticky md:top-28 md:self-start">
           <ProductGallery product={product} />
         </div>
@@ -440,18 +441,22 @@ export default async function ProductPage({ params }: PageProps) {
           generalised so every blend gets the same page. */}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-16 pt-12">
+        <section className="rule mt-10 pt-8">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             The texture
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             {TEXTURE_HEADING}
           </h2>
-          {/* The two shots of the whip itself, not of this blend: the
-              base is identical in all three, so one pair of frames is
-              honest on every page. */}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {[TEXTURE_PHOTO, "/products/open-jar-square.jpg"].map((src, i) => (
+          {/* The whip in the jar, then the whip on skin. Neither is of
+              this blend in particular: the base is identical in all
+              three, so one pair of frames is honest on every page.
+
+              They were two shots of an open jar until the client sent
+              the swatch, which is the one that answers the question
+              the section asks. */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {TEXTURE_FRAMES.map(({ src, alt }, i) => (
               <figure
                 key={src}
                 className="overflow-hidden rounded-2xl border border-line bg-paper-deep"
@@ -459,7 +464,7 @@ export default async function ProductPage({ params }: PageProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}
-                  alt=""
+                  alt={alt}
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
@@ -478,21 +483,21 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-16 pt-12">
+        <section className="rule mt-10 pt-8">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             How it works
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
-            Four lipids. One job each.
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
+            Performance. Each works.
           </h2>
           {/* A definition list, not a table: each row is a term and
               what it does, which is what a dl is. The arrow is
               decoration and is dropped where the row stacks. */}
-          <dl className="mt-6 border-t border-line">
+          <dl className="mt-5 border-t border-line">
             {BASE_MAP.map((row) => (
               <div
                 key={row.material}
-                className="grid items-center gap-x-5 gap-y-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.5fr)]"
+                className="grid items-center gap-x-5 gap-y-1 border-b border-line py-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.5fr)]"
               >
                 <dt className="display text-lg uppercase tracking-[0.02em] text-ink sm:text-xl">
                   {row.material}
@@ -512,23 +517,23 @@ export default async function ProductPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <section className="rule mt-16 pt-12">
+      <section className="rule mt-10 pt-8">
         <IngredientCarousel items={inside} />
       </section>
 
       {product.format !== "roller" ? (
-        <section className="rule mt-16 pt-12">
+        <section className="rule mt-10 pt-8">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             The ritual
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             A little goes a long way.
           </h2>
-          <ol className="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
+          <ol className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
             {RITUAL.map((step) => (
               <li
                 key={step.step}
-                className="rounded-2xl border border-line bg-paper-deep p-6"
+                className="rounded-2xl border border-line bg-paper-deep p-5"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   {step.step}
@@ -543,7 +548,7 @@ export default async function ProductPage({ params }: PageProps) {
                 as an oil, so it names that product rather than being a
                 fixed string. */}
             {sibling ? (
-              <li className="rounded-2xl border border-line bg-paper-deep p-6">
+              <li className="rounded-2xl border border-line bg-paper-deep p-5">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   +
                 </span>
@@ -567,16 +572,16 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-16 pt-12">
+        <section className="rule mt-10 pt-8">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             Good to know
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             Questions about {product.name}.
           </h2>
-          <div className="mt-6 border-t border-line">
+          <div className="mt-5 border-t border-line">
             {faqs.map((f) => (
-              <details key={f.q} className="group border-b border-line py-5">
+              <details key={f.q} className="group border-b border-line py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
                   {/* The felt-tip hand, as everywhere the site asks a
                       question the reader opens. */}
@@ -600,14 +605,14 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {alsoLike.length > 0 ? (
-        <section className="rule mt-16 pt-12">
+        <section className="rule mt-10 pt-8">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             Complete your ritual
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             Pairs well with.
           </h2>
-          <ul className="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))]">
+          <ul className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))]">
             {alsoLike.map((other) => (
               <li key={other.slug}>
                 <Link
@@ -641,7 +646,7 @@ export default async function ProductPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <nav className="rule mt-20 flex flex-wrap justify-between gap-4 pt-8 text-sm">
+      <nav className="rule mt-12 flex flex-wrap justify-between gap-4 pt-7 text-sm">
         {previous ? (
           <Link
             href={`/products/${previous.slug}`}

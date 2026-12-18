@@ -38,6 +38,25 @@ export const BALM_CHIPS = [
 
 /** The two texture frames, under the buy block. Balms and sets. */
 export const TEXTURE_HEADING = "Whipped, cloud-like.";
+
+/**
+ * The jar, then the same whip on skin. Client photographs.
+ *
+ * These carry real alt text rather than the empty string the site
+ * gives decorative pictures: the second one is the only place that
+ * shows what the product looks like once it is on, which is
+ * information and not decoration.
+ */
+export const TEXTURE_FRAMES: { src: string; alt: string }[] = [
+  {
+    src: "/products/whipped-texture.jpg",
+    alt: "An open jar, showing the white whipped texture",
+  },
+  {
+    src: "/products/swatch-on-skin.jpg",
+    alt: "A swatch of the whip on a forearm, before it is rubbed in",
+  },
+];
 export const TEXTURE_CAPTIONS: { title: string; note: string }[] = [
   { title: "Lighter-feeling tallow whip.", note: "Whipped, not poured." },
   { title: "Soft, melts in.", note: "Warms on contact and sinks in." },

@@ -36,7 +36,7 @@ export function IngredientCarousel({ items }: { items: Ingredient[] }) {
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             What&apos;s inside
           </p>
-          <h2 className="mt-2 display text-2xl text-ink sm:text-3xl">
+          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             The base and the blend.
           </h2>
         </div>
@@ -55,7 +55,7 @@ export function IngredientCarousel({ items }: { items: Ingredient[] }) {
 
       <div
         ref={rail}
-        className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((it) => (
           <article

@@ -187,6 +187,17 @@ export const BASE_LEAD_BODY =
   "replenish the lipids found in skin's outer layer, help limit moisture " +
   "loss and support a smooth, resilient-looking barrier.";
 
+/**
+ * Opens the description on every whipped tallow, before the sentence
+ * that says what the blend smells like. Client copy, set as written:
+ * the base is the same in all three, so the case for it reads the same
+ * on all three and only the scent half changes.
+ */
+export const WHIP_LEAD =
+  "Whipped grass-fed tallow that melts into skin. Biomimetic by nature, " +
+  "it leaves a velvety cushion for hours. Skin feels soft, nourished and " +
+  "visibly supple.";
+
 export const BASE_TOGETHER_HEADING = "What base + blends do:";
 
 /** Shown on the product page, under the four base materials. */
@@ -285,8 +296,7 @@ const ALL_PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Floral. Jasmine, vanilla and ylang ylang, warm and properly floral without tipping into sweetness. The vanilla sits underneath rather than on top, which is what keeps it from reading as dessert. The richest of the three, and the one to pick if florals are what you came for.",
-    blurb:
-      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Jasmine and ylang ylang over a vanilla base, never dessert \u2014 properly floral.",
+    blurb: `${WHIP_LEAD} Jasmine and ylang ylang over vanilla. Floral, never cake.`,
     notes: [
       {
         name: "Organic jasmine absolute",
@@ -324,8 +334,7 @@ const ALL_PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. The myrrh sits under the frankincense rather than beside it, which is what keeps the resin from going sharp. The most grounding thing we make, and the one to pick if florals are not what you came for.",
-    blurb:
-      "Whipped grass-fed tallow melts softly into skin. It absorbs deeply, leaves skin nourished, and works with your skin's natural composition, leaving it feeling velvety smooth and cushioned for hours. Suede. Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. If florals feel cloying to you, start here.",
+    blurb: `${WHIP_LEAD} Frankincense and myrrh, dry and softly resinous, with just enough lift to stay easy. If florals feel cloying to you, start here.`,
     notes: [
       {
         name: "Organic frankincense oil",
@@ -355,8 +364,7 @@ const ALL_PRODUCTS: Product[] = [
     size: ".88 oz (25 g)",
     description:
       "Balanced. Neroli comes from the blossom and petitgrain from the leaves and twigs of the same tree. Together they read light and green-edged — citrus without the sharpness of peel oils. This is the bright option in a range that otherwise leans rich.",
-    blurb:
-      "Whipped tallow that melts in and leaves skin soft and supple. Scented with neroli and petitgrain, both from the bitter orange tree: light, green-edged citrus, easy to wear in daylight. The bright one in the range.",
+    blurb: `${WHIP_LEAD} Neroli and petitgrain, both from the bitter orange tree: light, green-edged citrus, easy to wear in daylight. The bright one in the range.`,
     notes: [
       {
         name: "Organic neroli oil",
