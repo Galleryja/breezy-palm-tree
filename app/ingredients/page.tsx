@@ -45,7 +45,6 @@ export default function IngredientsPage() {
         </h1>
         <p className="measure mt-3.5 text-lg leading-relaxed text-ink-soft">
           Every ingredient we use, what it is, and what it does for your skin.
-          Keeping it clean.
         </p>
 
         {/* Counted rather than written out, so the row cannot say four
