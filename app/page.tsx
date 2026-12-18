@@ -77,7 +77,7 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           <FormatCard
-            eyebrow="Whipped tallow · 25 g"
+            eyebrow="Daily moisturizer · 25 g"
             title="Whipped Tallow"
             line="Melts in and leaves skin soft and supple."
             href="/products#balms"
