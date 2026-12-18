@@ -16,7 +16,6 @@ import {
   BASE_TOGETHER_HEADING,
   BASE_TOGETHER_POINTS,
   BASE_SHORT,
-  WARM_JAR_NOTE,
   PRODUCTS,
   getProduct,
   type Product,
@@ -412,11 +411,6 @@ export default async function ProductPage({ params }: PageProps) {
                   {para}
                 </p>
               ))}
-              {product.format !== "roller" ? (
-                <p className="mt-4 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-faint">
-                  {WARM_JAR_NOTE}
-                </p>
-              ) : null}
             </Panel>
           </div>
         </div>

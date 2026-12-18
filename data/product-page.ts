@@ -116,16 +116,16 @@ export type Faq = { q: string; a: string };
  * The questions under a whipped tallow, in the felt-tip hand the site
  * keeps for questions.
  *
- * Two of the client's five were rewritten rather than used as written:
+ * "What if it arrives warm?" is the client's own copy, and it is the
+ * only place the page gives that instruction: the note that used to sit
+ * under How to Use said the same thing in different words and came out
+ * when this answer went in. The shipping policy page keeps its own
+ * wording. Do not put a second copy back on this page.
  *
- * - "What if it arrives warm?" is answered with the site's own
- *   instruction (cool it, then let it sit overnight), not the preview's
- *   "it usually firms up within a few hours", because the two
- *   contradicted each other and the site's is the one on the shipping
- *   page and in WARM_JAR_NOTE.
- * - The same answer says we will sort it out rather than promising a
- *   replacement. The returns policy says the first and not the second,
- *   and a product page is not the place to widen a policy.
+ * One of the client's five is still rewritten rather than used as
+ * written: the preview promised a replacement for a jar that arrives
+ * liquid. The returns policy does not, and a product page is not the
+ * place to widen a policy.
  */
 const SHARED_FAQ: Faq[] = [
   {
