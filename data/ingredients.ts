@@ -188,8 +188,15 @@ export const INGREDIENTS: Ingredient[] = [
     slug: "squalane",
     monogram: "Sq",
     role: "The silky finish.",
+    /* Client copy, from their three points on squalane, with two
+       phrases pulled back: "helps prevent water loss" uses a verb on
+       the unsafe list at the top of this file and now reads "helps
+       limit water loss", the form BASE_LEAD_BODY already uses, and
+       "help keep out irritants" named irritation and now reads
+       "support the barrier". The oxidation line moved out to make
+       room; it is still in properties below. */
     blurb:
-      "A stable, lightweight form of squalene, a lipid your skin produces naturally. It leaves a smooth, weightless finish and resists oxidation, which helps keep the blend fresh.",
+      "A stable, lightweight form of squalene, a lipid your skin produces naturally. Lightweight hydration: locks in moisture and helps limit water loss without leaving a greasy film. Moisture barrier support: mimics skin's natural oils to support the barrier and keep skin comfortable. Softens and smooths: an emollient, so dry, rough or tight skin feels softer and more supple.",
     worthKnowing: "Well tolerated and rarely irritating.",
     image: "/ingredients/squalane.jpg",
     name: "Squalane",

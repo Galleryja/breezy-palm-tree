@@ -260,7 +260,7 @@ const BALM_BASE_NOTES = [
   },
   {
     name: "Squalane",
-    note: "Plant-derived, from olives. Squalane is the stable form of squalene, which skin already makes for itself. It is the lightest thing in the jar, dry to the touch, and it takes the weight out of the butters without thinning what they do.",
+    note: "Plant-derived, from olives, and the stable form of squalene, which skin already makes for itself. Lightweight hydration: locks in moisture and helps limit water loss without leaving a greasy film. Moisture barrier support: mimics skin's natural oils to support the barrier and keep skin comfortable. Softens and smooths: an emollient, so dry, rough or tight skin feels softer and more supple.",
   },
 ];
 
