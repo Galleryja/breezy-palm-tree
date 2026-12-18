@@ -135,7 +135,7 @@ export default function AboutPage() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-soft)]">
-              Why Botanicals?
+              Why Botanicals
             </p>
             <h2 className="mt-2.5 max-w-[14ch] display text-[2.125rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] lg:text-[3.625rem]">
               Plant-based ingredients where centuries of use meets science.
