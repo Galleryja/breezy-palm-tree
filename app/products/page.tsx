@@ -178,7 +178,7 @@ export default function ProductsPage() {
         <Range
           id="rollers"
           label={`Natural perfume in jojoba · ${rollers[0]?.size ?? ""}`}
-          heading="Perfume Oil"
+          heading="Perfume Roller"
           lead="No spray. No alcohol. Just scent. The same blends as the whipped tallow, in jojoba, made to carry. It sits close to your skin and unfolds slowly through the day."
           products={rollers}
         />
@@ -188,9 +188,9 @@ export default function ProductsPage() {
             sale, so this section fills and empties with the range. */}
         <Range
           id="gift-sets"
-          label="Whipped Tallow + Perfume Oil"
+          label="Whipped Tallow + Perfume Roller"
           heading="The Pair"
-          lead="Whipped tallow first, scent second. It softens your skin and holds the scent, and the perfume oil layers on top so it lasts longer. One scent, two steps, ready to give or keep."
+          lead="Whipped tallow first, scent second. It softens your skin and holds the scent, and the perfume roller layers on top so it lasts longer. One scent, two steps, ready to give or keep."
           products={sets}
         />
 

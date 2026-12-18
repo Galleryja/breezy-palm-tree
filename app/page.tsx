@@ -19,7 +19,7 @@ export default function HomePage() {
           below it.
 
           The page showed Whipped Tallow over its own band and its
-          cards, then Perfume Oil over its band and its cards. With two
+          cards, then Perfume Roller over its band and its cards. With two
           blends on sale that was the same jar twice and the same
           bottle twice. It is now one band, one heading, and one card
           per thing Six makes, at the client's direction and after
@@ -89,7 +89,7 @@ export default function HomePage() {
           />
           <FormatCard
             eyebrow="Natural perfume · 10 ml"
-            title="Perfume Oil"
+            title="Perfume Roller"
             line="Matching blends in jojoba. No spray. No alcohol. Just scent."
             href="/products#rollers"
             photo="/products/roller-bottle.jpg"
@@ -99,7 +99,7 @@ export default function HomePage() {
             options={rollers}
           />
           <FormatCard
-            eyebrow="Whipped Tallow + Perfume Oil"
+            eyebrow="Whipped Tallow + Perfume Roller"
             title="The Pair"
             line="Whipped tallow first, scent second. Better together, and an easy gift."
             href="/products#gift-sets"

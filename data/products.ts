@@ -536,7 +536,7 @@ export const WHY_BOTANICALS: { title: string; body: string }[] = [
 ];
 
 /**
- * The Pair: a blend's whipped balm and its perfume oil, sold together.
+ * The Pair: a blend's whipped tallow and its perfume roller, sold together.
  *
  * Derived rather than written out twice. Everything a set says about
  * the blend — the oils, the allergens, what it is for — belongs to the
@@ -571,14 +571,14 @@ function pairFor(name: string, order: number): Product[] {
       slug,
       order,
       format: "set",
-      tagline: "Whipped tallow and perfume oil, one blend",
+      tagline: "Whipped tallow and perfume roller, one blend",
       tag: "Gift-ready",
       priceCents: PAIR_PRICE_CENTS,
       size: `${balm.size} + ${roller.size}`,
-      description: `${name} in both forms \u2014 the whipped tallow and the perfume oil, blended from the same oils. The whipped tallow goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
+      description: `${name} in both forms \u2014 the whipped tallow and the perfume roller, blended from the same oils. The whipped tallow goes on skin, the oil goes on pulse points, and the two read as one scent rather than as two.`,
       blurb:
         "Whipped tallow first, scent second. The whipped tallow leaves skin soft and cushioned; the oil carries the same blend in jojoba, with no alcohol and no spray. Better together, and an easy gift.",
-      ingredients: `Whipped tallow \u2014 ${balm.ingredients} Perfume oil \u2014 ${roller.ingredients}`,
+      ingredients: `Whipped tallow \u2014 ${balm.ingredients} Perfume roller \u2014 ${roller.ingredients}`,
       howToUse:
         "Whipped tallow first, oil second. Warm a little between your fingers and press it into damp skin. Then roll the oil at the pulse points \u2014 wrists, throat, behind the ears. Patch test both on a small area before first use.",
       photos: [`/products/${slug}-1.jpg`],
@@ -633,7 +633,7 @@ export function baseNotesFor(format: Format): { name: string; note: string }[] {
 export function formatLabel(format: Format): string {
   if (format === "balm") return "Whipped tallow";
   if (format === "roller") return "Perfume roller";
-  return "Whipped tallow and perfume oil";
+  return "Whipped tallow and perfume roller";
 }
 
 export function formatPrice(cents: number): string {

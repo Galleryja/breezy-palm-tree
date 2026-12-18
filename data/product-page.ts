@@ -49,8 +49,8 @@ export const TEXTURE_HEADING = "Whipped, cloud-like.";
  */
 export const TEXTURE_FRAMES: { src: string; alt: string }[] = [
   {
-    src: "/products/whipped-texture.jpg",
-    alt: "An open jar, showing the white whipped texture",
+    src: "/products/whip-jar-open.jpg",
+    alt: "An open jar seen from above, showing the white whipped texture",
   },
   {
     src: "/products/swatch-on-skin.jpg",
@@ -83,7 +83,7 @@ export const BASE_MAP: { material: string; does: string }[] = [
 
 /**
  * The three steps, plus a fourth that only appears where the blend is
- * also sold as a perfume oil. The fourth's copy names that product at
+ * also sold as a perfume roller. The fourth's copy names that product at
  * render time, so it is a function of the sibling rather than a string.
  */
 export const RITUAL: { step: string; title: string; note: string }[] = [

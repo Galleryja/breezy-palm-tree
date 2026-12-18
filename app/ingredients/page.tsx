@@ -79,7 +79,7 @@ export default function IngredientsPage() {
       <Section
         label="02 · The Essences"
         heading="Scent, from the plant."
-        lead="Certified organic essential oils and extracts, blended at low levels: 1% or less in Whipped Tallow and 1–2% in Perfume Oil. Chosen for character, never synthetic."
+        lead="Certified organic essential oils and extracts, blended at low levels: 1% or less in Whipped Tallow and 1–2% in Perfume Roller. Chosen for character, never synthetic."
       >
         <EssenceList items={oils} blends={LISTED_BLENDS} />
       </Section>

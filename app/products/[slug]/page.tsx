@@ -275,7 +275,7 @@ export default async function ProductPage({ params }: PageProps) {
                   ? {
                       slug: pair.slug,
                       priceCents: pair.priceCents,
-                      label: `Make it the ${pair.name} Pair: add the matching perfume oil`,
+                      label: `Make it the ${pair.name} Pair: add the matching perfume roller`,
                     }
                   : undefined
               }
@@ -561,7 +561,7 @@ export default async function ProductPage({ params }: PageProps) {
                     href={`/products/${sibling.slug}`}
                     className="underline underline-offset-4 hover:text-ink"
                   >
-                    {sibling.name} perfume oil
+                    {sibling.name} perfume roller
                   </Link>{" "}
                   on top. The whipped tallow holds it, so it lasts longer.
                 </p>

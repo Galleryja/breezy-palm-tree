@@ -36,8 +36,16 @@ const blackletter = UnifrakturMaguntia({
  * who was looking. globals.css maps them onto --font-display and
  * --font-sans.
  */
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 /**
  * The footer's navigation face.
@@ -67,7 +75,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Six — whipped tallow balm & perfume oil",
+    default: "Six — whipped tallow & perfume roller",
     template: "%s — Six",
   },
   description:
