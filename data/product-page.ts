@@ -81,7 +81,10 @@ export const BASE_MAP: { material: string; does: string }[] = [
     material: "Jojoba",
     does: "Resembles skin oils, locks in moisture, rich in vitamin E.",
   },
-  { material: "Squalane", does: "A silky, weightless finish." },
+  {
+    material: "Squalane",
+    does: "Silky, lightweight finish. Softens, smooths, and supports.",
+  },
 ];
 
 /**
