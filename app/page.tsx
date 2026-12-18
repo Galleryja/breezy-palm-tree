@@ -90,7 +90,7 @@ export default function HomePage() {
           <FormatCard
             eyebrow="Natural perfume · 10 ml"
             title="Perfume Roller"
-            line="Matching blends in jojoba. No spray. No alcohol. Just scent."
+            line="Sits close to your skin and unfolds slowly through the day."
             href="/products#rollers"
             photo="/products/roller-bottle.jpg"
             alt="A 10 ml Six perfume roller."
