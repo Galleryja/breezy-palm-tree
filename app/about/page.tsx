@@ -95,7 +95,7 @@ export default function AboutPage() {
             section carries the heading, and the client's sentence sits
             under it as the lead rather than standing in for a title. */}
         <Split
-          heading="Why Botanicals"
+          heading="Why Botanicals?"
           lead="Plant-derived ingredients bring herbal power based on centuries of use and modern science."
           items={WHY_BOTANICALS}
         />

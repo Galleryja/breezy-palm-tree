@@ -179,7 +179,7 @@ export default function ProductsPage() {
           id="rollers"
           label={`Natural perfume in jojoba · ${rollers[0]?.size ?? ""}`}
           heading="Perfume Roller"
-          lead="No spray. No alcohol. Just scent. The same blends as the whipped tallow, in jojoba, made to carry. It sits close to your skin and unfolds slowly through the day."
+          lead="Just scent. It sits close to your skin and unfolds slowly through the day."
           products={rollers}
         />
 
