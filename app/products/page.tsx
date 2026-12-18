@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RangeCard } from "@/components/range-card";
-import { formatLabel, productsByFormat, type Product } from "@/data/products";
+import { productsByFormat, type Product } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "The Range",
@@ -166,7 +166,7 @@ export default function ProductsPage() {
       <div className="wrap pb-16">
         <Range
           id="balms"
-          label={formatLabel("balm")}
+          label="Daily moisturizer"
           heading="Whipped Tallow"
           lead_rule={false}
           lead="A dreamy daily whip that helps hydrate, smooth, and nourish."
