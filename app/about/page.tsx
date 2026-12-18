@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WHY_BOTANICALS, WHY_TALLOW } from "@/data/products";
+import { WHY_TALLOW } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Approach",
@@ -9,142 +9,212 @@ export const metadata: Metadata = {
 };
 
 /**
- * The approach page, rebuilt to the client's own preview of it.
+ * The approach page, built to the client's handoff checklist
+ * (SIX_ABOUT_CHECKLIST.md) and the reference page shipped with it.
  *
- * Five bands of the argument: the opening claim beside a photograph, Why
- * Tallow, Why Botanicals, the desert, and the close. The page used to open
- * on a full-bleed photograph with the type laid over it; the preview puts
- * the picture back beside the type as a card, so that is what this does.
+ * Six bands: the claim over a full-bleed banner, a two-column intro, a
+ * dark half-and-half Why Tallow, Why Botanicals over the ingredients
+ * film, the saguaro, and the close.
  *
- * Colour comes from the site's own tokens rather than the hex values in the
- * preview, which are a shade lighter and bluer than ink and paper. Matching
- * those exactly would have left this page a half-step off every other one.
+ * Two things this page does differently from the rest of the site, both
+ * at the client's direction after being shown the measurements:
+ *
+ * - It carries its own palette. The checklist names #2B3440 / #5A6573 /
+ *   #F5F7F9, which are a shade lighter and bluer than ink, ink-soft and
+ *   paper. The tokens are declared on the article below rather than in
+ *   globals.css, so nothing outside /about moves.
+ * - #5A6573 on #F5F7F9 measures 5.52:1. That clears AA but not the 7:1
+ *   the rest of the site holds to, and the site's own ink-soft is
+ *   8.49:1. The client chose the checklist's value knowing this. Do not
+ *   quietly raise it; raise it with them.
+ *
+ * The photographs this page used before (a jar on wet rock, the ocean
+ * behind both "why" sections, a jar in sand) came off at the same
+ * direction. They are recoverable from b1c1a15.
  */
 export default function AboutPage() {
   return (
-    <article>
-      {/* The opening claim, and the jar beside it.
-
-          4:5 from lg, where the column is narrow and tall, and 4:3 below
-          it, where the picture runs the full width and a portrait card
-          would push everything under it off the first screen. */}
-      <section className="wrap grid items-center gap-8 pb-10 pt-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-12 lg:pt-10">
-        <div>
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
-            Our Approach
-          </p>
-          <h1 className="mt-3 display text-[2.25rem] leading-[1.05] text-ink sm:text-5xl lg:text-[3.4rem]">
-            Fewer ingredients. Each one chosen for what it does.
-          </h1>
-          <p className="measure mt-4 text-lg leading-relaxed text-ink-soft">
-            Most skincare leans on long lists of actives at amounts you never
-            see. We go the other way: a few quality ingredients, in well-chosen
-            amounts, made by hand in small batches in Cave Creek, Arizona.
-            Nothing mass-produced, nothing added just to look good on a label.
-            Natural, everyday skincare, made to work with your skin.
-          </p>
-        </div>
+    <article
+      /* The checklist's five colours, plus the four the reference uses
+         inside the dark band, which the checklist does not name. */
+      style={
+        {
+          "--ab-bg": "#F5F7F9",
+          "--ab-card": "#ECEFF2",
+          "--ab-ink": "#2B3440",
+          "--ab-soft": "#5A6573",
+          "--ab-line": "#DDE3E9",
+          "--ab-on-dark": "#EEF1F4",
+          "--ab-on-dark-soft": "#C7CFD8",
+          "--ab-on-dark-label": "#A9B4C0",
+          "--ab-dark-line": "#45505D",
+        } as React.CSSProperties
+      }
+      className="bg-[var(--ab-bg)] text-[var(--ab-ink)]"
+    >
+      {/* ---- 1. The claim, and the banner under it ------------------
+          The banner runs edge to edge: <main> carries no padding, so a
+          figure at this level reaches the window on its own while the
+          .wrap above it keeps the reading column. */}
+      <section className="wrap pb-7 pt-8 lg:pb-9 lg:pt-12">
+        <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-soft)]">
+          Our Approach
+        </p>
+        <h1 className="mt-3.5 max-w-[14ch] display text-[2.5rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] sm:text-6xl lg:text-[5.75rem]">
+          Fewer ingredients. Each one chosen for what it does.
+        </h1>
+      </section>
+      <figure className="m-0 bg-[var(--ab-card)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/about/approach.jpg"
-          alt="A jar of Six whipped tallow standing on wet black rock."
-          className="aspect-[4/3] w-full rounded-3xl bg-paper-deep object-cover object-[50%_45%] lg:aspect-[5/4]"
+          src="/about/banner.jpg"
+          alt="Suede whipped tallow jar on a stone block, surrounded by the words: better ingredients, soaks in fast, barrier support, smoother texture, deep hydration, antioxidants and vitamins"
+          width={1440}
+          height={480}
+          className="h-auto w-full"
         />
+      </figure>
+
+      {/* ---- 2. The intro, two columns from lg ---------------------- */}
+      <section className="wrap grid gap-5 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-[7.5rem]">
+        <p className="display text-2xl leading-[1.2] tracking-[-0.015em] text-[var(--ab-ink)] lg:text-[2.25rem]">
+          Natural, everyday skincare, made to work.
+        </p>
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ab-soft)]">
+          Most skincare leans on long lists of actives at amounts you never see.
+          We go the other way: a few ingredients, in well-chosen amounts, made
+          by hand in small batches in Cave Creek, Arizona.
+        </p>
       </section>
 
-      {/* Both "why" sections stand on one photograph, running the full
-          width of the window: <main> carries no padding, so this
-          container reaches the window edges on its own and the .wrap
-          inside each Split puts the reading column back.
-
-          One picture behind the pair rather than one each, at the
-          client's direction, so the two read as a single stretch of
-          the page.
-
-          isolate keeps the -z-10 on the picture and the veil inside
-          this container. The veil is measured on the painted glyphs
-          rather than guessed: the point cards carry their own
-          surface, but the headings and the two lead sentences sit
-          straight on the water. */}
-      <div className="relative isolate overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/about/ocean.jpg"
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_60%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-white/72"
-        />
-
-        {/* The tallow and botanicals sections share a shape: the heading holds
-            its own column on the left and the four points sit two by two
-            beside it, rather than running the full width under it. Below
-            lg the heading stacks over the points, as it always did. */}
-        <Split
-          heading="Why Tallow?"
-          lead="We choose ingredients that support your skin, not cover it up. Tallow has been used on skin for centuries, and for good reason."
-          items={WHY_TALLOW}
-          numbered
-          rule={false}
-        />
-
-        {/* Same shape as the tallow section above: the name of the
-            section carries the heading, and the client's sentence sits
-            under it as the lead rather than standing in for a title. */}
-        <Split
-          heading="Why Botanicals?"
-          lead="Plant-derived ingredients bring herbal power based on centuries of use and modern science."
-          items={WHY_BOTANICALS}
-        />
-      </div>
-
-      {/* The desert band: the one dark section on the page.
-
-          Full-bleed, so it sits at the top level rather than inside a
-          .wrap -- <main> carries no padding, a section here runs edge to
-          edge, and the .wrap inside puts the reading column back. It is
-          what the page's dark opening band used to be, moved down to
-          where it carries an argument rather than just a heading. */}
-      <section className="bg-ink py-12 lg:py-14">
-        <div className="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className="label text-xs uppercase tracking-[0.22em] text-paper/75">
-              Made in the Desert
-            </p>
-            <h2 className="mt-3 display text-3xl leading-tight text-paper md:text-[2.6rem]">
-              If it works here, it works anywhere.
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-paper/85">
-              Six is made in Cave Creek, Arizona, where the air is dry, the sun
-              is strong and skin feels it. Every batch is small. Gentle enough
-              for every day, and made to be reached for.
-            </p>
-          </div>
+      {/* ---- 3. Why tallow: the one dark band, split in half --------
+          Full-bleed, and the picture fills its half rather than sitting
+          in a card. Below lg the photograph takes the top and the
+          argument runs under it. */}
+      <section className="grid min-h-[40rem] bg-[var(--ab-ink)] text-[var(--ab-on-dark)] lg:grid-cols-2">
+        <div className="relative h-[58vw] min-h-[17.5rem] overflow-hidden lg:h-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/about/desert.jpg"
-            alt="A jar of Six whipped tallow half-buried in sand, beside a shell."
-            className="aspect-[4/3] w-full rounded-2xl bg-paper-deep object-cover object-[45%_50%]"
+            src="/about/whip-texture.jpg"
+            alt="An open jar of whipped tallow."
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-[4.5rem] lg:py-[5.5rem]">
+          <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-on-dark-label)]">
+            Why Tallow
+          </p>
+          <h2 className="mt-2.5 display text-[2.125rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-on-dark)] lg:text-[3.625rem]">
+            An old ingredient, back for a reason.
+          </h2>
+          <dl className="mt-7 grid gap-5">
+            {WHY_TALLOW.map((item, n) => (
+              <div
+                key={item.title}
+                className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3.5 border-t border-[var(--ab-dark-line)] pt-4"
+              >
+                <dt className="label text-[0.9375rem] tabular-nums text-[var(--ab-on-dark-label)]">
+                  {String(n + 1).padStart(2, "0")}
+                </dt>
+                <dd className="m-0">
+                  <p className="display text-xl leading-snug tracking-[-0.02em] text-[var(--ab-on-dark)]">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--ab-on-dark-soft)]">
+                    {item.body}
+                  </p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---- 4. Why botanicals, over the ingredients film ----------- */}
+      <section className="wrap py-16 lg:py-[7.5rem]">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-soft)]">
+              Why Botanicals
+            </p>
+            <h2 className="mt-2.5 max-w-[14ch] display text-[2.125rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] lg:text-[3.625rem]">
+              Tallow is the base. Plants take it further.
+            </h2>
+          </div>
+          <p className="max-w-[34ch] text-[1.0625rem] leading-relaxed text-[var(--ab-soft)]">
+            Every essential oil in our blends is certified organic. Never
+            synthetic fragrance.
+          </p>
+        </div>
+        {/* Decoration, so it carries no controls and no sound. The
+            poster stands in until the file arrives, and on any browser
+            that declines to autoplay it is what stays. */}
+        <div className="overflow-hidden rounded-[1.375rem] bg-[var(--ab-card)]">
+          <video
+            src="/about/ingredients.mp4"
+            poster="/about/ingredients-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label="Short video of the ingredients: tallow, mango butter, jojoba and olive"
+            className="block aspect-video w-full object-cover"
           />
         </div>
       </section>
 
-      {/* The close. Centred, where every other block on the page is set
-          left: it is the one place the page stops arguing and asks for
-          something, and the two links are the asking. */}
-      <section className="wrap py-12 text-center lg:py-16">
-        <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+      {/* ---- 5. Cave Creek, full-bleed ------------------------------
+          The type sits on the floor of the picture. The scrim is the
+          checklist's 34%, measured rather than assumed: see the note in
+          the commit. */}
+      <section className="relative flex min-h-[min(90vh,51.25rem)] items-end overflow-hidden bg-[var(--ab-ink)] text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about/saguaro.jpg"
+          alt="A saguaro cactus against a blue sky in Cave Creek, Arizona."
+          className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[rgba(20,26,34,0.34)]"
+        />
+        {/* The checklist's 34% alone is for the picture; it is not
+            enough for the type. White over the pale sky and the cirrus
+            at the bottom left measured 2.06:1. This second scrim is
+            weighted to the floor, where the words are, and fades out
+            before the cactus tops, so the photograph keeps its light
+            everywhere the type is not. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[82%] bg-[linear-gradient(to_top,rgba(16,21,28,0.8)_0%,rgba(16,21,28,0.6)_58%,rgba(16,21,28,0)_100%)]"
+        />
+        <div className="wrap relative z-10 w-full pb-10 lg:pb-[5.5rem]">
+          <p className="label text-xs uppercase tracking-[0.14em] text-white">
+            Cave Creek, Arizona
+          </p>
+          <h2 className="mt-3 max-w-[12ch] display text-[2.5rem] leading-[1.02] tracking-[-0.025em] text-white sm:text-6xl lg:text-[5.5rem]">
+            Everyday proof.
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-[1.1875rem] leading-relaxed text-white">
+            Six Skincare Products is made in Cave Creek, Arizona, where the air
+            is dry, the sun is strong and skin feels it. Every batch is small.
+            Gentle enough for every day, and made to be reached for.
+          </p>
+        </div>
+      </section>
+
+      {/* ---- 6. The close. Centred, where the rest of the page sets
+           left: it is the one place the page stops arguing and asks
+           for something. */}
+      <section className="wrap py-[4.5rem] text-center lg:py-[8.75rem]">
+        <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-soft)]">
           A Short List Is the Point
         </p>
-        <h2 className="mt-3 display text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">
+        <h2 className="mx-auto mt-3.5 max-w-[14ch] display text-[2.5rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] sm:text-6xl lg:text-[5.5rem]">
           Your skin needs better, not more.
         </h2>
-        <p className="mx-auto mt-3 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
-          Every ingredient we use earns its place, and you&apos;ll find the full
-          list on every jar.
+        <p className="mx-auto mt-5 max-w-[44ch] text-[1.1875rem] leading-relaxed text-[var(--ab-soft)]">
+          Every ingredient we use earns its place.
         </p>
 
         {/* The outline link first and the solid one second, so the eye
@@ -152,112 +222,18 @@ export default function AboutPage() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             href="/ingredients"
-            className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 py-3 label text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-[var(--ab-ink)] px-6 py-3 label text-[0.9375rem] text-[var(--ab-ink)] transition-colors hover:bg-[var(--ab-ink)] hover:text-[var(--ab-bg)]"
           >
             See every ingredient
           </Link>
           <Link
             href="/products"
-            className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3 label text-sm text-paper transition-colors hover:bg-accent"
+            className="inline-flex min-h-11 items-center rounded-full bg-[var(--ab-ink)] px-[1.625rem] py-3.5 label text-[0.9375rem] text-[var(--ab-bg)] transition-colors hover:bg-accent"
           >
             Shop the range &rarr;
           </Link>
         </div>
-
-        <p className="mt-8 display text-xl leading-snug text-ink">
-          Try it once. You&apos;ll understand.
-        </p>
       </section>
     </article>
-  );
-}
-
-/**
- * One of the two argued sections: a heading column, and four cards beside it.
- *
- * The cards are two by two from sm rather than a four-across row, because
- * they no longer have the page's full width to sit in -- the heading keeps
- * two fifths of it from lg. Stretching to the tallest in the row is the grid
- * default, so each pair stays level without a fixed height.
- *
- * `numbered` is Why Tallow only. Its four points are a sequence worth
- * counting; the botanicals are four ingredients, where a number would imply
- * an order that is not there.
- */
-function Split({
-  label,
-  heading,
-  lead,
-  items,
-  numbered = false,
-  rule = true,
-}: {
-  label?: string;
-  heading: string;
-  lead?: string;
-  items: { title: string; body: string }[];
-  numbered?: boolean;
-  /** The line above the section. Off for the first one in a band. */
-  rule?: boolean;
-}) {
-  return (
-    <section className={`wrap py-10 lg:py-12 ${rule ? "rule" : ""}`}>
-      <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
-        <div>
-          {label ? (
-            <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
-              {label}
-            </p>
-          ) : null}
-          {/* The section name is the small line and the sentence under
-              it is the big one, which is the way round the client
-              wants it: the name only has to be findable, the sentence
-              is what there is to read. The h2 stays the name, because
-              that is what the section is called in the outline. */}
-          <h2
-            /* Full ink, not the soft tone the rest of the page's small
-               type uses: these two sit on a photograph and the soft
-               tone measured 5.75:1 over the water, under the 7:1 the
-               site holds to. */
-            className={`label text-sm tracking-[0.06em] text-ink ${label ? "mt-3" : ""}`}
-          >
-            {heading}
-          </h2>
-          {lead ? (
-            <p className="mt-3 display text-2xl leading-snug text-ink md:text-[2rem]">
-              {lead}
-            </p>
-          ) : null}
-        </div>
-
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {items.map((item, n) => (
-            <li
-              key={item.title}
-              className="flex flex-col rounded-2xl border border-line bg-paper/90 p-5"
-            >
-              {numbered ? (
-                <span
-                  aria-hidden="true"
-                  className="label text-sm tabular-nums text-accent"
-                >
-                  {String(n + 1).padStart(2, "0")}
-                </span>
-              ) : null}
-              <p
-                className={`font-medium leading-snug text-ink ${
-                  numbered ? "mt-3" : ""
-                }`}
-              >
-                {item.title}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {item.body}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
   );
 }
