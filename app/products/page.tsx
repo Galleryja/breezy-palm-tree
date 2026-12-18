@@ -166,7 +166,7 @@ export default function ProductsPage() {
       <div className="wrap pb-16">
         <Range
           id="balms"
-          label={`${formatLabel("balm")} · ${balms[0]?.size ?? ""}`}
+          label={formatLabel("balm")}
           heading="Whipped Tallow"
           lead_rule={false}
           lead="A dreamy daily whip that helps hydrate, smooth, and nourish."
@@ -177,7 +177,7 @@ export default function ProductsPage() {
             /products#rollers. */}
         <Range
           id="rollers"
-          label={`Natural perfume in jojoba · ${rollers[0]?.size ?? ""}`}
+          label="Natural perfume in jojoba"
           heading="Perfume Roller"
           lead="Just scent. It sits close to your skin and unfolds slowly through the day."
           products={rollers}

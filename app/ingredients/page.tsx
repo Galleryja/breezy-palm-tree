@@ -46,23 +46,6 @@ export default function IngredientsPage() {
         <p className="measure mt-3.5 text-lg leading-relaxed text-ink-soft">
           Every ingredient we use, what it is, and what it does for your skin.
         </p>
-
-        {/* Counted rather than written out, so the row cannot say four
-            base lipids on a day the file holds five. */}
-        <ul className="mt-6 flex flex-wrap gap-2.5">
-          {[
-            `${base.length} base lipids`,
-            `${oils.length} essences`,
-            "0 synthetic fragrance",
-          ].map((stat) => (
-            <li
-              key={stat}
-              className="rounded-full bg-paper-deep px-4 py-2 label text-sm text-ink"
-            >
-              {stat}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <Section
