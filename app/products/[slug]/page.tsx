@@ -334,10 +334,13 @@ export default async function ProductPage({ params }: PageProps) {
               title={product.format === "roller" ? "The Carrier" : "The Base"}
             >
               {/* The client's paragraph on what the base is for, above the
-                  materials it is made of. Balm and set only: see BASE_LEAD. */}
+                  materials it is made of. Balm and set only: see BASE_LEAD.
+                  The lead sentence and the body carry one size and one face
+                  on the client's instruction -- the lead used to sit a step
+                  larger in the Manrope hand, which read as a heading. */}
               {product.format !== "roller" ? (
                 <div className="mb-6">
-                  <p className="display-soft text-base leading-relaxed text-ink">
+                  <p className="text-sm leading-relaxed text-ink-soft">
                     {BASE_LEAD}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
