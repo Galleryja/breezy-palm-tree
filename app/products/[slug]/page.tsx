@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/buy-box";
-import { IngredientCarousel } from "@/components/ingredient-carousel";
 import { ProductGallery } from "@/components/product-gallery";
-import { INGREDIENTS } from "@/data/ingredients";
 import {
   BALM_CHIPS,
   BASE_MAP,
@@ -157,16 +155,6 @@ export default async function ProductPage({ params }: PageProps) {
     product.format === "balm"
       ? PRODUCTS.find((p) => p.format === "set" && p.name === product.name)
       : undefined;
-
-  // What goes in this jar, for the carousel: the shared base, then the
-  // oils of this blend. A roller's base is jojoba alone.
-  const inside = INGREDIENTS.filter((i) =>
-    i.kind === "base"
-      ? product.format === "roller"
-        ? i.slug === "jojoba"
-        : true
-      : i.usedIn.includes(product.name),
-  );
 
   const faqs = faqFor(product);
 
@@ -440,7 +428,7 @@ export default async function ProductPage({ params }: PageProps) {
           generalised so every blend gets the same page. */}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-10 pt-8">
+        <section className="mt-18">
           {/* The whip in the jar, then the whip on skin. Neither is of
               this blend in particular: the base is identical in all
               three, so one pair of frames is honest on every page.
@@ -478,7 +466,7 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-10 pt-8">
+        <section className="mt-18">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             How it works
           </p>
@@ -512,23 +500,55 @@ export default async function ProductPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <section className="rule mt-10 pt-8">
-        <IngredientCarousel items={inside} />
-      </section>
+      {/* The "What's inside / The base and the blend" scroller sat
+          here and is out at the client's direction, for now. The
+          component and the data behind it are untouched, so it goes
+          back with this block and the two lines above:
+
+            <section className="mt-18">
+              <IngredientCarousel items={inside} />
+            </section>
+
+          The same material is still on the page: the four lipids in
+          The Base panel, the blend's oils in The Blend, and both in
+          full on /ingredients. */}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-10 pt-8">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
+        /* The one section on the page that sits on a photograph. It is
+           a panel rather than a full-bleed band because everything
+           around it is inside .wrap, and a band would be the only
+           thing on the page touching the window edge.
+
+           isolate keeps the -z-10 on the picture and the veil local to
+           this section. The veil is measured, not guessed: see the
+           note on the step cards below. */
+        <section className="relative isolate mt-18 overflow-hidden rounded-3xl p-6 sm:p-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/products/ritual-wave.jpg"
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_55%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-white/66"
+          />
+
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink">
             The ritual
           </p>
           <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             A little goes a long way.
           </h2>
+          {/* The cards keep their own near-opaque surface over the
+              picture, so the text inside them is read against paper
+              and not against water. */}
           <ol className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
             {RITUAL.map((step) => (
               <li
                 key={step.step}
-                className="rounded-2xl border border-line bg-paper-deep p-5"
+                className="rounded-2xl border border-line bg-paper/90 p-5"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   {step.step}
@@ -543,7 +563,7 @@ export default async function ProductPage({ params }: PageProps) {
                 as an oil, so it names that product rather than being a
                 fixed string. */}
             {sibling ? (
-              <li className="rounded-2xl border border-line bg-paper-deep p-5">
+              <li className="rounded-2xl border border-line bg-paper/90 p-5">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   +
                 </span>
@@ -567,7 +587,7 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {product.format !== "roller" ? (
-        <section className="rule mt-10 pt-8">
+        <section className="mt-18">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             Good to know
           </p>
@@ -600,7 +620,7 @@ export default async function ProductPage({ params }: PageProps) {
       ) : null}
 
       {alsoLike.length > 0 ? (
-        <section className="rule mt-10 pt-8">
+        <section className="mt-18">
           <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             Complete your ritual
           </p>
@@ -641,7 +661,7 @@ export default async function ProductPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <nav className="rule mt-12 flex flex-wrap justify-between gap-4 pt-7 text-sm">
+      <nav className="mt-16 flex flex-wrap justify-between gap-4 text-sm">
         {previous ? (
           <Link
             href={`/products/${previous.slug}`}
