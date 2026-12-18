@@ -59,10 +59,11 @@ export const TEXTURE_FRAMES: { src: string; alt: string }[] = [
     alt: "A swatch of the whip on a forearm, before it is rubbed in",
   },
 ];
-export const TEXTURE_CAPTIONS: { title: string; note: string }[] = [
-  { title: "Lighter-feeling tallow whip.", note: "Whipped, not poured." },
-  { title: "Soft, melts in.", note: "Warms on contact and sinks in." },
-];
+/* One line each, sitting on the bottom right of its picture. They
+   were a title and a note in a box under the frame until the client
+   moved them onto the photographs, which left room for the line and
+   not the note. */
+export const TEXTURE_CAPTIONS: string[] = ["Light whip.", "Soft, melts in."];
 
 /**
  * The material-to-benefit map: what each of the four does, in one line.
@@ -78,7 +79,7 @@ export const BASE_MAP: { material: string; does: string }[] = [
   { material: "Mango butter", does: "Rich softness and structure." },
   {
     material: "Jojoba",
-    does: "Skin-matching wax esters, so it absorbs easily.",
+    does: "Resembles skin oils, locks in moisture, rich in vitamin E.",
   },
   { material: "Squalane", does: "A silky, weightless finish." },
 ];

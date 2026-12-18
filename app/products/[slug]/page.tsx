@@ -433,16 +433,21 @@ export default async function ProductPage({ params }: PageProps) {
               this blend in particular: the base is identical in all
               three, so one pair of frames is honest on every page.
 
-              No label and no heading, at the client's direction: the
-              two frames sit straight on the rule that divides this
-              section from the one above, and their captions say what
-              a heading would have. That is why the grid carries no
-              top margin of its own. */}
+              No label and no heading, at the client's direction, and
+              no caption under the frames either: the line sits on the
+              bottom right of each picture. That is why the grid
+              carries no top margin of its own.
+
+              The caption is ink on a paper pill rather than type laid
+              straight on the photograph. One of these pictures is a
+              pale jar on near-white and the other is dark wood, so no
+              single colour of type clears 7:1 on both; the pill gives
+              the same reading on either. */}
           <div className="grid gap-4 sm:grid-cols-2">
             {TEXTURE_FRAMES.map(({ src, alt }, i) => (
               <figure
                 key={src}
-                className="overflow-hidden rounded-2xl border border-line bg-paper-deep"
+                className="relative overflow-hidden rounded-2xl border border-line bg-paper-deep"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -451,13 +456,8 @@ export default async function ProductPage({ params }: PageProps) {
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <figcaption className="p-5">
-                  <p className="display text-base text-ink">
-                    {TEXTURE_CAPTIONS[i].title}
-                  </p>
-                  <p className="mt-1 text-sm text-ink-soft">
-                    {TEXTURE_CAPTIONS[i].note}
-                  </p>
+                <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/70 px-4 py-2 display text-sm text-ink backdrop-blur-sm sm:bottom-4 sm:left-4 sm:text-base">
+                  {TEXTURE_CAPTIONS[i]}
                 </figcaption>
               </figure>
             ))}
@@ -467,10 +467,10 @@ export default async function ProductPage({ params }: PageProps) {
 
       {product.format !== "roller" ? (
         <section className="mt-18">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
-            How it works
-          </p>
-          <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
+          {/* No "How it works" label over this one, at the client's
+              direction: the heading says it. The other sections keep
+              theirs. */}
+          <h2 className="display text-2xl text-ink sm:text-3xl">
             Performance. Each works.
           </h2>
           {/* A definition list, not a table: each row is a term and
@@ -514,41 +514,18 @@ export default async function ProductPage({ params }: PageProps) {
           full on /ingredients. */}
 
       {product.format !== "roller" ? (
-        /* The one section on the page that sits on a photograph. It is
-           a panel rather than a full-bleed band because everything
-           around it is inside .wrap, and a band would be the only
-           thing on the page touching the window edge.
-
-           isolate keeps the -z-10 on the picture and the veil local to
-           this section. The veil is measured, not guessed: see the
-           note on the step cards below. */
-        <section className="relative isolate mt-18 overflow-hidden rounded-3xl p-6 sm:p-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/products/ritual-wave.jpg"
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_55%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-white/66"
-          />
-
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink">
+        <section className="mt-18">
+          <p className="label text-xs uppercase tracking-[0.22em] text-ink-soft">
             The ritual
           </p>
           <h2 className="mt-1.5 display text-2xl text-ink sm:text-3xl">
             A little goes a long way.
           </h2>
-          {/* The cards keep their own near-opaque surface over the
-              picture, so the text inside them is read against paper
-              and not against water. */}
           <ol className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
             {RITUAL.map((step) => (
               <li
                 key={step.step}
-                className="rounded-2xl border border-line bg-paper/90 p-5"
+                className="rounded-2xl border border-line bg-paper-deep p-5"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   {step.step}
@@ -563,7 +540,7 @@ export default async function ProductPage({ params }: PageProps) {
                 as an oil, so it names that product rather than being a
                 fixed string. */}
             {sibling ? (
-              <li className="rounded-2xl border border-line bg-paper/90 p-5">
+              <li className="rounded-2xl border border-line bg-paper-deep p-5">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink label text-sm text-paper">
                   +
                 </span>
