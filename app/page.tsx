@@ -79,7 +79,7 @@ export default function HomePage() {
           <FormatCard
             eyebrow="Daily moisturizer · 25 g"
             title="Whipped Tallow"
-            line="Melts in and leaves skin soft and supple."
+            line="Melts in and leaves skin soft and supple. Formulated to work."
             href="/products#balms"
             photo="/products/floral-balm-1.jpg"
             alt="A jar of Six whipped tallow."
