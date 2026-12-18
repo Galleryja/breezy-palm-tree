@@ -213,9 +213,6 @@ export default function AboutPage() {
         <h2 className="mx-auto mt-3.5 max-w-[14ch] display text-[2.5rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] sm:text-6xl lg:text-[5.5rem]">
           Your skin needs better, not more.
         </h2>
-        <p className="mx-auto mt-5 max-w-[44ch] text-[1.1875rem] leading-relaxed text-[var(--ab-soft)]">
-          Every ingredient we use earns its place.
-        </p>
 
         {/* The outline link first and the solid one second, so the eye
             ends on the one that goes to the range. */}
