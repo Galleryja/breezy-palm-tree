@@ -201,7 +201,7 @@ export default function TalkWithSixPage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#eef1f4]">
-                We make everything in fresh, small batches and a welcoming ear.
+                We make everything fresh, in small batches. We also love to chat - feel free to make suggestions.
               </p>
               <nav
                 aria-label="On this page"
