@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AddToCart } from "@/components/add-to-cart";
-import { productsByFormat, formatPrice, type Product } from "@/data/products";
+import {
+  ROLLER_COMING_SOON_PHOTO,
+  formatPrice,
+  productsByFormat,
+  type Product,
+} from "@/data/products";
 
 export const metadata: Metadata = {
   title: "The Range",
@@ -78,7 +83,10 @@ const HERO_LINKS = [...CATEGORIES, { id: "quiz", label: "Find your scent" }];
  * The photographs are the client's, except the two rollers. The
  * reference stands jars in for those and says to use real roller
  * photographs; the site has one, /products/roller-bottle.jpg, and no
- * per-scent roller shot, so both cards use it.
+ * per-scent roller shot. While the rollers are coming soon both cards
+ * show the "Coming Soon" picture instead, in its 5:4 crop, which
+ * leaves room above the words for the tag pill. Put ROLLER_PHOTO back
+ * here when they go on sale.
  */
 const CARD: Record<
   string,
@@ -101,14 +109,14 @@ const CARD: Record<
   "floral-roller": {
     tag: "Wear alone or layered",
     notes: "Jasmine · vanilla · ylang ylang",
-    src: "/products/roller-bottle.jpg",
-    alt: "The Floral perfume roller",
+    src: ROLLER_COMING_SOON_PHOTO.card,
+    alt: "The Floral perfume roller, coming soon",
   },
   "suede-roller": {
     tag: "Wear alone or layered",
     notes: "Frankincense · myrrh",
-    src: "/products/roller-bottle.jpg",
-    alt: "The Suede perfume roller",
+    src: ROLLER_COMING_SOON_PHOTO.card,
+    alt: "The Suede perfume roller, coming soon",
   },
   "floral-pair": {
     tag: "Gift-ready",
