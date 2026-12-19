@@ -101,11 +101,12 @@ export default function AboutPage() {
           />
         </div>
         <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-[4.5rem] lg:py-[5.5rem]">
-          <p className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-on-dark-label)]">
+          {/* The label is the section's heading now, on its own: the
+              headline sentence that sat under it is gone at the
+              client's direction. Still an h2, so the section keeps its
+              place in the outline. */}
+          <h2 className="label text-xs uppercase tracking-[0.14em] text-[var(--ab-on-dark-label)]">
             Why Tallow
-          </p>
-          <h2 className="mt-2.5 display text-[2.125rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-on-dark)] lg:text-[3.625rem]">
-            An old ingredient, back for a reason.
           </h2>
           <dl className="mt-7 grid gap-5">
             {WHY_TALLOW.map((item, n) => (
@@ -213,9 +214,6 @@ export default function AboutPage() {
         <h2 className="mx-auto mt-3.5 max-w-[14ch] display text-[2.5rem] leading-[1.02] tracking-[-0.025em] text-[var(--ab-ink)] sm:text-6xl lg:text-[5.5rem]">
           Your skin needs better, not more.
         </h2>
-        <p className="mx-auto mt-5 max-w-[44ch] text-[1.1875rem] leading-relaxed text-[var(--ab-soft)]">
-          Every ingredient we use earns its place.
-        </p>
 
         {/* The outline link first and the solid one second, so the eye
             ends on the one that goes to the range. */}

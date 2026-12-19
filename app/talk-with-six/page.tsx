@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OceanBackdrop } from "@/components/ocean-backdrop";
+import { SprayMist, SprayWave } from "@/components/sea-spray";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TalkQuestions } from "@/components/talk-with-six-forms";
@@ -118,27 +118,26 @@ const CLEAN = {
 /**
  * On the Horizon and Skin Quiz.
  *
- * Frosted glass again, now over the drawn water rather than over the
- * photograph that used to be there. The blur has something to blur, so
- * the cards read as glass on a bright surface.
+ * Frosted glass over the sea spray: the picture of the wave breaking
+ * sits behind these two cards (components/sea-spray.tsx).
  *
- * No backdrop-brightness and no ink-soft override, both of which the
- * photograph needed: that image had dark patches \u2014 trees, a dark
- * surfboard \u2014 and the card had to force every line to the darkest ink
- * to clear them. The water underneath is bright at every point by
- * construction, so the site's own text colours carry the cards and the
- * normal grey/ink hierarchy comes back.
+ * backdrop-brightness-125 is back. The moving water that was here
+ * before was bright at every point by construction and did not need
+ * it; the spray picture has dark water under the crest, and without
+ * the lift the cards went grey wherever they crossed it. With it they
+ * stay white, and the site's own text colours carry them: the normal
+ * grey/ink hierarchy, no forcing everything to the darkest ink.
  *
- * Measured on the rendered page, sampling the card interiors at four
- * moments of the animation: the darkest surface a card reaches is
- * rgb(186,198,202), which is 10.2:1 against ink and 5.3:1 against
- * ink-soft. ink-faint would be 3.5:1 and fails, and nothing on these
- * cards uses it — the one faint line on the page is in the header, on
- * paper. The override below keeps it that way: faint text put on a
- * card renders as ink-soft rather than failing quietly.
+ * Measured on the rendered page at 390, 1280 and 1920px wide, sampling
+ * the card interiors at four moments of the animation: the darkest
+ * surface a card reaches is rgb(196,211,218), which is 11.6:1 against
+ * ink, 6.0:1 against ink-soft and 4.8:1 against accent. ink-faint would
+ * be 4.0:1 and fails, and nothing on these cards uses it. The override
+ * below keeps it that way: faint text put on a card renders as
+ * ink-soft rather than failing quietly.
  */
 const CARD =
-  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/68 p-6 shadow-xl shadow-[#2a6076]/10 backdrop-blur-xl sm:p-8 [--color-ink-faint:var(--color-ink-soft)]";
+  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/68 p-6 shadow-xl shadow-[#2a6076]/10 backdrop-blur-xl backdrop-brightness-125 sm:p-8 [--color-ink-faint:var(--color-ink-soft)]";
 
 const START_HERE = [
   {
@@ -160,8 +159,8 @@ const START_HERE = [
 
 export default function TalkWithSixPage() {
   /* The page container is full width and no longer carries .wrap: the
-     water has to reach both edges, so the cap moves inward, onto the
-     header and onto the content sitting on the water. Nothing here uses
+     spray has to reach both edges, so the cap moves inward, onto the
+     header and onto the content sitting in the spray. Nothing here uses
      100vw, which would reach under a vertical scrollbar and put a
      horizontal one on the page. */
   return (
@@ -237,115 +236,129 @@ export default function TalkWithSixPage() {
         </header>
       </div>
 
-      {/* Everything from here to the foot of the page sits on the water,
-          edge to edge: OceanBackdrop is absolute inset-0 inside this
-          relative, full-width block, so it spans the viewport across and
-          runs from the top of this block to the bottom of the page.
+      {/* Everything from here to the foot of the page sits in sea
+          spray, edge to edge (components/sea-spray.tsx). Two layers:
 
-          It is moving water drawn in CSS, which replaced the surf
-          photograph that used to sit here. It weighs nothing, there is
-          no image to request, and it holds up at any size because it is
-          drawn rather than sampled. public/talk/surf-1000.jpg and
-          surf-1600.jpg are no longer referenced by anything.
+            SprayMist  absolute inset-0 inside this relative, full-width
+                       block, so it spans the viewport across and runs
+                       from the top of this block to the bottom of the
+                       page: the mist the wave throws, lightening toward
+                       the footer.
+            SprayWave  inside the card row's own full-width wrapper, so
+                       it is sized to that row on every screen: the
+                       picture of the wave breaking, fading in from the
+                       paper above and out into the mist below.
 
-          The cap comes back inside it, so the water is full width while
-          the reading column is not.
+          This replaced the moving water drawn in CSS, which had in turn
+          replaced the surf photograph. public/talk/surf-1000.jpg and
+          surf-1600.jpg are still not referenced by anything.
+
+          The cap comes back inside each, so the spray is full width
+          while the reading column is not.
 
           pb-24 and -mb-24 are a pair, and they are what carries the
-          water the last stretch to the footer. The footer is a global
+          mist the last stretch to the footer. The footer is a global
           component with mt-24 on it, which left 96px of bare paper
-          between the end of the water and the footer's rule. The
-          padding grows the water by exactly that 96px and the negative
-          margin takes the same 96px back off the page's height, so the
-          footer does not move and the water now runs to meet it. If the
-          footer's top margin ever changes, these two change with it. */}
+          between the end of the backdrop and the footer's rule. The
+          padding grows the backdrop by exactly that 96px and the
+          negative margin takes the same 96px back off the page's
+          height, so the footer does not move and the mist runs to meet
+          it. If the footer's top margin ever changes, these two change
+          with it. */}
       <div className="relative mt-6 -mb-24 overflow-hidden pb-24">
-        <OceanBackdrop />
-        <div className="wrap relative">
-          {/* On the Horizon and Skin Quiz, side by side from lg
-              and stacked below it. Both stretch to the taller one, so
-              they always match. The padding is vertical only now: the
-              horizontal inset is .wrap's. */}
-          <div className="grid gap-5 py-4 sm:gap-8 sm:py-6 lg:grid-cols-2 lg:py-8">
-            <section
-              id="in-the-works"
-              aria-labelledby="in-the-works-title"
-              className={CARD}
-            >
-              <h2
-                id="in-the-works-title"
-                className="display text-3xl leading-tight text-ink"
+        <SprayMist />
+        {/* The wave sits behind the card row alone, full width, so it
+            is sized to the row on every screen. */}
+        <div className="relative">
+          <SprayWave />
+          <div className="wrap relative">
+            {/* On the Horizon and Skin Quiz, side by side from lg
+                and stacked below it. Both stretch to the taller one, so
+                they always match. The padding is vertical only now: the
+                horizontal inset is .wrap's. */}
+            <div className="grid gap-5 py-4 sm:gap-8 sm:py-6 lg:grid-cols-2 lg:py-8">
+              <section
+                id="in-the-works"
+                aria-labelledby="in-the-works-title"
+                className={CARD}
               >
-                On the Horizon
-              </h2>
-              <div className="mt-6 flex items-center gap-5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={CLEAN.image}
-                  alt="A jar of Six whipped tallow"
-                  loading="lazy"
-                  className="h-24 w-24 shrink-0 rounded-xl object-cover"
-                />
-                <div>
-                  <p className="label text-xs uppercase tracking-[0.22em] text-ink">
-                    Coming soon
-                  </p>
-                  <h3 className="mt-1.5 display text-2xl text-ink">
-                    {CLEAN.name}
-                  </h3>
-                  <p className="mt-0.5 display-soft text-base text-ink-soft">
-                    {CLEAN.tagline}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-5 text-base leading-relaxed text-ink-soft">
-                {CLEAN.blurb}
-              </p>
-              <p className="mt-4 text-sm text-ink-soft">
-                <span className="font-medium text-ink">In the making:</span>{" "}
-                pouring and testing.
-              </p>
-              <div className="mt-auto pt-6">
-                {/* Goes to /contact rather than straight into a
-                    mailto. A mailto drops the visitor into their own
-                    mail app with an empty window and no idea what we
-                    wanted; the page asks for an address, shows the
-                    subject it is about to send, and lets them add a
-                    line first. The subject rides along in the query
-                    string. */}
-                <Link
-                  href={`/contact?subject=${encodeURIComponent(
-                    `Tell me when ${CLEAN.name} is ready`,
-                  )}`}
-                  className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+                <h2
+                  id="in-the-works-title"
+                  className="display text-3xl leading-tight text-ink"
                 >
-                  Tell Me When It&apos;s Ready
-                </Link>
-              </div>
-            </section>
+                  On the Horizon
+                </h2>
+                <div className="mt-6 flex items-center gap-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={CLEAN.image}
+                    alt="A jar of Six whipped tallow"
+                    loading="lazy"
+                    className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                  />
+                  <div>
+                    <p className="label text-xs uppercase tracking-[0.22em] text-ink">
+                      Coming soon
+                    </p>
+                    <h3 className="mt-1.5 display text-2xl text-ink">
+                      {CLEAN.name}
+                    </h3>
+                    <p className="mt-0.5 display-soft text-base text-ink-soft">
+                      {CLEAN.tagline}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-5 text-base leading-relaxed text-ink-soft">
+                  {CLEAN.blurb}
+                </p>
+                <p className="mt-4 text-sm text-ink-soft">
+                  <span className="font-medium text-ink">In the making:</span>{" "}
+                  pouring and testing.
+                </p>
+                <div className="mt-auto pt-6">
+                  {/* Goes to /contact rather than straight into a
+                      mailto. A mailto drops the visitor into their own
+                      mail app with an empty window and no idea what we
+                      wanted; the page asks for an address, shows the
+                      subject it is about to send, and lets them add a
+                      line first. The subject rides along in the query
+                      string. */}
+                  <Link
+                    href={`/contact?subject=${encodeURIComponent(
+                      `Tell me when ${CLEAN.name} is ready`,
+                    )}`}
+                    className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3.5 label text-sm text-paper transition-colors hover:bg-accent"
+                  >
+                    Tell Me When It&apos;s Ready
+                  </Link>
+                </div>
+              </section>
 
-            <section
-              id="have-your-say"
-              aria-labelledby="have-your-say-title"
-              className={CARD}
-            >
-              <h2
-                id="have-your-say-title"
-                className="display text-3xl leading-tight text-ink"
+              <section
+                id="have-your-say"
+                aria-labelledby="have-your-say-title"
+                className={CARD}
               >
-                Skin Quiz
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-soft">
-                Three quick questions. Skip any you like. Your answers come
-                straight to us.
-              </p>
-              <TalkQuestions
-                email={CONTACT_EMAIL}
-                className="mt-4 flex flex-1 flex-col"
-              />
-            </section>
+                <h2
+                  id="have-your-say-title"
+                  className="display text-3xl leading-tight text-ink"
+                >
+                  Skin Quiz
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                  Three quick questions. Skip any you like. Your answers come
+                  straight to us.
+                </p>
+                <TalkQuestions
+                  email={CONTACT_EMAIL}
+                  className="mt-4 flex flex-1 flex-col"
+                />
+              </section>
+            </div>
           </div>
+        </div>
 
+        <div className="wrap relative">
           <Section id="questions" title="FAQ" size="compact">
             {/* Each question is its own tab: a white box with a round +
               that fills dark and turns to a − when the answer is open.
@@ -403,12 +416,11 @@ export default function TalkWithSixPage() {
             </div>
             {/* Client-written close, signed in the same felt-tip hand as
               the note at the top of the page. */}
-            {/* On the water this note is the only text left with nothing
-              under it. At ink-soft and accent it measured 3.14 and 2.52
-              against the darkest frame of the backdrop, both short of
-              AA's 4.5 for normal text. It takes the same frosted
-              surface as the cards above, which puts both back over the
-              line without changing either colour. */}
+            {/* The FAQ sign-off sits on the same frosted surface as the
+              cards above, so it reads clearly wherever the mist is
+              darkest. Measured on that surface: ink 15.7:1, accent
+              6.5:1, both clear of AA's 4.5 without changing either
+              colour. */}
             <div className="measure mt-5 rounded-2xl border border-white/60 bg-white/68 px-5 py-4 backdrop-blur-xl">
               {/* The felt-tip hand, so the note and the signature under
                   it read as one thing written by a person. In full ink,
@@ -433,8 +445,9 @@ export default function TalkWithSixPage() {
               screen reader reads this as a heading called Six.
 
               On a frosted surface, like the FAQ sign-off just above
-              it: measured against the water, prose at ink-soft does not
-              clear AA, and this is the longest read on the page. */}
+              it: this is the longest read on the page, so it gets the
+              steadiest ground under it. Measured there, ink-soft runs
+              8.4:1. */}
           <section
             aria-labelledby="six-story-title"
             className="measure mt-14 rounded-2xl border border-white/60 bg-white/68 px-6 py-7 backdrop-blur-xl sm:px-8 sm:py-9"
