@@ -86,9 +86,9 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
         Our whips are made with no harsh additives. Heat can soften them. First,
         move the jar somewhere cool and keep it upright with the lid on. A soft
         jar usually firms up within a few hours. Warmth changes the texture, not
-        the quality. If it arrived fully melted, deflated or grainy, email us at{" "}
-        <Email /> with your order number and a photo, and we&apos;ll replace it.
-        To keep it at its best, store it with the lid on and out of direct sun.
+        the quality. It still has its full power and function, it&apos;s just a
+        balm, not fluffy. If you need help, email us at <Email /> with your
+        order number and a photo. To keep it at its best, store it with the lid on and out of direct sun.
       </>
     ),
   },
