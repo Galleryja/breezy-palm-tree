@@ -192,16 +192,16 @@ export default function TalkWithSixPage() {
           <header className="grid gap-10 pt-16 pb-12 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-14 lg:pt-24">
             <div className="text-white">
               <p className="font-marker text-lg text-accent-soft sm:text-xl">
-                psst, we read everything
+                We love to chat
               </p>
               <h1 className="mt-3 display text-5xl leading-none sm:text-6xl lg:text-7xl">
                 Talk with{" "}
                 <span className="font-cloister font-normal tracking-normal">
-                  Six
+                  SIX
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#eef1f4]">
-                We make everything fresh, in small batches. We also love to chat - feel free to make suggestions.
+                We make everything fresh, in small batches. Feel free to make suggestions.
               </p>
               <nav
                 aria-label="On this page"
