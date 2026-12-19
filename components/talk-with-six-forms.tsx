@@ -184,7 +184,7 @@ export function TalkQuestions({
   }
 
   const headingId = "talk-step-title";
-  const headingClass = "display text-xl leading-snug text-ink focus:outline-none";
+  const headingClass = "font-marker text-2xl leading-snug text-ink focus:outline-none sm:text-[28px]";
   const progress = `${((step + 1) / (QUESTION_COUNT + 1)) * 100}%`;
 
   return (
