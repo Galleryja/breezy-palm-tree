@@ -213,16 +213,40 @@ export default function ProductsPage() {
         products={balms}
       />
 
-      {/* ---- The ritual band ----------------------------------------- */}
+      {/* ---- The ritual band -----------------------------------------
+          The still of the pair is now the client's clip: the two jars
+          on seamless with a palm frond's shadow travelling across
+          them. public/products/pair.mp4, 960x720, no audio, 255 KB.
+          Their five seconds push slowly in, which would cut hard at
+          the loop, so the file is that clip followed by itself
+          reversed: ten seconds with no seam. Cropped to 4:3 in the
+          encode rather than by object-cover, so none of the frame is
+          carried and thrown away.
+
+          A reader who has asked for less motion gets the poster frame
+          as a still, from the file the video posters with, so nothing
+          downloads twice. ------------------------------------------- */}
       <section className="bg-[var(--pg-card)]">
         <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-[4.5rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/products/pair.jpg"
-            alt="Floral and Suede jars side by side"
-            loading="lazy"
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+            <video
+              src="/products/pair.mp4"
+              poster="/products/pair-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label="Floral and Suede jars side by side, a palm shadow moving across them"
+              className="h-full w-full object-cover motion-reduce:hidden"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/products/pair-poster.jpg"
+              alt="Floral and Suede jars side by side"
+              decoding="async"
+              className="hidden h-full w-full object-cover motion-reduce:block"
+            />
+          </div>
           <div>
             <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-soft)]">
               The Ritual
