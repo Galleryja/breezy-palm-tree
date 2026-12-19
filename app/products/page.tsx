@@ -79,8 +79,8 @@ const CARD: Record<
     tag: "The romantic one",
     notes: "Jasmine · vanilla · ylang ylang",
     line: "Floral, never cake.",
-    src: "/products/floral-palm.jpg",
-    alt: "The Whip in Floral on sand in palm shadow",
+    src: "/products/floral-jar.jpg",
+    alt: "The Whip in Floral, a dark amber jar labelled Floral Jasmine",
   },
   "suede-balm": {
     tag: "The quiet one",
