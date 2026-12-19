@@ -59,6 +59,15 @@ const CATEGORIES = [
 ];
 
 /**
+ * The four pills in the hero. The three ranges plus the quiz, on the
+ * client's instruction that every button sit above the dark strip.
+ * There used to be a Shop the Whip button here doing the same job as
+ * the first pill, and the three pills sat in their own row below the
+ * strip; both are gone.
+ */
+const HERO_LINKS = [...CATEGORIES, { id: "quiz", label: "Find your scent" }];
+
+/**
  * The card copy, per product.
  *
  * Held here rather than read off the catalogue because the checklist
@@ -134,7 +143,7 @@ export default function ProductsPage() {
           picture is what keeps the blur from showing a soft edge. */}
       <section
         id="top"
-        className="relative flex min-h-[min(70vh,38.75rem)] items-end overflow-hidden border-t border-[var(--pg-line)] bg-[#dfe3e7]"
+        className="relative flex min-h-[min(54vh,28rem)] items-end overflow-hidden border-t border-[var(--pg-line)] bg-[#dfe3e7]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -145,10 +154,13 @@ export default function ProductsPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[rgba(245,247,249,0.78)] sm:bg-[linear-gradient(90deg,rgba(245,247,249,0.82)_0%,rgba(245,247,249,0.6)_45%,rgba(245,247,249,0.42)_100%)]"
+          className="absolute inset-0 bg-[rgba(245,247,249,0.78)] sm:bg-[linear-gradient(90deg,rgba(245,247,249,0.78)_0%,rgba(245,247,249,0.52)_45%,rgba(245,247,249,0.34)_100%)]"
         />
         <div className="wrap relative z-10 w-full pb-10 pt-12 lg:pb-[4.5rem]">
-          <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-soft)]">
+          {/* Ink, not the soft grey the other eyebrows take: this one
+              sits on the photograph, where the soft grey measured
+              4.29:1 at phone width. Ink measures 8.8. */}
+          <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-ink)]">
             The Lineup
           </p>
           <h1 className="mt-3.5 display text-[3.25rem] leading-[1.03] tracking-[-0.025em] text-[var(--pg-ink)] sm:text-7xl lg:text-[7rem]">
@@ -157,20 +169,28 @@ export default function ProductsPage() {
           <p className="mt-4 max-w-[34ch] text-[1.1875rem] leading-relaxed text-[var(--pg-ink)]">
             Fewer ingredients. Formulated for real skin.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href="#balms"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--pg-ink)] px-[1.625rem] py-3.5 label text-[0.9375rem] text-[var(--pg-bg)] transition-colors hover:bg-accent"
-            >
-              Shop the Whip
-            </a>
-            <a
-              href="#quiz"
-              className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-current px-6 py-3 label text-[0.9375rem] text-[var(--pg-ink)] transition-colors hover:bg-[var(--pg-ink)] hover:text-[var(--pg-bg)]"
-            >
-              Find your scent
-            </a>
-          </div>
+          {/* Every button on the page sits here, above the dark strip.
+              The Whip carries the filled pill because it is the first
+              range below; the rest are outlined so the photograph
+              still reads behind them. */}
+          <nav aria-label="Shop by type" className="mt-7">
+            <ul className="flex flex-wrap gap-2.5">
+              {HERO_LINKS.map((c, i) => (
+                <li key={c.id}>
+                  <a
+                    href={`#${c.id}`}
+                    className={`inline-flex min-h-12 items-center rounded-full px-[1.375rem] py-3 label text-[0.9375rem] transition-colors ${
+                      i === 0
+                        ? "bg-[var(--pg-ink)] text-[var(--pg-bg)] hover:bg-accent"
+                        : "border-[1.5px] border-current text-[var(--pg-ink)] hover:bg-[var(--pg-ink)] hover:text-[var(--pg-bg)]"
+                    }`}
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -184,26 +204,6 @@ export default function ProductsPage() {
           ))}
         </ul>
       </div>
-
-      {/* ---- The category pills ------------------------------------- */}
-      <nav aria-label="Shop by type" className="wrap pt-10">
-        <ul className="flex flex-wrap gap-2.5">
-          {CATEGORIES.map((c, i) => (
-            <li key={c.id}>
-              <a
-                href={`#${c.id}`}
-                className={`inline-flex min-h-11 items-center rounded-full px-5 py-3 label text-[0.9375rem] ${
-                  i === 0
-                    ? "bg-[var(--pg-ink)] text-[var(--pg-bg)]"
-                    : "bg-[var(--pg-card)] text-[var(--pg-ink)]"
-                }`}
-              >
-                {c.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <Range
         id="balms"
