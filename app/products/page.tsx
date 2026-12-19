@@ -137,7 +137,7 @@ export default function ProductsPage() {
           column back.
 
           The photograph is blurred and lightened rather than darkened,
-          because the type is ink rather than white: a 7px blur with the
+          because the type is ink rather than white: a 6px blur with the
           saturation pulled back, under a white gradient that is
           heaviest on the left where the words are. The inset on the
           picture is what keeps the blur from showing a soft edge. */}
@@ -150,11 +150,11 @@ export default function ProductsPage() {
           src="/products/banner-hero.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] object-cover object-[60%_35%] [filter:blur(7px)_saturate(0.9)]"
+          className="absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] object-cover object-[60%_35%] [filter:blur(6px)_saturate(0.9)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[rgba(245,247,249,0.78)] sm:bg-[linear-gradient(90deg,rgba(245,247,249,0.78)_0%,rgba(245,247,249,0.52)_45%,rgba(245,247,249,0.34)_100%)]"
+          className="absolute inset-0 bg-[rgba(245,247,249,0.70)] sm:bg-transparent sm:bg-[linear-gradient(90deg,rgba(245,247,249,0.88)_0%,rgba(245,247,249,0.76)_45%,rgba(245,247,249,0.66)_100%)]"
         />
         <div className="wrap relative z-10 w-full pb-10 pt-12 lg:pb-[4.5rem]">
           {/* Ink, not the soft grey the other eyebrows take: this one
