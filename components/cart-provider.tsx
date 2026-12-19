@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { PRODUCTS, getProduct, type Product } from "@/data/products";
+import { getProduct, isForSale, type Product } from "@/data/products";
 
 /**
  * Cart state lives in localStorage, not a database.
@@ -44,7 +44,11 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-/** Drops anything that is not a live product or a sane quantity. */
+/**
+ * Drops anything that is not a live product or a sane quantity, and
+ * anything coming soon: a bag saved before a product was taken off sale
+ * loses it on the next visit, rather than at the checkout button.
+ */
 function sanitize(raw: unknown): CartLine[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Set<string>();
@@ -54,7 +58,7 @@ function sanitize(raw: unknown): CartLine[] {
     if (typeof entry !== "object" || entry === null) continue;
     const { slug, quantity } = entry as Record<string, unknown>;
     if (typeof slug !== "string" || seen.has(slug)) continue;
-    if (!PRODUCTS.some((p) => p.slug === slug)) continue;
+    if (!isForSale(slug)) continue;
 
     const qty = Math.floor(Number(quantity));
     if (!Number.isFinite(qty) || qty < 1) continue;
@@ -93,7 +97,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [lines, ready]);
 
   const add = useCallback((slug: string, quantity = 1) => {
-    if (!getProduct(slug)) return;
+    if (!isForSale(slug)) return;
     setLines((prev) => {
       const existing = prev.find((l) => l.slug === slug);
       if (!existing) {
@@ -130,7 +134,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     for (const line of lines) {
       const product = getProduct(line.slug);
-      if (!product) continue; // Product was retired since this cart was saved.
+      // Retired, or taken off sale, since this cart was saved.
+      if (!product || product.comingSoon) continue;
       resolved.push({
         ...line,
         product,

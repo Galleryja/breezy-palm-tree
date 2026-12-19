@@ -74,6 +74,18 @@ export async function POST(request: Request) {
       );
     }
 
+    // On the range but not on sale yet. The button and the cart both
+    // keep it out of the bag; this is the backstop for a request that
+    // did not come through them.
+    if (product.comingSoon) {
+      return NextResponse.json(
+        {
+          error: `The ${product.name} ${formatLabel(product.format).toLowerCase()} isn't available yet. Remove it from your bag to check out.`,
+        },
+        { status: 400 },
+      );
+    }
+
     if (seen.has(product.slug)) {
       return NextResponse.json(
         { error: "Duplicate item in bag." },

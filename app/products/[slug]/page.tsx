@@ -184,7 +184,11 @@ export default async function ProductPage({ params }: PageProps) {
       "@type": "Offer",
       price: (product.priceCents / 100).toFixed(2),
       priceCurrency: CURRENCY.toUpperCase(),
-      availability: "https://schema.org/InStock",
+      // Shown, priced, and not yet buyable: a search result should not
+      // promise stock the button will not sell.
+      availability: product.comingSoon
+        ? "https://schema.org/OutOfStock"
+        : "https://schema.org/InStock",
     },
   };
 
@@ -257,7 +261,8 @@ export default async function ProductPage({ params }: PageProps) {
               slug={product.slug}
               priceCents={product.priceCents}
               pair={
-                pair
+                // No upsell to a pair that cannot be bought yet.
+                pair && !pair.comingSoon
                   ? {
                       slug: pair.slug,
                       priceCents: pair.priceCents,
@@ -617,7 +622,7 @@ export default async function ProductPage({ params }: PageProps) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={other.photos?.[0] ?? TEXTURE_PHOTO}
+                    src={other.cardPhoto ?? other.photos?.[0] ?? TEXTURE_PHOTO}
                     alt=""
                     loading="lazy"
                     className="aspect-[4/3] w-full object-cover"

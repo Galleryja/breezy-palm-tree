@@ -64,6 +64,21 @@ export type Product = {
    */
   unlisted?: boolean;
   /**
+   * On the range, but not on sale yet.
+   *
+   * Unlike unlisted, the product stays everywhere it is shown -- cards,
+   * its own page, "Pairs well with" -- so visitors can see what is
+   * coming. Only buying it is switched off: AddToCart renders a
+   * disabled "Coming soon" in place of the button, the cart drops it
+   * from storage and refuses to add it, the checkout route refuses it,
+   * and its page tells search engines it is out of stock. isForSale,
+   * below, is the one check all of those read.
+   *
+   * A pair is coming soon whenever either half is, so this is set on
+   * the halves only. Putting a product on sale is deleting this line.
+   */
+  comingSoon?: boolean;
+  /**
    * The small pill at the top of a card on the range page, and the
    * mood line under the blend's notes. Client copy, from their preview
    * of that page. Both optional: a card without them simply renders
@@ -94,6 +109,13 @@ export type Product = {
    * or the grid will shift when a photo lands.
    */
   photos?: string[];
+  /**
+   * The photograph for the landscape 4:3 "Pairs well with" cards on
+   * product pages, where photos[0] is cropped to fit. Optional: set it
+   * only when the first photo is a 4:5 portrait whose subject that crop
+   * would cut into. Without it the card uses photos[0].
+   */
+  cardPhoto?: string;
   /**
    * Drives the generated artwork, and still does for any product without
    * photographs. Two hex colors, light then deep.
@@ -132,6 +154,27 @@ export const TEXTURE_PHOTO = "/products/whipped-texture.jpg";
  * photographs land, the way the balms were done one at a time.
  */
 export const ROLLER_PHOTO = "/products/roller-bottle.jpg";
+
+/**
+ * "Coming Soon" over the roller bottle, shown instead of ROLLER_PHOTO
+ * while the rollers are coming soon.
+ *
+ * One picture, cropped three ways, one per frame it is shown in, so
+ * object-cover never takes the words or the bottle off it:
+ *
+ *   tall  4:5  the product page gallery, and the home page card
+ *   wide  4:3  "Pairs well with" on the product pages (cardPhoto)
+ *   card  5:4  the range page card, with room above the words for the
+ *              tag pill in its top-left corner
+ *
+ * When the rollers go on sale, put ROLLER_PHOTO back in their photos
+ * and drop their cardPhoto.
+ */
+export const ROLLER_COMING_SOON_PHOTO = {
+  tall: "/products/roller-coming-soon-tall.jpg",
+  wide: "/products/roller-coming-soon-wide.jpg",
+  card: "/products/roller-coming-soon.jpg",
+} as const;
 
 /**
  * What the base does, in three lengths. Client copy, set as written.
@@ -381,9 +424,12 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     slug: "floral-roller",
+    /* Not ready to buy yet. Delete this line to put it on sale. */
+    comingSoon: true,
     tag: "Wear alone or over the Floral whipped tallow",
     mood: "Soft, warm and quietly sweet.",
-    photos: [ROLLER_PHOTO],
+    photos: [ROLLER_COMING_SOON_PHOTO.tall],
+    cardPhoto: ROLLER_COMING_SOON_PHOTO.wide,
     order: 4,
     format: "roller",
     name: "Floral",
@@ -416,9 +462,12 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     slug: "suede-roller",
+    /* Not ready to buy yet. Delete this line to put it on sale. */
+    comingSoon: true,
     tag: "Wear alone or over the Suede whipped tallow",
     mood: "Warm, resinous and grounding.",
-    photos: [ROLLER_PHOTO],
+    photos: [ROLLER_COMING_SOON_PHOTO.tall],
+    cardPhoto: ROLLER_COMING_SOON_PHOTO.wide,
     order: 5,
     format: "roller",
     name: "Suede",
@@ -568,6 +617,8 @@ function pairFor(name: string, order: number): Product[] {
       slug,
       order,
       format: "set",
+      // A pair cannot be bought before both of its halves can.
+      comingSoon: balm.comingSoon || roller.comingSoon || undefined,
       tagline: "Whipped tallow and perfume roller, one blend",
       tag: "Gift-ready",
       priceCents: PAIR_PRICE_CENTS,
@@ -610,6 +661,16 @@ export const LISTED_BLENDS: string[] = [
 
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
+}
+
+/**
+ * Whether a slug can go in the bag and through checkout: it is on the
+ * range and not coming soon. The button, the cart and the checkout
+ * route all ask this, so they cannot disagree.
+ */
+export function isForSale(slug: string): boolean {
+  const product = getProduct(slug);
+  return Boolean(product) && !product!.comingSoon;
 }
 
 export function productsByFormat(format: Format): Product[] {

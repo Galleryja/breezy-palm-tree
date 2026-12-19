@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FormatCard } from "@/components/format-card";
-import { productsByFormat } from "@/data/products";
+import { ROLLER_COMING_SOON_PHOTO, productsByFormat } from "@/data/products";
 import { Hero } from "@/components/hero";
 import { BaseList } from "@/components/base-list";
 import { BenefitsBand } from "@/components/benefits-band";
@@ -92,8 +92,8 @@ export default function HomePage() {
             title="Perfume Roller"
             line="Just scent. Sits close to your skin and unfolds slowly."
             href="/products#rollers"
-            photo="/products/roller-bottle.jpg"
-            alt="A 10 ml Six perfume roller."
+            photo={ROLLER_COMING_SOON_PHOTO.tall}
+            alt="A 10 ml Six perfume roller, coming soon."
             priceCents={rollers[0].priceCents}
             size={rollers[0].size}
             options={rollers}

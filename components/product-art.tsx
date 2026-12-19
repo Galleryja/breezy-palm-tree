@@ -27,7 +27,7 @@ export function ProductArt({
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={photo}
-        alt={`${product.name}, ${product.size}`}
+        alt={`${product.name}, ${product.size}${product.comingSoon ? ", coming soon" : ""}`}
         className={`aspect-[4/5] object-cover ${className}`}
         {...(priority
           ? { fetchPriority: "high" as const }
