@@ -46,7 +46,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-ink-soft">
             <li>
               <Link href="/products" className="hover:text-ink">
-                The Full Range
+                The Lineup
               </Link>
             </li>
             <li>
