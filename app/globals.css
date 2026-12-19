@@ -134,6 +134,20 @@
     }
   }
 
+  /* The maker's note on /talk-with-six: a slow bob, a few pixels, so
+     the card reads as floating on the wave. Behind motion-safe:. */
+  --animate-note-float: note-float 6s ease-in-out infinite;
+
+  @keyframes note-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
   /* Sea spray on /talk-with-six (components/sea-spray.tsx).
 
      spray-mist   the droplets hanging in the mist, drifting up and to
