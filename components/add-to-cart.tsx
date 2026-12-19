@@ -6,9 +6,14 @@ import { useCart } from "@/components/cart-provider";
 export function AddToCart({
   slug,
   className = "",
+  label = "Add to Bag",
+  addedLabel = "Added to Bag",
 }: {
   slug: string;
   className?: string;
+  /** The range page sets its own wording; everywhere else keeps these. */
+  label?: string;
+  addedLabel?: string;
 }) {
   const { add } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -26,9 +31,9 @@ export function AddToCart({
       onClick={handleClick}
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-medium tracking-wide text-paper transition-colors hover:bg-accent ${className}`}
     >
-      {justAdded ? "Added to Bag" : "Add to Bag"}
+      {justAdded ? addedLabel : label}
       <span aria-live="polite" className="sr-only">
-        {justAdded ? "Added to Bag" : ""}
+        {justAdded ? addedLabel : ""}
       </span>
     </button>
   );

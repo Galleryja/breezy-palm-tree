@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RangeCard } from "@/components/range-card";
-import { productsByFormat, type Product } from "@/data/products";
+import { AddToCart } from "@/components/add-to-cart";
+import { productsByFormat, formatPrice, type Product } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "The Range",
@@ -10,45 +10,110 @@ export const metadata: Metadata = {
 };
 
 /**
- * The banner photograph.
+ * The range page, built to the client's second handoff checklist
+ * (SIX_CHECKLIST.md v2) and the reference preview shipped with it.
  *
- * Client-supplied, and prepared for this slot rather than dropped in
- * whole: cropped from 4:3 to a 2.41:1 band so the browser is not
- * throwing most of the frame away, then taken slightly out of focus
- * with a 3.5px Gaussian blur at full size — enough to stop the
- * bracts competing with the headline, not so much that the picture
- * reads as a mistake. Lightened after that: a wide bloom screened
- * back in, the blacks lifted, the contrast eased, the near-neutral
- * pixels pulled from warm to the site's own cool white, and the
- * highlights lifted toward white. The result is filtered sun rather
- * than the flat midday frame it started as.
+ * Top to bottom: the hero over a blurred banner, the dark proof strip,
+ * the category pills, The Whip, the ritual band, the perfume rollers,
+ * the texture frames, The Pair, and the quiz banner.
+ *
+ * Three places where this differs from the reference, each decided
+ * with the client rather than by this file:
+ *
+ * - The reference calls the rollers "The Perfume Oil" throughout. The
+ *   client kept "Perfume Roller", which is the name in data/products.ts
+ *   and therefore the one the product pages, the cart and the Stripe
+ *   line items use. Every "Oil" in the reference reads "Roller" here.
+ * - The page carries the checklist's palette on the article below
+ *   rather than in globals.css, so nothing outside /products moves.
+ *   #5A6573 on #F5F7F9 measures 5.52:1, under the 7:1 the rest of the
+ *   site holds to; the client chose it knowing that on /about and the
+ *   same choice is carried here.
+ * - The section ids stay balms / rollers / gift-sets rather than the
+ *   reference's whip / oil / pair, because components/site-header.tsx
+ *   links to /products#rollers from the top of every page.
  */
-const BANNER_IMAGE = "/products-banner.jpg";
+
+/** The checklist's six colours, scoped to this page. */
+const PALETTE = {
+  "--pg-bg": "#F5F7F9",
+  "--pg-card": "#ECEFF2",
+  "--pg-band": "#E6EBF0",
+  "--pg-ink": "#2B3440",
+  "--pg-soft": "#5A6573",
+  "--pg-line": "#DDE3E9",
+} as React.CSSProperties;
+
+/** The dark strip under the hero. Exactly four, in this order. */
+const PROOF = [
+  "Clean ingredients",
+  "Better skin",
+  "Nourishing",
+  "No synthetic fragrance",
+];
+
+const CATEGORIES = [
+  { id: "balms", label: "The Whip" },
+  { id: "rollers", label: "The Perfume Roller" },
+  { id: "gift-sets", label: "The Pair" },
+];
 
 /**
- * The category row under the banner.
+ * The card copy, per product.
  *
- * The labels are the client's, and they are not the section headings
- * below: Moisturizers points at the balms, Perfume at the rollers,
- * Gift Bags at the sets. The ids are load-bearing —
- * components/site-header.tsx links to /products#rollers.
+ * Held here rather than read off the catalogue because the checklist
+ * sets it word for word and it is written for this page: the notes are
+ * the tagline in the reference's own punctuation, and the line under
+ * them is shorter than the blurb a product page carries.
  *
- * The pictures are line drawings on white, not photographs. The jar
- * is the client's own drawing; the roller is drawn to match it,
- * because the roller photograph is a white bottle on grey and once
- * the grey is taken out there is almost nothing left of it — at the
- * 96px this row stands at, the keyed photograph reads as an empty
- * tile. Gift Bags shows both, which is what a set holds.
+ * The photographs are the client's, except the two rollers. The
+ * reference stands jars in for those and says to use real roller
+ * photographs; the site has one, /products/roller-bottle.jpg, and no
+ * per-scent roller shot, so both cards use it.
  */
-const CATEGORIES = [
-  {
-    id: "balms",
-    label: "Moisturizers",
-    image: "/products/cat-moisturizers.jpg",
+const CARD: Record<
+  string,
+  { tag: string; notes: string; line?: string; src: string; alt: string }
+> = {
+  "floral-balm": {
+    tag: "The romantic one",
+    notes: "Jasmine · vanilla · ylang ylang",
+    line: "Floral, never cake.",
+    src: "/products/floral-palm.jpg",
+    alt: "The Whip in Floral on sand in palm shadow",
   },
-  { id: "rollers", label: "Perfume", image: "/products/cat-perfume.jpg" },
-  { id: "gift-sets", label: "Gift Bags", image: "/products/cat-gift-sets.jpg" },
-];
+  "suede-balm": {
+    tag: "The quiet one",
+    notes: "Frankincense · myrrh",
+    line: "Warm, resinous, grounding.",
+    src: "/products/suede-jar.jpg",
+    alt: "The Whip in Suede",
+  },
+  "floral-roller": {
+    tag: "Wear alone or layered",
+    notes: "Jasmine · vanilla · ylang ylang",
+    src: "/products/roller-bottle.jpg",
+    alt: "The Floral perfume roller",
+  },
+  "suede-roller": {
+    tag: "Wear alone or layered",
+    notes: "Frankincense · myrrh",
+    src: "/products/roller-bottle.jpg",
+    alt: "The Suede perfume roller",
+  },
+  "floral-pair": {
+    tag: "Gift-ready",
+    notes: "Whip + Perfume Roller",
+    src: "/products/floral-pair-1.jpg",
+    alt: "The Floral Pair",
+  },
+  "suede-pair": {
+    tag: "Gift-ready",
+    notes: "Whip + Perfume Roller",
+    src: "/products/suede-pair-1.jpg",
+    alt: "The Suede Pair",
+  },
+};
 
 export default function ProductsPage() {
   const balms = productsByFormat("balm");
@@ -56,176 +121,245 @@ export default function ProductsPage() {
   const sets = productsByFormat("set");
 
   return (
-    <>
-      {/* The page opens on a banner with the heading over it.
+    <article style={PALETTE} className="bg-[var(--pg-bg)] text-[var(--pg-ink)]">
+      {/* ---- Hero ---------------------------------------------------
+          Full-bleed: <main> carries no padding, so this reaches the
+          window on its own and the .wrap inside puts the reading
+          column back.
 
-          Full-bleed: <main> carries no padding, so this sits outside
-          the .wrap cap and the content inside it puts the cap back.
-          It does not pull up under the header the way the home page's
-          hero does — components/site-header.tsx only goes transparent
-          on "/", so here the bar is the white surface it always is and
-          the picture starts beneath it.
-
-          items-end rather than centred: the type sits on the floor of
-          the picture, where the scrim below is heaviest and where it
-          runs straight into the first section. isolate makes the -z-10
-          on the picture and the scrim local to this section rather
-          than putting them behind the page.
-
-          Kept short on purpose, at the client's direction: it is a
-          band carrying a heading, not a hero. The floors are low
-          enough that at most widths the height is simply the type
-          plus its padding, and they only bite on a wide screen where
-          the headline fits on one line. */}
-      <section className="relative isolate flex min-h-[200px] items-end overflow-hidden bg-ink py-8 sm:min-h-[220px] sm:py-9 lg:min-h-[240px]">
+          The photograph is blurred and lightened rather than darkened,
+          because the type is ink rather than white: a 7px blur with the
+          saturation pulled back, under a white gradient that is
+          heaviest on the left where the words are. The inset on the
+          picture is what keeps the blur from showing a soft edge. */}
+      <section
+        id="top"
+        className="relative flex min-h-[min(70vh,38.75rem)] items-end overflow-hidden border-t border-[var(--pg-line)] bg-[#dfe3e7]"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={BANNER_IMAGE}
+          src="/products/banner-hero.jpg"
           alt=""
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_38%]"
+          aria-hidden="true"
+          className="absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] object-cover object-[60%_35%] [filter:blur(7px)_saturate(0.9)]"
         />
-
-        {/* The veil, not a scrim.
-
-            The photograph is now light: bougainvillea against a
-            bright wall in filtered sun, bloomed and hazed, with the
-            blacks lifted. White type cannot survive on that at any
-            sensible opacity, so the heading is set in the site's own
-            ink instead and this gradient lifts the surface further
-            rather than darkening it. Heaviest at the bottom, where
-            the type sits.
-
-            The stops are measured, not guessed: taken on the real
-            painted glyphs over this surface with the type blanked
-            out, which is the only way to measure a backdrop rather
-            than an antialiased glyph edge. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-white/65 via-white/48 via-60% to-white/28"
+          className="absolute inset-0 bg-[rgba(245,247,249,0.78)] sm:bg-[linear-gradient(90deg,rgba(245,247,249,0.82)_0%,rgba(245,247,249,0.6)_45%,rgba(245,247,249,0.42)_100%)]"
         />
-
-        <header className="wrap w-full">
-          <p className="label text-xs uppercase tracking-[0.22em] text-ink">
-            The range
+        <div className="wrap relative z-10 w-full pb-10 pt-12 lg:pb-[4.5rem]">
+          <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-soft)]">
+            The Lineup
           </p>
-
-          {/* One line. It was two, with "Made to work." trailing in
-              the softer tone the home page's headline uses, and that
-              second sentence is gone at the client's direction. A step
-              larger than it was on paper: it has a photograph to hold
-              its own against. */}
-          <h1 className="mt-2.5 display text-4xl leading-tight text-ink sm:text-5xl">
-            Meet the Lineup.
+          <h1 className="mt-3.5 display text-[3.25rem] leading-[1.03] tracking-[-0.025em] text-[var(--pg-ink)] sm:text-7xl lg:text-[7rem]">
+            Clean, edited.
           </h1>
-        </header>
+          <p className="mt-4 max-w-[34ch] text-[1.1875rem] leading-relaxed text-[var(--pg-ink)]">
+            Fewer ingredients. Formulated for real skin.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href="#balms"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--pg-ink)] px-[1.625rem] py-3.5 label text-[0.9375rem] text-[var(--pg-bg)] transition-colors hover:bg-accent"
+            >
+              Shop the Whip
+            </a>
+            <a
+              href="#quiz"
+              className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-current px-6 py-3 label text-[0.9375rem] text-[var(--pg-ink)] transition-colors hover:bg-[var(--pg-ink)] hover:text-[var(--pg-bg)]"
+            >
+              Find your scent
+            </a>
+          </div>
+        </div>
       </section>
 
-      {/* The category row, under the picture rather than on it, at the
-          client's direction. Three rectangles kept deliberately short
-          — 64px on a phone, 96px from lg — so the row is a way down the
-          page and not a second banner. Every one clears the 44px tap
-          floor at its shortest.
+      {/* ---- The proof strip ---------------------------------------- */}
+      <div className="bg-[var(--pg-ink)] text-[var(--pg-band)]">
+        <ul className="wrap grid grid-cols-2 gap-2.5 py-4.5 text-center sm:gap-4 md:grid-cols-4">
+          {PROOF.map((item) => (
+            <li key={item} className="label text-sm">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          The drawings sit on white and hold the right of each tile,
-          so the label has the left to itself and needs no wash under
-          it. */}
-      {/* The client's line under the banner, before the row of
-          categories. It replaced a paragraph that explained the shape
-          of the range; this says the same thing shorter and does not
-          need the body face to carry it. "Made to work." used to
-          trail the headline above, and this is where it went. */}
-      <section className="wrap pt-7">
-        <p className="display-soft text-2xl leading-snug text-ink-soft sm:text-3xl">
-          Formulated simply. Made to work.
-        </p>
-      </section>
-
-      <nav aria-label="Categories" className="wrap pt-5">
-        <ul className="grid grid-cols-3 gap-2.5 sm:gap-4">
-          {CATEGORIES.map((c) => (
+      {/* ---- The category pills ------------------------------------- */}
+      <nav aria-label="Shop by type" className="wrap pt-10">
+        <ul className="flex flex-wrap gap-2.5">
+          {CATEGORIES.map((c, i) => (
             <li key={c.id}>
               <a
                 href={`#${c.id}`}
-                className="group relative isolate flex h-16 items-end overflow-hidden rounded-xl border border-line bg-white sm:h-20 lg:h-24"
+                className={`inline-flex min-h-11 items-center rounded-full px-5 py-3 label text-[0.9375rem] ${
+                  i === 0
+                    ? "bg-[var(--pg-ink)] text-[var(--pg-bg)]"
+                    : "bg-[var(--pg-card)] text-[var(--pg-ink)]"
+                }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={c.image}
-                  alt=""
-                  className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-300 md:group-hover:scale-105"
-                />
-                <span className="w-full px-2.5 pb-2 label text-[10px] uppercase leading-tight tracking-[0.08em] text-ink sm:px-3 sm:pb-2.5 sm:text-xs sm:tracking-[0.14em]">
-                  {c.label}
-                </span>
+                {c.label}
               </a>
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="wrap pb-16">
-        <Range
-          id="balms"
-          label="Daily moisturizer"
-          heading="Whipped Tallow"
-          lead_rule={false}
-          lead="A dreamy daily whip that helps hydrate, smooth, and nourish."
-          products={balms}
-        />
+      <Range
+        id="balms"
+        label="Daily moisturizer"
+        heading="The Whip"
+        lead="A dreamy daily whip that melts into skin and helps hydrate, smooth and nourish. Biomimetic by nature, it leaves a velvety cushion for hours."
+        products={balms}
+      />
 
-        {/* The id is load-bearing: components/site-header.tsx links to
-            /products#rollers. */}
-        <Range
-          id="rollers"
-          label="Natural perfume in jojoba"
-          heading="Perfume Roller"
-          lead="Just scent. It sits close to your skin and unfolds slowly through the day."
-          products={rollers}
-        />
-
-        {/* The sets build themselves: data/products.ts makes one for
-            every blend whose whipped tallow and roller are both on
-            sale, so this section fills and empties with the range. */}
-        <Range
-          id="gift-sets"
-          label="Whipped Tallow + Perfume Roller"
-          heading="The Pair"
-          lead="Whipped tallow first, scent second. It softens your skin and holds the scent, and the perfume roller layers on top so it lasts longer. One scent, two steps, ready to give or keep."
-          products={sets}
-        />
-
-        {/* The preview closes on this, pointing at a scent quiz. The
-            site already has that quiz -- it is the top of
-            /talk-with-six -- so the band points there rather than
-            anywhere new. */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-paper-deep p-7 lg:p-10">
+      {/* ---- The ritual band ----------------------------------------- */}
+      <section className="bg-[var(--pg-card)]">
+        <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-[4.5rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/products/pair.jpg"
+            alt="Floral and Suede jars side by side"
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-3xl object-cover"
+          />
           <div>
-            <h2 className="display text-2xl leading-tight text-ink sm:text-3xl">
-              Not sure which scent?
+            <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-soft)]">
+              The Ritual
+            </p>
+            <h2 className="mt-2.5 display text-[2.125rem] leading-[1.03] tracking-[-0.025em] text-[var(--pg-ink)] lg:text-[3.625rem]">
+              Balm first. Scent second.
             </h2>
-            <p className="mt-2 text-base leading-relaxed text-ink-soft">
-              A few quick questions. We&apos;ll match you with your Six.
+            <p className="mt-4 max-w-[40ch] text-[1.125rem] leading-relaxed text-[var(--pg-soft)]">
+              The Whip softens your skin and gives scent something to hold on
+              to. Roll the matching Perfume Roller on top and it lasts longer
+              than either one alone.
+            </p>
+            <a
+              href="#gift-sets"
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--pg-ink)] px-[1.625rem] py-3.5 label text-[0.9375rem] text-[var(--pg-bg)] transition-colors hover:bg-accent"
+            >
+              Shop the Pair · $50
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* The id is load-bearing: components/site-header.tsx links to
+          /products#rollers. */}
+      <Range
+        id="rollers"
+        label="Natural perfume"
+        heading="The Perfume Roller"
+        lead="Just scent. It sits close to your skin and unfolds slowly through the day."
+        products={rollers}
+      />
+
+      {/* ---- The texture frames. No captions, at the client's
+           direction. ------------------------------------------------- */}
+      <section className="wrap pb-10 lg:pb-[4.5rem]">
+        <Heading
+          label="The Texture"
+          heading="Whipped to feel lighter."
+          lead="Four lipids that work like your skin's own oils. Nothing added for bulk."
+        />
+        <div className="grid gap-5 sm:grid-cols-2">
+          {[
+            {
+              src: "/products/whip-texture.jpg",
+              alt: "Open jar showing the whipped texture",
+            },
+            {
+              src: "/products/swatch.jpg",
+              alt: "A swatch of the whip on an arm in sunlight",
+            },
+          ].map((f) => (
+            <figure key={f.src} className="m-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-3xl object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* The sets build themselves: data/products.ts makes one for
+          every blend whose whipped tallow and roller are both on sale,
+          so this section fills and empties with the range. */}
+      <Range
+        id="gift-sets"
+        label="The Whip + The Perfume Roller"
+        heading="The Pair"
+        lead="One scent, two steps. Ready to give, or to keep."
+        products={sets}
+        pad={false}
+      />
+
+      {/* ---- The quiz banner ----------------------------------------
+          The site already has the quiz: it is the skin check on
+          /talk-with-six, so the button points there. */}
+      <div className="wrap pb-14">
+        <div
+          id="quiz"
+          className="flex scroll-mt-36 flex-wrap items-center justify-between gap-6 rounded-[1.75rem] bg-[var(--pg-ink)] p-7 text-[#EEF1F4] lg:p-14"
+        >
+          <div>
+            <h2 className="display text-[1.75rem] leading-[1.03] tracking-[-0.025em] text-[#EEF1F4] lg:text-[2.75rem]">
+              Floral or Suede?
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[#C7CFD8]">
+              Four quick questions. We&apos;ll match you with your Six.
             </p>
           </div>
           <Link
             href="/talk-with-six"
-            className="inline-flex min-h-11 items-center rounded-full bg-ink px-7 py-3 label text-sm text-paper transition-colors hover:bg-accent"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--pg-bg)] px-[1.625rem] py-3.5 label text-[0.9375rem] text-[var(--pg-ink)] transition-colors hover:bg-accent hover:text-[var(--pg-bg)]"
           >
-            Find your Six &rarr;
+            Find your scent &rarr;
           </Link>
         </div>
       </div>
-    </>
+    </article>
+  );
+}
+
+/** The label, heading and lead that open each section. */
+function Heading({
+  label,
+  heading,
+  lead,
+}: {
+  label: string;
+  heading: string;
+  lead: string;
+}) {
+  return (
+    <div className="mb-6 grid items-end gap-3 md:grid-cols-2 md:gap-7">
+      <div>
+        <p className="label text-xs uppercase tracking-[0.14em] text-[var(--pg-soft)]">
+          {label}
+        </p>
+        <h2 className="mt-2 display text-[2.25rem] leading-[1.03] tracking-[-0.025em] text-[var(--pg-ink)] sm:text-5xl lg:text-[4rem]">
+          {heading}
+        </h2>
+      </div>
+      <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-[var(--pg-soft)]">
+        {lead}
+      </p>
+    </div>
   );
 }
 
 /**
- * One format: its name and size on the left, the client's paragraph on
- * the right, and the cards under both.
+ * One format: its heading block, and the cards under it.
  *
  * scroll-mt clears the sticky header, whose bottom edge is at 97px on a
- * phone and 121px from sm up. The category row above links here, and so
- * does the site header.
+ * phone and 121px from sm up. The pills above link here, and so does
+ * the site header.
  */
 function Range({
   id,
@@ -233,47 +367,118 @@ function Range({
   heading,
   lead,
   products,
-  lead_rule = true,
+  pad = true,
 }: {
   id: string;
   label: string;
   heading: string;
   lead: string;
   products: Product[];
-  /** The first section opens straight under the category row, so it
-      takes no rule above it. */
-  lead_rule?: boolean;
+  /** The Pair runs straight into the quiz banner, so it takes no
+      padding under it. */
+  pad?: boolean;
 }) {
   if (products.length === 0) return null;
 
   return (
     <section
       id={id}
-      className={`scroll-mt-36 pt-11 ${lead_rule ? "rule" : ""}`}
+      className={`wrap scroll-mt-36 pt-10 lg:pt-[4.5rem] ${pad ? "pb-10 lg:pb-[4.5rem]" : ""}`}
     >
-      <div className="mb-6 grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-7">
-        <div>
-          <p className="label text-xs uppercase tracking-[0.18em] text-ink-soft">
-            {label}
-          </p>
-          <h2 className="mt-1.5 display text-3xl leading-tight text-ink sm:text-4xl lg:text-[2.9rem]">
-            {heading}
-          </h2>
-        </div>
-        <p className="text-base leading-relaxed text-ink-soft md:text-[1.05rem]">
-          {lead}
-        </p>
-      </div>
-
+      <Heading label={label} heading={heading} lead={lead} />
       {/* auto-fit, not a fixed column count: a section holds two
           products today and three the day Balanced comes back, and
-          auto-fit drops the empty track instead of leaving a hole where
-          a third card would be. */}
-      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(17.5rem,1fr))]">
-        {products.map((product) => (
-          <RangeCard key={product.slug} product={product} />
+          auto-fit drops the empty track instead of leaving a hole
+          where a third card would be. */}
+      <div className="grid gap-[1.375rem] [grid-template-columns:repeat(auto-fit,minmax(17.5rem,1fr))]">
+        {products.map((p) => (
+          <Card key={p.slug} product={p} />
         ))}
       </div>
     </section>
+  );
+}
+
+/**
+ * A product card.
+ *
+ * The whole card is not a link: a button inside an anchor is invalid,
+ * and the browsers that render it anyway disagree about which one a
+ * click belongs to. The photograph and the name are each their own
+ * link instead, which also gives the keyboard two sensible stops.
+ *
+ * A set has no Details link, as in the reference: its page is the one
+ * place on the site that explains what a pair is, but the reference
+ * gives the card a single full-width Add to bag and that is what the
+ * client approved.
+ */
+function Card({ product }: { product: Product }) {
+  const copy = CARD[product.slug];
+  const href = `/products/${product.slug}`;
+  const title =
+    product.format === "set" ? `The ${product.name} Pair` : product.name;
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-[1.625rem] border border-[var(--pg-line)] bg-white">
+      <div className="group relative aspect-[5/4] overflow-hidden bg-[var(--pg-card)]">
+        <Link href={href} tabIndex={-1} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={copy?.src ?? "/products/roller-bottle.jpg"}
+            alt={copy?.alt ?? title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </Link>
+        {copy?.tag ? (
+          <span className="absolute left-3.5 top-3.5 rounded-full bg-white/[0.92] px-3 py-1.5 label text-xs text-[var(--pg-ink)]">
+            {copy.tag}
+          </span>
+        ) : null}
+      </div>
+
+      <div className="flex flex-1 flex-col px-[1.375rem] pb-[1.375rem] pt-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="display text-[1.75rem] leading-[1.03] tracking-[-0.025em] text-[var(--pg-ink)]">
+            <Link href={href} className="hover:text-accent">
+              {title}
+            </Link>
+          </h3>
+          <span className="label text-[1.375rem] tabular-nums text-[var(--pg-ink)]">
+            {formatPrice(product.priceCents)}
+          </span>
+        </div>
+
+        {copy?.notes ? (
+          <p className="mt-1 label text-sm text-[var(--pg-soft)]">
+            {copy.notes}
+          </p>
+        ) : null}
+        {copy?.line ? (
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-[var(--pg-soft)]">
+            {copy.line}
+          </p>
+        ) : null}
+
+        {/* mt-auto pins this row to the foot, so the buttons line up
+            across a row whatever the copy above them does. */}
+        <div className="mt-auto flex gap-2.5 pt-4">
+          <AddToCart
+            slug={product.slug}
+            label="Add to bag"
+            addedLabel="Added"
+            className="min-h-12 flex-1 px-5 py-3 label text-[0.9375rem]"
+          />
+          {product.format === "set" ? null : (
+            <Link
+              href={href}
+              className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-[var(--pg-line)] px-[1.125rem] label text-sm text-[var(--pg-ink)] transition-colors hover:border-[var(--pg-ink)]"
+            >
+              Details
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
