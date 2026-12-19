@@ -242,7 +242,7 @@ export default function TalkWithSixPage() {
                   Tell us what your skin needs, and what you&apos;d change!
                 </blockquote>
                 <figcaption className="mt-5 font-cloister text-2xl text-ink">
-                  SIX
+                  &mdash; SIX
                 </figcaption>
               </figure>
             </a>
