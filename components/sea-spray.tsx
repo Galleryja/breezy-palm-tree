@@ -5,29 +5,35 @@
  * Two pieces, because they cover two different heights.
  *
  *   SprayWave  sits behind the card row only and is sized to it. It is
- *              a picture: a breaking crest low across the frame, mist
- *              and droplets thrown up and to the right off it, lace
- *              foam on the water under the lip. It runs 6rem past the
- *              foot of the row, and both its ends are masked soft: in
- *              from the paper at the top, out into the mist at the
- *              foot, so there is no line where it starts or stops.
+ *              the client's wave: a barrel standing up and pitching
+ *              over, shot side on. It runs 6rem past the foot of the
+ *              row, and both its ends are masked soft: in from the
+ *              paper at the top, out into the mist at the foot, so
+ *              there is no line where it starts or stops.
  *
  *   SprayMist  fills the whole block, edge to edge and down to the
  *              footer. It holds the colour the wave fades into for its
  *              first stretch, then lightens toward the footer, with soft
  *              billows so it reads as air rather than a flat fill.
  *
- * The picture is generated, not photographed (scratch script, seeded),
- * and served at three widths from public/talk: 1000, 1600 and 2400px.
- * object-cover, anchored to the bottom, keeps the crest in frame at any
- * shape of row, from a wide desktop band to the tall stack on a phone.
+ * The wave is a video, public/talk/wave.mp4: 1152x648, no audio,
+ * 10 seconds. The client's clip is five seconds of a slow push in,
+ * which would cut hard at the loop; this is that clip followed by
+ * itself reversed, so the loop has no seam. object-cover anchored to
+ * the bottom keeps the barrel in frame at any shape of row, from a
+ * wide desktop band to the tall stack on a phone.
  *
- * Motion, all behind motion-safe: the picture swells very slowly, and
- * two fields of droplets drift up and to the right across it, the way
- * the spray is thrown. A reader who has asked for less motion gets the
- * still picture.
+ * The water is far darker than the painted spray it replaced, so a
+ * thin veil sits over it and the cards above it were firmed from 68%
+ * white to 84%. Both figures are measured against the whole loop --
+ * see the note on the veil.
  *
- * Decoration: aria-hidden, alt="", no content.
+ * A reader who has asked for less motion gets the poster frame as a
+ * still, in place of the video, and the drifting mist stops. The
+ * poster and the still are the same file, so that costs no second
+ * download either way.
+ *
+ * Decoration: aria-hidden, no content.
  */
 
 /** The colour the wave fades into, and the mist starts at. */
@@ -42,26 +48,26 @@ const WAVE_FADE =
   "linear-gradient(to bottom, transparent 0, #000 5rem, #000 calc(100% - 12rem), transparent 100%)";
 
 /**
- * Drops for the drifting fields: [x, y, radius, alpha] inside one
- * square tile, scattered by a seeded random draw. A single repeated dot
- * reads as a lattice on the plain mist; a tile of scattered ones of
- * different sizes does not, at these tile sizes.
+ * Drops for the drifting field in the mist: [x, y, radius, alpha]
+ * inside one square tile, scattered by a seeded random draw. A single
+ * repeated dot reads as a lattice on the plain mist; a tile of
+ * scattered ones of different sizes does not, at this tile size.
+ *
+ * There used to be a second, denser field over the wave. The video
+ * throws its own spray, so it is gone.
  */
 type Drop = [number, number, number, number];
 
-const WAVE_DROPS: Drop[] = [
-  [119, 225, 0.9, 0.92], [123, 119, 0.9, 0.81], [51, 209, 0.9, 0.82],
-  [207, 51, 0.6, 0.71], [27, 141, 1.1, 0.84], [14, 156, 1.3, 0.94],
-  [171, 193, 1.0, 0.66], [7, 216, 0.9, 0.62], [52, 229, 0.7, 0.61],
-  [122, 87, 0.9, 0.89], [136, 63, 1.0, 0.77], [173, 25, 0.9, 0.7],
-  [145, 219, 0.6, 0.69], [198, 62, 0.9, 0.61], [148, 200, 0.6, 0.64],
-  [78, 102, 0.6, 0.61],
-];
-
 const MIST_DROPS: Drop[] = [
-  [4, 113, 0.9, 0.82], [244, 196, 1.7, 0.64], [41, 293, 1.3, 0.77],
-  [142, 176, 0.8, 0.62], [213, 64, 0.8, 0.75], [9, 34, 1.2, 0.67],
-  [290, 100, 1.1, 0.57], [71, 218, 1.3, 0.54], [219, 112, 0.7, 0.8],
+  [4, 113, 0.9, 0.82],
+  [244, 196, 1.7, 0.64],
+  [41, 293, 1.3, 0.77],
+  [142, 176, 0.8, 0.62],
+  [213, 64, 0.8, 0.75],
+  [9, 34, 1.2, 0.67],
+  [290, 100, 1.1, 0.57],
+  [71, 218, 1.3, 0.54],
+  [219, 112, 0.7, 0.8],
   [307, 159, 1.7, 0.51],
 ];
 
@@ -116,24 +122,37 @@ export function SprayWave() {
       className="pointer-events-none absolute inset-x-0 top-0 -bottom-24 overflow-hidden"
       style={{ maskImage: WAVE_FADE, WebkitMaskImage: WAVE_FADE }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/talk/sea-spray-1600.jpg"
-        srcSet="/talk/sea-spray-1000.jpg 1000w, /talk/sea-spray-1600.jpg 1600w, /talk/sea-spray-2400.jpg 2400w"
-        sizes="100vw"
-        alt=""
-        decoding="async"
-        className="absolute inset-0 h-full w-full origin-bottom object-cover object-bottom motion-safe:animate-spray-swell"
+      <video
+        src="/talk/wave.mp4"
+        poster="/talk/wave-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 h-full w-full object-cover object-bottom motion-reduce:hidden"
       />
 
-      {/* Droplets drifting off the crest, kept to the spray so they
-          do not drift over the water under the lip. */}
-      <DropField
-        drops={WAVE_DROPS}
-        tile={240}
-        mask="radial-gradient(70% 45% at 55% 45%, #000 0%, transparent 80%)"
-        className="opacity-60 blur-[0.3px] motion-safe:animate-spray-drift"
+      {/* The still for a reader who has asked for less motion. Same
+          file as the poster, so the video's own poster request covers
+          it and nothing is downloaded twice. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/talk/wave-poster.jpg"
+        alt=""
+        decoding="async"
+        className="absolute inset-0 hidden h-full w-full object-cover object-bottom motion-reduce:block"
       />
+
+      {/* The veil. 0.12 is as thin as it goes: the type on the cards
+          is measured against the ten seconds of the loop at 390 and
+          1280, and the worst any of it reaches is 7.17:1 at 1280 and
+          7.27 at 390, both of them ink-soft on the On the Horizon
+          card where the shadowed water runs under it. Thinner than
+          this and ink-soft drops under the 7:1 the site holds to.
+          The cards carry the other half of that: bg-white/84, up
+          from /68, which buys more of the wave than a heavier veil
+          would. */}
+      <div className="absolute inset-0 bg-[rgba(238,243,246,0.12)]" />
     </div>
   );
 }

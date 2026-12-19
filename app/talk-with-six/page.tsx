@@ -118,26 +118,30 @@ const CLEAN = {
 /**
  * On the Horizon and Skin Quiz.
  *
- * Frosted glass over the sea spray: the picture of the wave breaking
- * sits behind these two cards (components/sea-spray.tsx).
+ * Frosted glass over the sea spray: the client's wave runs behind
+ * these two cards (components/sea-spray.tsx).
  *
- * backdrop-brightness-125 is back. The moving water that was here
- * before was bright at every point by construction and did not need
- * it; the spray picture has dark water under the crest, and without
- * the lift the cards went grey wherever they crossed it. With it they
- * stay white, and the site's own text colours carry them: the normal
- * grey/ink hierarchy, no forcing everything to the darkest ink.
+ * backdrop-brightness-125 stays. The wave has dark water under the
+ * barrel, and without the lift the cards go grey wherever they cross
+ * it. With it they stay white, and the site's own text colours carry
+ * them: the normal grey/ink hierarchy, no forcing everything to the
+ * darkest ink.
  *
- * Measured on the rendered page at 390, 1280 and 1920px wide, sampling
- * the card interiors at four moments of the animation: the darkest
- * surface a card reaches is rgb(196,211,218), which is 11.6:1 against
- * ink, 6.0:1 against ink-soft and 4.8:1 against accent. ink-faint would
- * be 4.0:1 and fails, and nothing on these cards uses it. The override
- * below keeps it that way: faint text put on a card renders as
- * ink-soft rather than failing quietly.
+ * bg-white/84, up from /68. The painted spray this replaced bottomed
+ * out at 6.0:1 against ink-soft, which was already under the 7:1 the
+ * site holds to; the wave is darker again, so the cards were firmed
+ * until it cleared. Measured on the rendered page at 390 and 1280,
+ * over every glyph on both cards, at ten moments spanning the whole
+ * video loop: the worst is 7.17:1 at 1280 and 7.27:1 at 390, both
+ * ink-soft. Firming the cards rather than thickening the veil is what
+ * keeps the wave visible around them.
+ *
+ * ink-faint would still fail, and nothing on these cards uses it. The
+ * override below keeps it that way: faint text put on a card renders
+ * as ink-soft rather than failing quietly.
  */
 const CARD =
-  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/68 p-6 shadow-xl shadow-[#2a6076]/10 backdrop-blur-xl backdrop-brightness-125 sm:p-8 [--color-ink-faint:var(--color-ink-soft)]";
+  "flex scroll-mt-28 flex-col rounded-2xl border border-white/60 bg-white/84 p-6 shadow-xl shadow-[#2a6076]/10 backdrop-blur-xl backdrop-brightness-125 sm:p-8 [--color-ink-faint:var(--color-ink-soft)]";
 
 const START_HERE = [
   {
@@ -246,12 +250,13 @@ export default function TalkWithSixPage() {
                        the footer.
             SprayWave  inside the card row's own full-width wrapper, so
                        it is sized to that row on every screen: the
-                       picture of the wave breaking, fading in from the
+                       client's wave on a loop, fading in from the
                        paper above and out into the mist below.
 
-          This replaced the moving water drawn in CSS, which had in turn
-          replaced the surf photograph. public/talk/surf-1000.jpg and
-          surf-1600.jpg are still not referenced by anything.
+          The wave was a painted picture before this, water drawn in
+          CSS before that, and a surf photograph before that.
+          public/talk/surf-1000.jpg and surf-1600.jpg are still not
+          referenced by anything.
 
           The cap comes back inside each, so the spray is full width
           while the reading column is not.

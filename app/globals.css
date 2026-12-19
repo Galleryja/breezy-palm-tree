@@ -80,12 +80,15 @@
      ui-serif headline did. The blackletter wordmark is separate and
      unchanged. */
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Helvetica, Arial, sans-serif;
   /* The footer's navigation columns, and nothing else. Comic Sans MS
      sits behind it because it is the one hand-drawn face present on
      most machines: if Permanent Marker fails to load, the columns
      still read as handwriting rather than snapping back to Inter. */
-  --font-marker: var(--font-marker-face), "Comic Sans MS", "Bradley Hand", cursive;
+  --font-marker:
+    var(--font-marker-face), "Comic Sans MS", "Bradley Hand", cursive;
 
   /* The wordmark's drift, measured in pixels rather than em so it
      stays the same size as the mark scales: the point is a movement
@@ -133,34 +136,24 @@
 
   /* Sea spray on /talk-with-six (components/sea-spray.tsx).
 
-     spray-swell  the picture swelling very slowly from its foot.
-                  alternate, so it cannot seam.
+     spray-mist   the droplets hanging in the mist, drifting up and to
+                  the right the way the spray is thrown. The field is a
+                  tile of scattered drops, so it may only travel a whole
+                  number of its own tiles or the loop jumps: 330px.
 
-     spray-drift  the droplet fields drifting up and to the right, the
-     spray-mist   way the spray is thrown. Each field is a tile of
-                  scattered drops, so it may only travel a whole number
-                  of its own tiles or the loop jumps: 240px and 330px.
-                  The mist's field is the slower of the two, so the
-                  near drops pass the far ones.
+     spray-swell and spray-drift went with the painted wave. The wave
+     is a video now and carries its own motion.
 
-     All used behind motion-safe:. */
-  --animate-spray-swell: spray-swell 47s ease-in-out infinite alternate;
-  --animate-spray-drift: spray-drift 61s linear infinite;
+     Used behind motion-safe:. */
   --animate-spray-mist: spray-mist 113s linear infinite;
 
-  @keyframes spray-swell {
-    from { transform: scale(1); }
-    to { transform: scale(1.06) translate3d(-1%, 0, 0); }
-  }
-
-  @keyframes spray-drift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(240px, -240px, 0); }
-  }
-
   @keyframes spray-mist {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(330px, -330px, 0); }
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(330px, -330px, 0);
+    }
   }
 
   /* Quick Skin Quiz on /talk-with-six (components/talk-with-six-forms.tsx):
